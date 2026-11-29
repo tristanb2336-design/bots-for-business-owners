@@ -2447,7 +2447,7 @@ export const useCases = [
 {
   slug: "roofer-cyberstaff-ai-receptionist-missed-calls-david-mchugh-roofing",
   added: "2026-11-29",
-  title: "A one-man-band Rochdale roofer lets an AI receptionist answer the calls he misses on the roof",
+  title: "A Rochdale roofer who handles the estimates, admin and jobs himself lets an AI receptionist answer the calls he misses on the roof",
   business: "David McHugh Roofing Services (Rochdale, Greater Manchester, England; owner David McHugh)", type: "trades",
   job: "Answers the calls the owner can't pick up, takes the caller's details, turns away cold callers and emails him a summary with the call recording, so he replies between jobs. It greets repeat callers by name.",
   story: "David McHugh has run his roofing business across Rochdale and Greater Manchester since 1981 and does the estimates, the admin and the jobs himself. About twelve calls come in on a typical day and he was missing roughly half of them while up on a roof, with jobs worth £6,000 to £15,000 each. He had never used voicemail, so callers rang back again and again. His daughter got him onto ChatGPT, and he used it to research AI receptionists before choosing Cyberstaff. He still answers when he can, and has told customers on his Facebook page that calls are answered by an AI. Note: this is a vendor case study published by Cyberstaff (dated June 11, 2026), so it is not independent, and the figures cover only the first two weeks.",
