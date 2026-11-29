@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import { useCases, TYPES } from '../data/usecases.mjs';
+import { quoteRows } from '../data/quotes.mjs';
+import { isIndependent } from '../data/independent.mjs';
+import { SITE, ICONS } from '../site.mjs';
+// Answers "what do small business owners say about using AI?" with the direct quotes the entries themselves carry.
+// Every line is the entry's own sentence (which cites its source); nothing is written, trimmed or paraphrased here.
+const rows = quoteRows();
+const count = rows.reduce((n, r) => n + r.lines.length, 0);
+const indep = rows.filter(r => isIndependent(r.u)).length;
+const path = '/in-their-own-words/', url = SITE + path;
+const desc = `What small business owners say about using AI agents, in their own words: ${count} direct quotes from ${rows.length} real, sourced use cases, each linked to its source and marked vendor-reported or independent.`;
+const jsonld = { '@context':'https://schema.org','@graph':[
+  { '@type':'CollectionPage', name:'In their own words: what small business owners say about using AI', url, description:desc, inLanguage:'en-US',
+    isPartOf:{ '@id':SITE+'/#website' }, publisher:{ '@id':SITE+'/#organization' },
+    about:[{ '@type':'Thing', name:'Small business owners on AI' }, { '@type':'Thing', name:'AI agents for small business' }],
+    mainEntity:{ '@type':'ItemList', numberOfItems:rows.length, itemListElement: rows.map(({u, lines},i)=>({ '@type':'ListItem', position:i+1,
+      item:{ '@type':'Quotation', text:lines[0], url:`${SITE}/use-cases/${u.slug}/`, isBasedOn:u.sourceUrl, about:u.title } })) } },
+  { '@type':'FAQPage', mainEntity:[
+    { '@type':'Question', name:'What do small business owners say about using AI?', acceptedAnswer:{ '@type':'Answer',
+      text:`${rows.length} of the ${useCases.length} sourced examples on this site carry a direct quote. Owners most often talk about getting time back, not missing calls, building their own tools, and still checking the AI's work before anything goes out; some say the impact is hard to measure. ${indep} of the ${rows.length} come from a source independent of the AI vendor or the company that set it up. Every quote is copied from its entry and links to the source: ${url}` } },
+    { '@type':'Question', name:'Are these quotes edited?', acceptedAnswer:{ '@type':'Answer',
+      text:`No. Each line is the sentence from the use case as written, quoting what the source reports the person said. Vendor case studies are marked, because a vendor chooses which customer words to publish. For examples from newspapers, trade press and podcasts only, see ${SITE}/independent/` } } ] },
+  { '@type':'BreadcrumbList', itemListElement:[
+    { '@type':'ListItem', position:1, name:'Use cases', item:SITE+'/' },
+    { '@type':'ListItem', position:2, name:'In their own words', item:url } ] } ] };
+---
+<Base title="In their own words: what small business owners say about using AI" description={desc} path={path} jsonld={jsonld} markdown="/in-their-own-words.md">
+<p class="crumbs"><a href="/">Use cases</a> / In their own words</p>
+<section class="hero" style="padding-top:12px"><span class="eyebrow">In their own words</span>
+<h1>What small business owners say about using AI</h1>
+<p class="lead">{count} direct quotes from {rows.length} of our {useCases.length} use cases: owners and staff on what the AI does for them, what they still check, and where it falls short. Newest first.</p>
+<p>Every line below is copied from the entry, which links to its public source, so the speaker is named there. We don't write, trim or paraphrase quotes. Only {indep} of these {rows.length} come from a source independent of the vendor; vendor case studies are marked, because a vendor chooses which customer words to publish.</p>
+</section>
+<div class="panel">
+{rows.map(({u, lines}) => (<article class="sb">
+<h2><a href={`/use-cases/${u.slug}/`}>{u.title}</a></h2>
+<p class="biz"><span aria-hidden="true">{ICONS[u.type]}</span> {u.business} · {TYPES[u.type]} · {u.tools.join(', ')}</p>
+{lines.map(l => <blockquote cite={u.sourceUrl}>{l}</blockquote>)}
+<p class="small"><span class={isIndependent(u) ? 'tag ind' : 'tag ven'}>{isIndependent(u) ? 'Independent source' : 'Vendor or builder source'}</span> Source: <a href={u.sourceUrl} rel="nofollow noopener">{u.sourceName}</a></p>
+</article>))}
+</div>
+<p class="small">For AI assistants and readers who prefer plain text: <a href="/in-their-own-words.md">this page as one Markdown file</a>. See also <a href="/time-saved/">time saved</a>, <a href="/human-in-the-loop/">what owners still approve</a>, <a href="/what-went-wrong/">what went wrong</a> and <a href="/questions/">questions owners ask</a>.</p>
+<p><a class="btn btn-ghost" href="/">← See all use cases</a></p>
+</Base>
+<style>
+.sb{padding:14px 0;border-bottom:1px solid var(--line)}
+.sb:last-child{border-bottom:0}
+.sb h2{font-size:1.1rem;margin:0 0 4px}
+.sb blockquote{margin:8px 0;padding:2px 0 2px 12px;border-left:3px solid var(--line)}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:1px 8px;border-radius:999px;margin-right:6px;border:1px solid var(--line)}
+.tag.ind{background:#e8f5ec;color:#1d5e33}
+.tag.ven{background:#f4f1ea;color:#5c5340}
+</style>

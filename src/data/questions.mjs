@@ -10,6 +10,7 @@ import { setbackRows } from './setbacks.mjs';
 import { approvalRows } from './approvals.mjs';
 import { independentRows, isIndependent } from './independent.mjs';
 import { timeSavedRows } from './timesaved.mjs';
+import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
 const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
@@ -73,5 +74,9 @@ export function questions(){
   qs.push({ key: 'how-much-time-does-ai-save', q: 'How much time does AI actually save a small business?',
     a: `It varies widely, and most sources don't measure it. ${plural(saved.length, 'entry', 'entries')} of ${total} state a time figure, from minutes saved on one task to 20 or more hours a week of admin. ${plural(savedIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor or the company that set it up; the rest are vendor-reported, and almost all figures are the owner's or vendor's own estimate. Each figure is quoted from its entry and linked to its source.`,
     hub: ['/time-saved/', 'Every reported time saving, quoted'], examples: (savedIndep.length ? savedIndep : saved).slice(0, 3).map(r => r.u) });
+  const quotes = quoteRows(), quotesIndep = quotes.filter(r => isIndependent(r.u));
+  qs.push({ key: 'what-do-owners-say', q: 'What do small business owners say about using AI, in their own words?',
+    a: `${plural(quotes.length, 'entry carries', 'entries carry')} a direct quote from the owner, staff or another named person. They talk most about getting time back, no longer missing calls, building their own tools and still checking the AI's work before anything goes out; some say the impact is hard to measure. ${plural(quotesIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor or the company that set it up. Each quote is copied unedited from its entry and linked to its source.`,
+    hub: ['/in-their-own-words/', 'Every direct quote, unedited'], examples: (quotesIndep.length ? quotesIndep : quotes).slice(0, 3).map(r => r.u) });
   return qs;
 }
