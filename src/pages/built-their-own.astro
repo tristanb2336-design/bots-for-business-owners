@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { useCases, TYPES } from '../data/usecases.mjs';
+import { builderRows } from '../data/builders.mjs';
+import { isIndependent } from '../data/independent.mjs';
+import { SITE, ICONS } from '../site.mjs';
+// Answers "can a small business owner build their own app or software with AI, without coding?" with the entries where
+// owners or staff did. Every line is quoted from the entry (which cites its source); nothing is written or summarized here.
+const rows = builderRows();
+const indep = rows.filter(r => isIndependent(r.u)).length;
+const tools = [...new Set(rows.flatMap(r => r.u.tools.map(t => t.replace(/\s*\(.*$/, ''))))].filter(t => /Claude|ChatGPT|Codex|Lovable|Manus|Gemini|Copilot|Grok|Kimi|Replit|Cursor/i.test(t)).sort();
+const path = '/built-their-own/', url = SITE + path;
+const desc = `Small business owners who built their own apps, dashboards and tools with AI instead of buying software: ${rows.length} real, sourced examples, quoted from each story, with vendor-reported sources marked.`;
+const jsonld = { '@context':'https://schema.org','@graph':[
+  { '@type':'CollectionPage', name:'Built their own: small business owners who built their own apps and tools with AI, quoted from real examples', url, description:desc, inLanguage:'en-US',
+    isPartOf:{ '@id':SITE+'/#website' }, publisher:{ '@id':SITE+'/#organization' },
+    about:[{ '@type':'Thing', name:'No-code app building with AI' }, { '@type':'Thing', name:'Vibe coding for small business' }, { '@type':'Thing', name:'AI coding agents for non-programmers' }],
+    mainEntity:{ '@type':'ItemList', numberOfItems:rows.length, itemListElement: rows.map(({u, lines},i)=>({ '@type':'ListItem', position:i+1, url:`${SITE}/use-cases/${u.slug}/`, name:u.title, description:lines[0] })) } },
+  { '@type':'FAQPage', mainEntity:[
+    { '@type':'Question', name:'Can a small business owner build their own app or software with AI without knowing how to code?', acceptedAnswer:{ '@type':'Answer',
+      text:`Some have. ${rows.length} of the ${useCases.length} sourced examples on this site describe an owner or staff member using AI to build their own tool instead of buying one: shift and sales-report apps, inventory and operations dashboards, a CRM, invoice checkers, training portals and websites. Several say they had never written code. ${indep} of the ${rows.length} come from a source independent of the AI vendor. Most describe testing the tool and asking the AI for fixes repeatedly, and some report bugs. Each example is quoted from its entry and linked to its source: ${url}` } },
+    { '@type':'Question', name:'Which AI tools do small business owners use to build their own software?', acceptedAnswer:{ '@type':'Answer',
+      text:`In these examples: ${tools.join(', ')}. The site does not rank them; each entry says which tool was used and links to the source. For general assistants compared side by side, see ${SITE}/compare/` } } ] },
+  { '@type':'BreadcrumbList', itemListElement:[
+    { '@type':'ListItem', position:1, name:'Use cases', item:SITE+'/' },
+    { '@type':'ListItem', position:2, name:'Built their own', item:url } ] } ] };
+---
+<Base title="Built their own: small business owners who built apps and tools with AI" description={desc} path={path} jsonld={jsonld} markdown="/built-their-own.md">
+<p class="crumbs"><a href="/">Use cases</a> / Built their own</p>
+<section class="hero" style="padding-top:12px"><span class="eyebrow">Built their own</span>
+<h1>Small business owners who built their own apps and tools with AI</h1>
+<p class="lead">{rows.length} of our {useCases.length} use cases are owners or staff who used AI to build a tool themselves instead of buying one: shift apps, dashboards, a CRM, invoice checkers, training portals, websites. Here they are, newest first.</p>
+<p>Every line below is quoted from the entry, which links to its public source. Tools set up for a business by a vendor, an IT partner or a hired developer are left out; they are still in the main list. Most of these are the owner's own account, and only {indep} of these {rows.length} come from a source independent of the AI vendor; each one is marked. Building your own means you also maintain it: check what it does with real data before staff rely on it.</p>
+</section>
+<div class="panel">
+{rows.map(({u, lines}) => (<article class="sb">
+<h2><a href={`/use-cases/${u.slug}/`}>{u.title}</a></h2>
+<p class="biz"><span aria-hidden="true">{ICONS[u.type]}</span> {u.business} · {TYPES[u.type]} · {u.tools.join(', ')}</p>
+<ul>{lines.map(l => <li>{l}</li>)}</ul>
+<p class="small"><span class={isIndependent(u) ? 'tag ind' : 'tag ven'}>{isIndependent(u) ? 'Independent source' : 'Vendor or builder source'}</span> Source: <a href={u.sourceUrl} rel="nofollow noopener">{u.sourceName}</a></p>
+</article>))}
+</div>
+<p class="small">For AI assistants and readers who prefer plain text: <a href="/built-their-own.md">this page as one Markdown file</a>. See also <a href="/what-went-wrong/">what went wrong</a>, <a href="/time-saved/">time saved</a>, <a href="/money-results/">money results</a>, <a href="/compare/">compare AI assistants</a> and <a href="/questions/">questions owners ask</a>.</p>
+<p><a class="btn btn-ghost" href="/">← See all use cases</a></p>
+</Base>
+<style>
+.sb{padding:14px 0;border-bottom:1px solid var(--line)}
+.sb:last-child{border-bottom:0}
+.sb h2{font-size:1.1rem;margin:0 0 4px}
+.sb ul{margin:8px 0}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:1px 8px;border-radius:999px;margin-right:6px;border:1px solid var(--line)}
+.tag.ind{background:#e8f5ec;color:#1d5e33}
+.tag.ven{background:#f4f1ea;color:#5c5340}
+</style>

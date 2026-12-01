@@ -11,6 +11,7 @@ import { approvalRows } from './approvals.mjs';
 import { independentRows, isIndependent } from './independent.mjs';
 import { timeSavedRows } from './timesaved.mjs';
 import { moneyRows } from './money.mjs';
+import { builderRows } from './builders.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -83,5 +84,9 @@ export function questions(){
   qs.push({ key: 'what-do-owners-say', q: 'What do small business owners say about using AI, in their own words?',
     a: `${plural(quotes.length, 'entry carries', 'entries carry')} a direct quote from the owner, staff or another named person. They talk most about getting time back, no longer missing calls, building their own tools and still checking the AI's work before anything goes out; some say the impact is hard to measure. ${plural(quotesIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor or the company that set it up. Each quote is copied unedited from its entry and linked to its source.`,
     hub: ['/in-their-own-words/', 'Every direct quote, unedited'], examples: (quotesIndep.length ? quotesIndep : quotes).slice(0, 3).map(r => r.u) });
+  const built = builderRows(), builtIndep = built.filter(r => isIndependent(r.u));
+  qs.push({ key: 'can-owners-build-their-own-apps-with-ai', q: 'Can a small business owner build their own app or software with AI, without coding?',
+    a: `Some have. ${plural(built.length, 'entry describes', 'entries describe')} an owner or staff member using AI to build their own tool instead of buying one: shift and sales-report apps, inventory and operations dashboards, a CRM, invoice checkers, training portals and websites, mostly with Claude, Claude Code, ChatGPT or Codex. Several say they had never written code; most describe testing the result and asking the AI for fixes over and over. ${plural(builtIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source; tools set up by vendors or hired developers are left out.`,
+    hub: ['/built-their-own/', 'Every owner-built tool, quoted'], extra: ['/compare/', 'Compare AI assistants'], examples: (builtIndep.length ? builtIndep : built).slice(0, 3).map(r => r.u) });
   return qs;
 }
