@@ -20,10 +20,14 @@ export const COUNTRIES = {
   'australia': { name: 'Australia', short: 'Australia' },
   'singapore': { name: 'Singapore', short: 'Singapore' },
   'belgium': { name: 'Belgium', short: 'Belgium' },
+  'south-korea': { name: 'South Korea', short: 'South Korea' },
 };
 
 // slug -> [country key, place as stated in the entry]
 export const PLACES = {
+  'roofer-ai-photo-estimates-from-customer-driveway-rave-renovation': ['united-states', 'Greenville, South Carolina area'],
+  'hair-salon-bookingbee-ai-receptionist-24-7-bookings-ford-salon': ['canada', 'Canada'],
+  'cafe-owner-mamong-ai-agent-drafts-review-replies-dough-house': ['south-korea', 'Yeoksam-dong, Seoul'],
   'online-boutique-meta-muse-agent-inbox-grant-email-cleanup-jaeluxe-shoetique': ['united-states', 'Columbus, Ohio'],
   'equipment-dealer-telnyx-ai-receptionist-every-call-answered-chupp-industrial': ['united-states', 'Chouteau, Oklahoma'],
   'bakery-owner-claude-built-shift-sales-report-apps-chatgpt-calories-bakery-heidi': ['japan', 'Japan'],

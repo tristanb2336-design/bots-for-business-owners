@@ -12,6 +12,7 @@ import { independentRows, isIndependent } from './independent.mjs';
 import { timeSavedRows } from './timesaved.mjs';
 import { moneyRows } from './money.mjs';
 import { builderRows } from './builders.mjs';
+import { soloRows } from './solo.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -88,5 +89,9 @@ export function questions(){
   qs.push({ key: 'can-owners-build-their-own-apps-with-ai', q: 'Can a small business owner build their own app or software with AI, without coding?',
     a: `Some have. ${plural(built.length, 'entry describes', 'entries describe')} an owner or staff member using AI to build their own tool instead of buying one: shift and sales-report apps, inventory and operations dashboards, a CRM, invoice checkers, training portals and websites, mostly with Claude, Claude Code, ChatGPT or Codex. Several say they had never written code; most describe testing the result and asking the AI for fixes over and over. ${plural(builtIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source; tools set up by vendors or hired developers are left out.`,
     hub: ['/built-their-own/', 'Every owner-built tool, quoted'], extra: ['/compare/', 'Compare AI assistants'], examples: (builtIndep.length ? builtIndep : built).slice(0, 3).map(r => r.u) });
+  const solo = soloRows(), soloIndep = solo.filter(r => isIndependent(r.u));
+  qs.push({ key: 'how-can-a-one-person-business-use-ai', q: 'How can a one-person business with no staff use AI agents?',
+    a: `${plural(solo.length, 'entry is', 'entries are')} a business run by one person, as the entry itself says. They hand AI the phone and WhatsApp messages while they are working, quick replies to new leads, flyers and marketing emails, planning and paperwork, and their own order forms and reports. ${plural(soloIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
+    hub: ['/solo-owners/', 'Every one-person business, quoted'], extra: ['/costs/', 'Costs and setup time'], examples: (soloIndep.length ? soloIndep : solo).slice(0, 3).map(r => r.u) });
   return qs;
 }
