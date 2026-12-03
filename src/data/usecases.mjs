@@ -1286,8 +1286,8 @@ export const useCases = [
   cost: null,
   setupTime: null,
   start: ["Time how long your typical customer reply takes now.", "Paste one real inquiry into an AI assistant, ask for a draft in your voice, and edit it before sending.", "If you run more than one business, tell it which one each email is for until it learns the difference.", "When the tone slips back to generic, paste in a reply you liked and ask it to match that."],
-  sourceName: "Artificial Reality Media: Ten minutes to one: answering inquiries with ChatGPT (from its podcast interview with the owner)",
-  sourceUrl: "https://intelligence.artificialrealitymedia.com/ai-email-inquiries-small-shop/",
+  sourceName: "Artificial Reality podcast, Season 2 Episode 2: The Secret AI Strategy This Small NYC Business Uses to Save Thousands (interview with the owners, September 1, 2026), episode page on Spotify; the publisher's earlier article page (intelligence.artificialrealitymedia.com) is no longer online; checked December 3, 2026",
+  sourceUrl: "https://creators.spotify.com/pod/profile/artificial-reality/episodes/The-Secret-AI-Strategy-This-Small-NYC-Business-Uses-to-Save-Thousands-e3o6v9r",
 },
 {
   slug: "family-gift-shops-square-ai-forecasts-handmade-candle-batches-comfortably-chic",
