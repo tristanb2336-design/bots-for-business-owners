@@ -25,6 +25,9 @@ export const COUNTRIES = {
 
 // slug -> [country key, place as stated in the entry]
 export const PLACES = {
+  'flooring-blinds-shop-claude-built-voice-quoting-app-floors-2-go': ['australia', 'St Agnes, Adelaide, South Australia'],
+  'one-man-flooring-firm-gemini-social-posts-six-years-job-data-grimley-flooring': ['united-kingdom', 'Eastbourne, East Sussex, England'],
+  'sole-trader-builder-gemini-voice-notes-to-customer-emails-paint-mockups-daniel-smoker': ['united-kingdom', 'Surrey, England'],
   'roofer-ai-photo-estimates-from-customer-driveway-rave-renovation': ['united-states', 'Greenville, South Carolina area'],
   'hair-salon-bookingbee-ai-receptionist-24-7-bookings-ford-salon': ['canada', 'Canada'],
   'cafe-owner-mamong-ai-agent-drafts-review-replies-dough-house': ['south-korea', 'Yeoksam-dong, Seoul'],

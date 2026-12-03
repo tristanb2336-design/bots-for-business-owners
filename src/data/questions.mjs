@@ -13,6 +13,7 @@ import { timeSavedRows } from './timesaved.mjs';
 import { moneyRows } from './money.mjs';
 import { builderRows } from './builders.mjs';
 import { soloRows } from './solo.mjs';
+import { voiceRows } from './voice.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -93,5 +94,9 @@ export function questions(){
   qs.push({ key: 'how-can-a-one-person-business-use-ai', q: 'How can a one-person business with no staff use AI agents?',
     a: `${plural(solo.length, 'entry is', 'entries are')} a business run by one person, as the entry itself says. They hand AI the phone and WhatsApp messages while they are working, quick replies to new leads, flyers and marketing emails, planning and paperwork, and their own order forms and reports. ${plural(soloIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
     hub: ['/solo-owners/', 'Every one-person business, quoted'], extra: ['/costs/', 'Costs and setup time'], examples: (soloIndep.length ? soloIndep : solo).slice(0, 3).map(r => r.u) });
+  const voice = voiceRows(), voiceIndep = voice.filter(r => isIndependent(r.u));
+  qs.push({ key: 'can-i-talk-to-ai-instead-of-typing', q: 'Can I just talk to an AI assistant instead of typing, out on a job?',
+    a: `${plural(voice.length, 'entry says', 'entries say')} the owner or staff use AI by voice: dictating notes that become customer or supplier emails, dictating job scopes that become estimates, logging loads and field notes by voice, taking an order out loud, or running their own app by voice. ${plural(voiceIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source; AI phone agents that talk to callers are a separate job.`,
+    hub: ['/voice-and-dictation/', 'Every owner who talks to their AI, quoted'], extra: ['/jobs/phone-answering/', 'AI that answers the phone'], examples: (voiceIndep.length ? voiceIndep : voice).slice(0, 3).map(r => r.u) });
   return qs;
 }
