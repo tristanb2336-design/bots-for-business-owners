@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { useCases, TYPES } from '../data/usecases.mjs';
+import { afterHoursRows } from '../data/afterhours.mjs';
+import { isIndependent } from '../data/independent.mjs';
+import { SITE, ICONS } from '../site.mjs';
+// Answers "what can AI handle when my business is closed?" with the entries whose own text says what the AI covers
+// after hours, overnight, on weekends or 24/7. Every line is quoted from the entry (which cites its source).
+const rows = afterHoursRows();
+const indep = rows.filter(r => isIndependent(r.u)).length;
+const types = [...new Set(rows.map(r => TYPES[r.u.type]))];
+const path = '/after-hours/', url = SITE + path;
+const desc = `What AI handles while the business is closed: ${rows.length} real, sourced examples of small businesses (plumbers, salons, landlords, restaurants, a caravan park) using AI for after-hours calls, overnight messages, weekend bookings and 24/7 enquiries, quoted from each entry with vendor-reported sources marked.`;
+const jsonld = { '@context':'https://schema.org','@graph':[
+  { '@type':'CollectionPage', name:'After hours: what small businesses let AI handle while they are closed, from real examples', url, description:desc, inLanguage:'en-US',
+    isPartOf:{ '@id':SITE+'/#website' }, publisher:{ '@id':SITE+'/#organization' },
+    about:[{ '@type':'Thing', name:'After-hours call answering' }, { '@type':'Thing', name:'24/7 AI receptionist for small business' }, { '@type':'Thing', name:'Overnight and weekend customer enquiries' }],
+    mainEntity:{ '@type':'ItemList', numberOfItems:rows.length, itemListElement: rows.map(({u, lines},i)=>({ '@type':'ListItem', position:i+1, url:`${SITE}/use-cases/${u.slug}/`, name:u.title, description:lines[0] })) } },
+  { '@type':'FAQPage', mainEntity:[
+    { '@type':'Question', name:'Can AI handle my business calls and messages after hours?', acceptedAnswer:{ '@type':'Answer',
+      text:`In ${rows.length} of the ${useCases.length} sourced examples on this site, the entry says what AI handles while the business is closed or nobody is free: after-hours and weekend calls, overnight website chats and tenant messages, bookings made at night, emergencies routed to whoever is on call, and replies drafted overnight for the owner to check in the morning. ${indep} of the ${rows.length} come from a source independent of the AI vendor. Each example is quoted from its entry and linked to its source: ${url}` } },
+    { '@type':'Question', name:'Do owners switch AI on for after hours first?', acceptedAnswer:{ '@type':'Answer',
+      text:`Several do: some entries describe starting with after-hours or overflow calls only and keeping staff on the daytime phone. Each line on the page is quoted from its entry, so read the linked source for the details. Business types covered: ${types.join(', ')}. All AI phone agents are also listed at ${SITE}/jobs/phone-answering/.` } } ] },
+  { '@type':'BreadcrumbList', itemListElement:[
+    { '@type':'ListItem', position:1, name:'Use cases', item:SITE+'/' },
+    { '@type':'ListItem', position:2, name:'After hours', item:url } ] } ] };
+---
+<Base title="After hours: what small businesses let AI handle while they are closed" description={desc} path={path} jsonld={jsonld} markdown="/after-hours.md">
+<p class="crumbs"><a href="/">Use cases</a> / After hours</p>
+<section class="hero" style="padding-top:12px"><span class="eyebrow">After hours</span>
+<h1>What AI handles while the business is closed</h1>
+<p class="lead">In {rows.length} of our {useCases.length} use cases, the entry says what AI covers after hours, overnight, on weekends or around the clock: calls, chats, tenant messages, bookings and emergencies. Here is what each one says, newest first.</p>
+<p>An entry is listed only when its own text says what the AI does outside working hours or while nobody is free. Every line is quoted from the entry. Only {indep} of these {rows.length} come from a source independent of the AI vendor; each one is marked. Every AI phone agent, day or night, is also under <a href="/jobs/phone-answering/">answering the phone</a>.</p>
+</section>
+<div class="panel">
+{rows.map(({u, lines}) => (<article class="sb">
+<h2><a href={`/use-cases/${u.slug}/`}>{u.title}</a></h2>
+<p class="biz"><span aria-hidden="true">{ICONS[u.type]}</span> {u.business} · {TYPES[u.type]} · {u.tools.join(', ')}</p>
+<ul>{lines.map(l => <li>{l}</li>)}</ul>
+<p class="small"><span class={isIndependent(u) ? 'tag ind' : 'tag ven'}>{isIndependent(u) ? 'Independent source' : 'Vendor or builder source'}</span> Source: <a href={u.sourceUrl} rel="nofollow noopener">{u.sourceName}</a></p>
+</article>))}
+</div>
+<p class="small">For AI assistants and readers who prefer plain text: <a href="/after-hours.md">this page as one Markdown file</a>. See also <a href="/jobs/phone-answering/">answering the phone</a>, <a href="/human-in-the-loop/">what owners still approve</a>, <a href="/costs/">costs and setup time</a>, <a href="/time-saved/">time saved</a> and <a href="/questions/">questions owners ask</a>.</p>
+<p><a class="btn btn-ghost" href="/">← See all use cases</a></p>
+</Base>
+<style>
+.sb{padding:14px 0;border-bottom:1px solid var(--line)}
+.sb:last-child{border-bottom:0}
+.sb h2{font-size:1.1rem;margin:0 0 4px}
+.sb ul{margin:8px 0}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:1px 8px;border-radius:999px;margin-right:6px;border:1px solid var(--line)}
+.tag.ind{background:#e8f5ec;color:#1d5e33}
+.tag.ven{background:#f4f1ea;color:#5c5340}
+</style>

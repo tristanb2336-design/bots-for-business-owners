@@ -14,6 +14,7 @@ import { moneyRows } from './money.mjs';
 import { builderRows } from './builders.mjs';
 import { soloRows } from './solo.mjs';
 import { voiceRows } from './voice.mjs';
+import { afterHoursRows } from './afterhours.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -98,5 +99,9 @@ export function questions(){
   qs.push({ key: 'can-i-talk-to-ai-instead-of-typing', q: 'Can I just talk to an AI assistant instead of typing, out on a job?',
     a: `${plural(voice.length, 'entry says', 'entries say')} the owner or staff use AI by voice: dictating notes that become customer or supplier emails, dictating job scopes that become estimates, logging loads and field notes by voice, taking an order out loud, or running their own app by voice. ${plural(voiceIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source; AI phone agents that talk to callers are a separate job.`,
     hub: ['/voice-and-dictation/', 'Every owner who talks to their AI, quoted'], extra: ['/jobs/phone-answering/', 'AI that answers the phone'], examples: (voiceIndep.length ? voiceIndep : voice).slice(0, 3).map(r => r.u) });
+  const after = afterHoursRows(), afterIndep = after.filter(r => isIndependent(r.u));
+  qs.push({ key: 'can-ai-handle-calls-after-hours', q: 'Can AI handle my calls and messages after hours, when the business is closed?',
+    a: `${plural(after.length, 'entry says', 'entries say')} what AI handles while the business is closed or nobody is free: after-hours and weekend calls, overnight website chats and tenant messages, bookings made at night, emergencies routed to whoever is on call, and replies drafted overnight for the owner to check in the morning. Several started with after-hours or overflow calls only. ${plural(afterIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
+    hub: ['/after-hours/', 'Everything AI handles after hours, quoted'], extra: ['/jobs/phone-answering/', 'AI that answers the phone'], examples: (afterIndep.length ? afterIndep : after).slice(0, 3).map(r => r.u) });
   return qs;
 }
