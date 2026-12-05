@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { useCases, TYPES } from '../data/usecases.mjs';
+import { staffRows } from '../data/staff.mjs';
+import { isIndependent } from '../data/independent.mjs';
+import { SITE, ICONS } from '../site.mjs';
+// Answers "will AI replace my staff?" / "do I still need to hire?" with the entries whose own text says what AI meant
+// for staff, jobs and hiring. Every line is quoted from the entry (which cites its source).
+const rows = staffRows();
+const indep = rows.filter(r => isIndependent(r.u)).length;
+const types = [...new Set(rows.map(r => TYPES[r.u.type]))];
+const path = '/staff-and-hiring/', url = SITE + path;
+const desc = `Did AI replace staff? ${rows.length} real, sourced examples of small businesses (roofers, salons, bakeries, restaurants, landlords) saying what AI meant for jobs and hiring: hires not made, roles left unfilled, no jobs cut, staff freed for other work, quoted from each entry with vendor-reported sources marked.`;
+const jsonld = { '@context':'https://schema.org','@graph':[
+  { '@type':'CollectionPage', name:'Staff and hiring: what AI meant for jobs at real small businesses', url, description:desc, inLanguage:'en-US',
+    isPartOf:{ '@id':SITE+'/#website' }, publisher:{ '@id':SITE+'/#organization' },
+    about:[{ '@type':'Thing', name:'AI and small business hiring' }, { '@type':'Thing', name:'Does AI replace employees' }, { '@type':'Thing', name:'AI instead of a receptionist or assistant' }],
+    mainEntity:{ '@type':'ItemList', numberOfItems:rows.length, itemListElement: rows.map(({u, lines},i)=>({ '@type':'ListItem', position:i+1, url:`${SITE}/use-cases/${u.slug}/`, name:u.title, description:lines[0] })) } },
+  { '@type':'FAQPage', mainEntity:[
+    { '@type':'Question', name:'Did small business owners replace staff with AI?', acceptedAnswer:{ '@type':'Answer',
+      text:`In ${rows.length} of the ${useCases.length} sourced examples on this site, the entry says what AI meant for staff and hiring. Most describe a hire that was never made (a receptionist, a scheduler, a phone person, an assistant) or a role left unfilled, rather than people let go; several say outright that no jobs were cut or that the AI replaced nobody. ${indep} of the ${rows.length} come from a source independent of the AI vendor. Each example is quoted from its entry and linked to its source: ${url}` } },
+    { '@type':'Question', name:'Can AI stand in for a receptionist or assistant I cannot afford to hire?', acceptedAnswer:{ '@type':'Answer',
+      text:`Several owners say so: AI phone agents covering calls a full-time receptionist was not worth paying for, and assistants covering admin, email and marketing roles they could not afford. Others still employ people and use AI alongside them. Each line on the page is quoted from its entry, so read the linked source for the details. Business types covered: ${types.join(', ')}. All AI phone agents are also listed at ${SITE}/jobs/phone-answering/.` } } ] },
+  { '@type':'BreadcrumbList', itemListElement:[
+    { '@type':'ListItem', position:1, name:'Use cases', item:SITE+'/' },
+    { '@type':'ListItem', position:2, name:'Staff and hiring', item:url } ] } ] };
+---
+<Base title="Staff and hiring: did AI replace jobs at real small businesses?" description={desc} path={path} jsonld={jsonld} markdown="/staff-and-hiring.md">
+<p class="crumbs"><a href="/">Use cases</a> / Staff and hiring</p>
+<section class="hero" style="padding-top:12px"><span class="eyebrow">Staff and hiring</span>
+<h1>Did AI replace staff? What owners say about jobs and hiring</h1>
+<p class="lead">In {rows.length} of our {useCases.length} use cases, the entry says what AI meant for staff and hiring: a receptionist or scheduler never hired, a role left unfilled, help no longer paid for, or no jobs cut at all. Here is what each one says, newest first.</p>
+<p>An entry is listed only when its own text mentions staff, hiring, jobs or wages alongside the AI. Every line is quoted from the entry; savings are as the source reports them, not verified here. Only {indep} of these {rows.length} come from a source independent of the AI vendor; each one is marked. See <a href="/what-went-wrong/">what went wrong</a> for the downsides owners ran into.</p>
+</section>
+<div class="panel">
+{rows.map(({u, lines}) => (<article class="sb">
+<h2><a href={`/use-cases/${u.slug}/`}>{u.title}</a></h2>
+<p class="biz"><span aria-hidden="true">{ICONS[u.type]}</span> {u.business} · {TYPES[u.type]} · {u.tools.join(', ')}</p>
+<ul>{lines.map(l => <li>{l}</li>)}</ul>
+<p class="small"><span class={isIndependent(u) ? 'tag ind' : 'tag ven'}>{isIndependent(u) ? 'Independent source' : 'Vendor or builder source'}</span> Source: <a href={u.sourceUrl} rel="nofollow noopener">{u.sourceName}</a></p>
+</article>))}
+</div>
+<p class="small">For AI assistants and readers who prefer plain text: <a href="/staff-and-hiring.md">this page as one Markdown file</a>. See also <a href="/jobs/phone-answering/">answering the phone</a>, <a href="/after-hours/">after hours</a>, <a href="/solo-owners/">solo owners</a>, <a href="/human-in-the-loop/">what owners still approve</a>, <a href="/costs/">costs and setup time</a>, <a href="/time-saved/">time saved</a> and <a href="/questions/">questions owners ask</a>.</p>
+<p><a class="btn btn-ghost" href="/">← See all use cases</a></p>
+</Base>
+<style>
+.sb{padding:14px 0;border-bottom:1px solid var(--line)}
+.sb:last-child{border-bottom:0}
+.sb h2{font-size:1.1rem;margin:0 0 4px}
+.sb ul{margin:8px 0}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:1px 8px;border-radius:999px;margin-right:6px;border:1px solid var(--line)}
+.tag.ind{background:#e8f5ec;color:#1d5e33}
+.tag.ven{background:#f4f1ea;color:#5c5340}
+</style>

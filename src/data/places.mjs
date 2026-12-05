@@ -25,6 +25,9 @@ export const COUNTRIES = {
 
 // slug -> [country key, place as stated in the entry]
 export const PLACES = {
+  'landlord-pam-ai-maintenance-coordinator-19-units-stephanie-cabral': ['united-states', 'Connecticut'],
+  'florist-chatgpt-notion-admin-wedding-visuals-florifera': ['france', 'Bordeaux and Paris, France'],
+  'landscaping-company-gohighlevel-ai-voice-agent-813-calls-lawn-frogs': ['united-states', 'Metro Atlanta, Georgia'],
   'auto-detailing-studio-marlie-ai-receptionist-229-leads-exclusive-paint-protection': ['united-states', 'Charlotte and Lake Norman, North Carolina'],
   'caravan-park-parkpa-ai-receptionist-5569-calls-289-bookings-stanthorpe-holiday-park': ['australia', 'Stanthorpe, Queensland'],
   'waterfront-restaurant-calibrate-ai-phone-agent-15000-calls-booking-links-claudios': ['united-states', 'Greenport, New York'],

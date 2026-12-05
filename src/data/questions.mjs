@@ -15,6 +15,7 @@ import { builderRows } from './builders.mjs';
 import { soloRows } from './solo.mjs';
 import { voiceRows } from './voice.mjs';
 import { afterHoursRows } from './afterhours.mjs';
+import { staffRows } from './staff.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -103,5 +104,9 @@ export function questions(){
   qs.push({ key: 'can-ai-handle-calls-after-hours', q: 'Can AI handle my calls and messages after hours, when the business is closed?',
     a: `${plural(after.length, 'entry says', 'entries say')} what AI handles while the business is closed or nobody is free: after-hours and weekend calls, overnight website chats and tenant messages, bookings made at night, emergencies routed to whoever is on call, and replies drafted overnight for the owner to check in the morning. Several started with after-hours or overflow calls only. ${plural(afterIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
     hub: ['/after-hours/', 'Everything AI handles after hours, quoted'], extra: ['/jobs/phone-answering/', 'AI that answers the phone'], examples: (afterIndep.length ? afterIndep : after).slice(0, 3).map(r => r.u) });
+  const staff = staffRows(), staffIndep = staff.filter(r => isIndependent(r.u));
+  qs.push({ key: 'will-ai-replace-my-staff', q: 'Will AI replace my staff, or mean I do not need to hire?',
+    a: `${plural(staff.length, 'entry says', 'entries say')} what AI meant for staff and hiring. Most describe a hire that was never made (a receptionist, a scheduler, a phone person, an assistant) or a role left unfilled, rather than people let go, and several say outright that no jobs were cut or that the AI replaced nobody. ${plural(staffIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source; savings are as reported.`,
+    hub: ['/staff-and-hiring/', 'What owners say about jobs and hiring, quoted'], extra: ['/what-went-wrong/', 'What went wrong'], examples: (staffIndep.length ? staffIndep : staff).slice(0, 3).map(r => r.u) });
   return qs;
 }
