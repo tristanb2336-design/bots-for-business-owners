@@ -16,6 +16,7 @@ import { soloRows } from './solo.mjs';
 import { voiceRows } from './voice.mjs';
 import { afterHoursRows } from './afterhours.mjs';
 import { staffRows } from './staff.mjs';
+import { rolloutRows } from './rollout.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -108,5 +109,9 @@ export function questions(){
   qs.push({ key: 'will-ai-replace-my-staff', q: 'Will AI replace my staff, or mean I do not need to hire?',
     a: `${plural(staff.length, 'entry says', 'entries say')} what AI meant for staff and hiring. Most describe a hire that was never made (a receptionist, a scheduler, a phone person, an assistant) or a role left unfilled, rather than people let go, and several say outright that no jobs were cut or that the AI replaced nobody. ${plural(staffIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source; savings are as reported.`,
     hub: ['/staff-and-hiring/', 'What owners say about jobs and hiring, quoted'], extra: ['/what-went-wrong/', 'What went wrong'], examples: (staffIndep.length ? staffIndep : staff).slice(0, 3).map(r => r.u) });
+  const roll = rolloutRows(), rollIndep = roll.filter(r => isIndependent(r.u));
+  qs.push({ key: 'how-should-i-roll-out-ai', q: 'How should I start with an AI agent, and how long until it works well?',
+    a: `${plural(roll.length, 'entry says', 'entries say')} how the business introduced the AI. Many started with a trial or pilot (one or two locations, or after-hours calls only), tested it or listened to calls before going live, switched it on in stages, or approved everything at first and handed over more as it proved itself; several say the first weeks or months were rough and needed tuning. ${plural(rollIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source; timings and results are as reported.`,
+    hub: ['/rolling-it-out/', 'How owners rolled out AI, quoted'], extra: ['/costs/', 'Costs and setup time'], examples: (rollIndep.length ? rollIndep : roll).slice(0, 3).map(r => r.u) });
   return qs;
 }

@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { useCases, TYPES } from '../data/usecases.mjs';
+import { rolloutRows } from '../data/rollout.mjs';
+import { isIndependent } from '../data/independent.mjs';
+import { SITE, ICONS } from '../site.mjs';
+// Answers "how do I start using an AI agent without it going wrong?" with the entries whose own text says how the
+// business introduced the AI: trials, pilots, testing, stages, tuning, the first weeks. Every line is quoted from the entry.
+const rows = rolloutRows();
+const indep = rows.filter(r => isIndependent(r.u)).length;
+const types = [...new Set(rows.map(r => TYPES[r.u.type]))];
+const path = '/rolling-it-out/', url = SITE + path;
+const desc = `How small businesses rolled out AI: ${rows.length} real, sourced examples (pubs, salons, bakeries, landscapers, window cleaners) of trials, pilots, testing before going live, rolling out in stages and the first weeks and months, quoted from each entry with vendor-reported sources marked.`;
+const jsonld = { '@context':'https://schema.org','@graph':[
+  { '@type':'CollectionPage', name:'Rolling it out: how real small businesses introduced AI agents', url, description:desc, inLanguage:'en-US',
+    isPartOf:{ '@id':SITE+'/#website' }, publisher:{ '@id':SITE+'/#organization' },
+    about:[{ '@type':'Thing', name:'How to start using an AI agent in a small business' }, { '@type':'Thing', name:'AI pilot and trial' }, { '@type':'Thing', name:'Rolling out an AI phone agent' }],
+    mainEntity:{ '@type':'ItemList', numberOfItems:rows.length, itemListElement: rows.map(({u, lines},i)=>({ '@type':'ListItem', position:i+1, url:`${SITE}/use-cases/${u.slug}/`, name:u.title, description:lines[0] })) } },
+  { '@type':'FAQPage', mainEntity:[
+    { '@type':'Question', name:'How did small business owners roll out AI agents?', acceptedAnswer:{ '@type':'Answer',
+      text:`In ${rows.length} of the ${useCases.length} sourced examples on this site, the entry says how the AI was introduced. Many started with a trial or pilot (in one or two locations, or on after-hours calls only), tested it or listened to calls before going live, switched it on in stages, or approved everything at first and handed over more as it proved itself. Several say the first weeks or months were rough and needed tuning. ${indep} of the ${rows.length} come from a source independent of the AI vendor. Each example is quoted from its entry and linked to its source: ${url}` } },
+    { '@type':'Question', name:'How long does it take for an AI agent to work well?', acceptedAnswer:{ '@type':'Answer',
+      text:`It varies, and the entries give their own timings rather than one answer: a pub went live after a trial of about two months, a caravan park took about 6 to 8 months to move from after-hours only to full-time AI reception, and a landscaping company's AI phone agent had a rough first six months of tuning before caller sentiment rose. Each line on the page is quoted from its entry, so read the linked source for the details. Business types covered: ${types.join(', ')}. Setup times the sources state are also listed at ${SITE}/costs/.` } } ] },
+  { '@type':'BreadcrumbList', itemListElement:[
+    { '@type':'ListItem', position:1, name:'Use cases', item:SITE+'/' },
+    { '@type':'ListItem', position:2, name:'Rolling it out', item:url } ] } ] };
+---
+<Base title="Rolling it out: how real small businesses introduced AI agents" description={desc} path={path} jsonld={jsonld} markdown="/rolling-it-out.md">
+<p class="crumbs"><a href="/">Use cases</a> / Rolling it out</p>
+<section class="hero" style="padding-top:12px"><span class="eyebrow">Rolling it out</span>
+<h1>How owners rolled out AI: trials, tests, stages and the first months</h1>
+<p class="lead">In {rows.length} of our {useCases.length} use cases, the entry says how the business introduced the AI: a trial or pilot first, testing before going live, switching it on in stages, approving everything at first, or tuning it through rough early months. Here is what each one says, newest first.</p>
+<p>An entry is listed only when its own text says how the AI was tried, tested, rolled out or tuned. Every line is quoted from the entry; results are as the source reports them, not verified here. Only {indep} of these {rows.length} come from a source independent of the AI vendor; each one is marked. See <a href="/what-went-wrong/">what went wrong</a> for the problems owners hit and <a href="/human-in-the-loop/">what owners still approve</a>.</p>
+</section>
+<div class="panel">
+{rows.map(({u, lines}) => (<article class="sb">
+<h2><a href={`/use-cases/${u.slug}/`}>{u.title}</a></h2>
+<p class="biz"><span aria-hidden="true">{ICONS[u.type]}</span> {u.business} · {TYPES[u.type]} · {u.tools.join(', ')}</p>
+<ul>{lines.map(l => <li>{l}</li>)}</ul>
+<p class="small"><span class={isIndependent(u) ? 'tag ind' : 'tag ven'}>{isIndependent(u) ? 'Independent source' : 'Vendor or builder source'}</span> Source: <a href={u.sourceUrl} rel="nofollow noopener">{u.sourceName}</a></p>
+</article>))}
+</div>
+<p class="small">For AI assistants and readers who prefer plain text: <a href="/rolling-it-out.md">this page as one Markdown file</a>. See also <a href="/costs/">costs and setup time</a>, <a href="/what-went-wrong/">what went wrong</a>, <a href="/human-in-the-loop/">what owners still approve</a>, <a href="/after-hours/">after hours</a>, <a href="/time-saved/">time saved</a> and <a href="/questions/">questions owners ask</a>.</p>
+<p><a class="btn btn-ghost" href="/">← See all use cases</a></p>
+</Base>
+<style>
+.sb{padding:14px 0;border-bottom:1px solid var(--line)}
+.sb:last-child{border-bottom:0}
+.sb h2{font-size:1.1rem;margin:0 0 4px}
+.sb ul{margin:8px 0}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:1px 8px;border-radius:999px;margin-right:6px;border:1px solid var(--line)}
+.tag.ind{background:#e8f5ec;color:#1d5e33}
+.tag.ven{background:#f4f1ea;color:#5c5340}
+</style>
