@@ -17,6 +17,7 @@ import { voiceRows } from './voice.mjs';
 import { afterHoursRows } from './afterhours.mjs';
 import { staffRows } from './staff.mjs';
 import { rolloutRows } from './rollout.mjs';
+import { languageRows } from './languages.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -113,5 +114,9 @@ export function questions(){
   qs.push({ key: 'how-should-i-roll-out-ai', q: 'How should I start with an AI agent, and how long until it works well?',
     a: `${plural(roll.length, 'entry says', 'entries say')} how the business introduced the AI. Many started with a trial or pilot (one or two locations, or after-hours calls only), tested it or listened to calls before going live, switched it on in stages, or approved everything at first and handed over more as it proved itself; several say the first weeks or months were rough and needed tuning. ${plural(rollIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source; timings and results are as reported.`,
     hub: ['/rolling-it-out/', 'How owners rolled out AI, quoted'], extra: ['/costs/', 'Costs and setup time'], examples: (rollIndep.length ? rollIndep : roll).slice(0, 3).map(r => r.u) });
+  const lang = languageRows(), langIndep = lang.filter(r => isIndependent(r.u));
+  qs.push({ key: 'can-ai-speak-spanish', q: 'Can an AI agent talk to my customers in Spanish or another language?',
+    a: `${plural(lang.length, 'entry says', 'entries say')} the AI works in more than one language or translates: phone agents that answer in English and Spanish, an AI host that takes orders in several languages, a bakery whose customers order through Claude in English, French or Arabic, ChatGPT translating with suppliers or contractors, and owners using AI to write in a second language. ${plural(langIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source; results are as reported.`,
+    hub: ['/languages/', 'AI in more than one language, quoted'], extra: ['/after-hours/', 'After hours'], examples: (langIndep.length ? langIndep : lang).slice(0, 3).map(r => r.u) });
   return qs;
 }

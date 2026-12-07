@@ -2789,4 +2789,78 @@ export const useCases = [
   sourceName: "Meta for Business news, The Second Brain on a Sixth-Generation Farm (October 8, 2026; Meta's own story about its product, not independent); checked December 6, 2026",
   sourceUrl: "https://business.meta.com/news/muse-smb-bennett-orchards/",
 },
+{
+  slug: "bakery-claude-connector-orders-owner-runs-shop-from-chat-samarkand",
+  added: "2026-12-07",
+  title: "A weekend home bakery lets customers order through Claude, and the owner runs the day from the same chat",
+  business: "Samarkand Turkic Bakery (Tetouan, Morocco)",
+  type: "food",
+  job: "A connector plugs the bakery's own ordering website into Claude. Customers can ask in English, French or Arabic what is available this weekend, what has nuts in it or what feeds five people, see the real menu with the bakery's photos and prices, and place a pre-order once they have seen the total and the collection time and said yes. The owner signs in separately and asks for the day plan, sales reports and product costs, closes a day, changes prices or records sales made at an event stall, all from a phone.",
+  story: "Before the connector, every job went through the website's admin panel: checking the weekend's orders, closing a day, changing a price, logging what sold at a stall. That is slow when your hands are in dough. The bakery's web agency, Ummah Design, built the connector and put it live on October 23, 2026. Two things from testing shaped it. ChatGPT changed a product price on its first call without asking, so every change now needs a preview and a one-time approval code enforced by the bakery's server, not by the chat app. And when asked for the menu, ChatGPT once added food photos from a web search, putting other bakeries' food under the bakery's names, so the menu is now shown only as the connector's own cards. Refunds, deleting customers or products, and changing settings or payment keys are never possible from a chat. Note: this is written by the agency that built and runs the system, not independent.",
+  results: [
+    "Orders placed in Claude arrive exactly like website orders: an instant Telegram alert to the bakery, a confirmation email, loyalty points, and a pending order in the admin panel; the bakery then confirms on WhatsApp before baking.",
+    "Every change made through an assistant shows a preview first, needs the owner's yes and sends the owner a Telegram message; a price can only move between half and double its current value, and the connector stops after 30 changes an hour.",
+    "The connector went through 121 automated checks on a copy of the site before launch, then staff checked it again on the live site.",
+    "Most customers still use the website's order form; ordering through Claude is an extra way in for people who want to ask questions first. No sales or time-saved figures are given."
+  ],
+  tools: ["Claude (custom connector built by Ummah Design on the bakery's own ordering system)"],
+  cost: null,
+  setupTime: null,
+  start: [
+    "Draw three columns: what the assistant may read, what it may change after a preview, and what must stay in your admin panel.",
+    "Make the assistant answer allergy and menu questions only from your own product data, never from a web search.",
+    "Have your system, not the chat app, require a yes for every change, and send you an alert each time.",
+    "Keep refunds, deleting things and payment settings out of the chat entirely."
+  ],
+  sourceName: "Ummah Design blog, An AI connector for a small business: what we built for Samarkand Bakery (December 2, 2026) and Samarkand Bakery case study (the agency that built and runs the bakery's platform, not independent); checked December 7, 2026",
+  sourceUrl: "https://ummahdesign.com/blog/ai-connector-for-small-business-samarkand-bakery",
+},
+{
+  slug: "pool-company-builds-own-ai-phone-receptionist-mill-bergen-pools",
+  added: "2026-12-07",
+  title: "A Brooklyn pool builder and supply shop built its own AI phone receptionist, and learned it is never a one-time install",
+  business: "Mill Bergen Pool Center (Brooklyn, New York; owner Bob Blanda)",
+  type: "trades",
+  job: "An AI phone receptionist answers the main line, tells a routine service question apart from an equipment problem or something that needs a person right away, asks the right questions, and passes what it collected to the right department (service, construction, retail or the office) so customers don't have to repeat themselves.",
+  story: "During the busiest months the company's teams work across service, construction, retail and administration, and information got split between departments even with good staff. Blanda and his son Rob, who manages much of the service side, built a receptionist around how the business actually runs. \"Our goal wasn't to replace employees. It was to give them better tools, capture customer needs consistently, and help information move between departments without unnecessary repetition,\" Blanda writes. His lessons: it has to know the business's own language and priorities, it has to know when to bring in an employee, and \"building an AI receptionist isn't a one-time installation. It requires testing, reviewing conversations, correcting mistakes, and adapting to changing business needs.\" Note: this is the owner's own column, and his son has since started Blanda Voice Systems to build these receptionists for other businesses, so it is not independent. The column does not name the AI software underneath.",
+  results: [
+    "The receptionist now answers Mill Bergen Pool Center's main line; Blanda invites readers to call it and hear it.",
+    "The column gives no call, booking or cost figures."
+  ],
+  tools: ["Custom AI phone receptionist built in-house (later offered by Blanda Voice Systems)"],
+  cost: null,
+  setupTime: null,
+  start: [
+    "Write down the kinds of calls you get (routine service, equipment trouble, emergencies, sales) and what each one needs.",
+    "Decide which calls must go straight to a person, and how the right department hears about each call.",
+    "Review the recorded conversations every week at first and correct what it gets wrong.",
+    "Call it yourself before customers do."
+  ],
+  sourceName: "Belle Harbor & Neponsit Living (Best Version Media), Beyond Answering Calls: What We Learned About Making AI Work for Business (Bob Blanda, Mill Bergen Pools, December 2026; owner's own column, his son's company sells the system, not independent), and the Mill Bergen Pools website for the location; checked December 7, 2026",
+  sourceUrl: "https://www.bestversionmedia.com/article/2026-12-beyond-answering-calls-what-we-learned-about-making-ai-work-for-business/",
+},
+{
+  slug: "burger-shop-opened-with-chatgpt-recipes-posters-permits-fusehime-burger",
+  added: "2026-12-07",
+  title: "A 62-year-old former systems engineer with no restaurant experience opened a burger shop with ChatGPT as his right hand",
+  business: "Fusehime BURGER (Tateyama, Chiba, Japan; founder Mr. Takahashi, 高橋昌行)",
+  type: "food",
+  job: "ChatGPT was his main sounding board for opening the shop: developing the recipes and refining them through back-and-forth conversation, making the promotional posters, and working through the legal paperwork needed to open.",
+  story: "Takahashi, who was 62 when the shop opened, moved to the countryside at 58 and is vice president of Snow Feed Service, a Minami-Boso company in trucking and farm production and processing. He had never worked in a restaurant and had few people around him to ask, so he leaned on ChatGPT, which the article describes as free generative AI, as his partner. The menu is built around local ingredients. Source: Nikkei Trendy / Nikkei Cross Trend, independent; the full article is for paid subscribers, and this entry uses only the public part.",
+  results: [
+    "The shop opened in July 2024 and sold about 30,000 burgers from then to November 2026.",
+    "The article credits ChatGPT with recipe development above all, plus promotional posters and the legal steps to open; it gives no time or cost figures."
+  ],
+  tools: ["ChatGPT"],
+  cost: null,
+  setupTime: null,
+  start: [
+    "Tell the AI your local ingredients, your kitchen and your price range, and ask for recipe ideas you then cook and taste yourself.",
+    "Go back and forth: describe what was wrong with the last test batch and ask what to change.",
+    "Ask it for a checklist of permits and paperwork for your area, then confirm every item with the local office.",
+    "Use it for poster and menu wording, and keep the final say on every claim."
+  ],
+  sourceName: "Nikkei Trendy / Nikkei Cross Trend, 館山のバーガー店が成功 ChatGPTを相棒に62歳の元SEが未経験で開業 (品田彩華, December 2, 2026; public portion, rest paywalled); checked December 7, 2026",
+  sourceUrl: "https://xtrend.nikkei.com/atcl/contents/18/01523/00003/",
+},
 ];

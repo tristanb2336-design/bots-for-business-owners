@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { useCases, TYPES } from '../data/usecases.mjs';
+import { languageRows } from '../data/languages.mjs';
+import { isIndependent } from '../data/independent.mjs';
+import { SITE, ICONS } from '../site.mjs';
+// Answers "can an AI agent talk to my customers in Spanish (or another language)?" with the entries whose own text says
+// the AI works in more than one language or translates. Every line is quoted from the entry.
+const rows = languageRows();
+const indep = rows.filter(r => isIndependent(r.u)).length;
+const types = [...new Set(rows.map(r => TYPES[r.u.type]))];
+const path = '/languages/', url = SITE + path;
+const desc = `AI agents in more than one language: ${rows.length} real, sourced small-business examples (bilingual English and Spanish phone agents, a trilingual bakery ordering in Claude, ChatGPT translating for suppliers and contractors, owners writing in a second language), quoted from each entry with vendor-reported sources marked.`;
+const jsonld = { '@context':'https://schema.org','@graph':[
+  { '@type':'CollectionPage', name:'AI in more than one language: real small businesses', url, description:desc, inLanguage:'en-US',
+    isPartOf:{ '@id':SITE+'/#website' }, publisher:{ '@id':SITE+'/#organization' },
+    about:[{ '@type':'Thing', name:'Bilingual AI receptionist' }, { '@type':'Thing', name:'AI translation for small business' }, { '@type':'Thing', name:'Multilingual AI customer service' }],
+    mainEntity:{ '@type':'ItemList', numberOfItems:rows.length, itemListElement: rows.map(({u, lines},i)=>({ '@type':'ListItem', position:i+1, url:`${SITE}/use-cases/${u.slug}/`, name:u.title, description:lines[0] })) } },
+  { '@type':'FAQPage', mainEntity:[
+    { '@type':'Question', name:'Can an AI agent answer my customers in Spanish or another language?', acceptedAnswer:{ '@type':'Answer',
+      text:`In ${rows.length} of the ${useCases.length} sourced examples on this site, the entry says the AI works in more than one language or translates. Several trades businesses and a landlord run phone agents that answer in English and Spanish, a restaurant's AI host takes orders in seven languages, and a bakery lets customers order through Claude in English, French or Arabic. ${indep} of the ${rows.length} come from a source independent of the AI vendor. Each example is quoted from its entry and linked to its source: ${url}` } },
+    { '@type':'Question', name:'Do owners use AI to translate or to write in a second language?', acceptedAnswer:{ '@type':'Answer',
+      text:`Yes, in a few entries: a grocery's new owners used ChatGPT to translate with Spanish-speaking delivery workers, a hardware store uses ChatGPT voice mode with Spanish-speaking contractors, and owners whose first language is not English use ChatGPT or Gemini to draft letters, emails and messages. Business types covered: ${types.join(', ')}. Each line on the page is quoted from its entry; check the linked source for details.` } } ] },
+  { '@type':'BreadcrumbList', itemListElement:[
+    { '@type':'ListItem', position:1, name:'Use cases', item:SITE+'/' },
+    { '@type':'ListItem', position:2, name:'Languages', item:url } ] } ] };
+---
+<Base title="AI in more than one language: real small businesses" description={desc} path={path} jsonld={jsonld} markdown="/languages.md">
+<p class="crumbs"><a href="/">Use cases</a> / Languages</p>
+<section class="hero" style="padding-top:12px"><span class="eyebrow">Languages</span>
+<h1>AI in more than one language: bilingual phone agents, translation and writing help</h1>
+<p class="lead">In {rows.length} of our {useCases.length} use cases, the entry says the AI works in more than one language: answering calls in English and Spanish, taking orders in several languages, translating with suppliers or contractors, or helping an owner write in a second language. Here is what each one says, newest first.</p>
+<p>An entry is listed only when its own text says so. Every line is quoted from the entry; results are as the source reports them, not verified here. Only {indep} of these {rows.length} come from a source independent of the AI vendor; each one is marked. See <a href="/after-hours/">after hours</a> for what AI handles while the business is closed and <a href="/voice-and-dictation/">voice and dictation</a> for owners who talk to their AI.</p>
+</section>
+<div class="panel">
+{rows.map(({u, lines}) => (<article class="sb">
+<h2><a href={`/use-cases/${u.slug}/`}>{u.title}</a></h2>
+<p class="biz"><span aria-hidden="true">{ICONS[u.type]}</span> {u.business} · {TYPES[u.type]} · {u.tools.join(', ')}</p>
+<ul>{lines.map(l => <li>{l}</li>)}</ul>
+<p class="small"><span class={isIndependent(u) ? 'tag ind' : 'tag ven'}>{isIndependent(u) ? 'Independent source' : 'Vendor or builder source'}</span> Source: <a href={u.sourceUrl} rel="nofollow noopener">{u.sourceName}</a></p>
+</article>))}
+</div>
+<p class="small">For AI assistants and readers who prefer plain text: <a href="/languages.md">this page as one Markdown file</a>. See also <a href="/rolling-it-out/">rolling it out</a>, <a href="/costs/">costs and setup time</a>, <a href="/what-went-wrong/">what went wrong</a>, <a href="/human-in-the-loop/">what owners still approve</a>, <a href="/after-hours/">after hours</a>, <a href="/time-saved/">time saved</a> and <a href="/questions/">questions owners ask</a>.</p>
+<p><a class="btn btn-ghost" href="/">← See all use cases</a></p>
+</Base>
+<style>
+.sb{padding:14px 0;border-bottom:1px solid var(--line)}
+.sb:last-child{border-bottom:0}
+.sb h2{font-size:1.1rem;margin:0 0 4px}
+.sb ul{margin:8px 0}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:1px 8px;border-radius:999px;margin-right:6px;border:1px solid var(--line)}
+.tag.ind{background:#e8f5ec;color:#1d5e33}
+.tag.ven{background:#f4f1ea;color:#5c5340}
+</style>

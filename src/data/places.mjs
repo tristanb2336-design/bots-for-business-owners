@@ -21,10 +21,14 @@ export const COUNTRIES = {
   'singapore': { name: 'Singapore', short: 'Singapore' },
   'belgium': { name: 'Belgium', short: 'Belgium' },
   'south-korea': { name: 'South Korea', short: 'South Korea' },
+  'morocco': { name: 'Morocco', short: 'Morocco' },
 };
 
 // slug -> [country key, place as stated in the entry]
 export const PLACES = {
+  'bakery-claude-connector-orders-owner-runs-shop-from-chat-samarkand': ['morocco', 'Tetouan, Morocco'],
+  'pool-company-builds-own-ai-phone-receptionist-mill-bergen-pools': ['united-states', 'Brooklyn, New York'],
+  'burger-shop-opened-with-chatgpt-recipes-posters-permits-fusehime-burger': ['japan', 'Tateyama, Chiba'],
   'pub-porchlight-ai-phone-host-165-covers-kings-head-tealby': ['united-kingdom', 'Tealby, Lincolnshire, England'],
   'window-cleaner-ai-agent-instant-quotes-whatsapp-earned-autonomy-smart-water': ['united-kingdom', 'Doncaster, South Yorkshire, England'],
   'family-orchard-meta-muse-frost-data-weather-briefing-bennett-orchards': ['united-states', 'Frankford, Delaware'],
