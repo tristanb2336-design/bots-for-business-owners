@@ -26,6 +26,9 @@ export const COUNTRIES = {
 
 // slug -> [country key, place as stated in the entry]
 export const PLACES = {
+  'winery-chatgpt-square-sales-data-pricing-promotions-northern-cross-vineyard': ['united-states', 'Valley Falls, New York'],
+  'brewpub-openai-dot-month-end-inventory-spreadsheet-south-of-shaw': ['united-states', 'Fresno, California'],
+  'family-farm-claude-assistant-receipts-invoices-filed-overnight-pude-natural-farm': ['australia', 'Silvan, Yarra Valley, Victoria'],
   'bakery-claude-connector-orders-owner-runs-shop-from-chat-samarkand': ['morocco', 'Tetouan, Morocco'],
   'pool-company-builds-own-ai-phone-receptionist-mill-bergen-pools': ['united-states', 'Brooklyn, New York'],
   'burger-shop-opened-with-chatgpt-recipes-posters-permits-fusehime-burger': ['japan', 'Tateyama, Chiba'],

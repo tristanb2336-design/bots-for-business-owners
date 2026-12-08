@@ -6,13 +6,13 @@ export const config = {
   matcher: [
     '/',
     '/(use-cases|type|tools|jobs|places|sources|archive|compare)/:key/',
-    '/(archive|compare|costs|glossary|jobs|places|questions|recent|sources|tools|what-went-wrong|human-in-the-loop|independent|time-saved|money-results|built-their-own|solo-owners|voice-and-dictation|after-hours|staff-and-hiring|rolling-it-out|languages|in-their-own-words)/',
+    '/(archive|compare|costs|glossary|jobs|places|questions|recent|sources|tools|what-went-wrong|human-in-the-loop|independent|time-saved|money-results|built-their-own|solo-owners|voice-and-dictation|after-hours|staff-and-hiring|rolling-it-out|languages|access-and-data|in-their-own-words)/',
     '/type/:key/:job/',
     '/tools/:key/:type/',
   ],
 };
 
-const HUB = /^\/(archive|compare|costs|glossary|jobs|places|questions|recent|sources|tools|what-went-wrong|human-in-the-loop|independent|time-saved|money-results|built-their-own|solo-owners|voice-and-dictation|after-hours|staff-and-hiring|rolling-it-out|languages|in-their-own-words)\/$/;
+const HUB = /^\/(archive|compare|costs|glossary|jobs|places|questions|recent|sources|tools|what-went-wrong|human-in-the-loop|independent|time-saved|money-results|built-their-own|solo-owners|voice-and-dictation|after-hours|staff-and-hiring|rolling-it-out|languages|access-and-data|in-their-own-words)\/$/;
 const DETAIL = /^\/(use-cases|type|tools|jobs|places|sources|archive|compare)\/[a-z0-9-]+\/$/;
 const COMBO = /^\/(type|tools)\/[a-z0-9-]+\/[a-z0-9-]+\/$/;
 

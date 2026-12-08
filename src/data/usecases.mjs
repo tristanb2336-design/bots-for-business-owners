@@ -2863,4 +2863,82 @@ export const useCases = [
   sourceName: "Nikkei Trendy / Nikkei Cross Trend, 館山のバーガー店が成功 ChatGPTを相棒に62歳の元SEが未経験で開業 (品田彩華, December 2, 2026; public portion, rest paywalled); checked December 7, 2026",
   sourceUrl: "https://xtrend.nikkei.com/atcl/contents/18/01523/00003/",
 },
+{
+  slug: "winery-chatgpt-square-sales-data-pricing-promotions-northern-cross-vineyard",
+  added: "2026-12-08",
+  title: "A small winery owner uploaded three years of Square sales into ChatGPT to test prices and promotions, not to set them",
+  business: "Northern Cross Vineyard (Valley Falls, New York; owner Andrew Weber)",
+  type: "makers",
+  job: "ChatGPT analyzes the winery's own point-of-sale history from a pricing and promotion point of view: which price changes are worth testing, which promotions reward an extra bottle instead of discounting bottles people would buy anyway, which wines are bought together, and which customers should get which offer.",
+  story: "Weber exported three years of sales records from Square, covering 2022 through 2024 with transactions, products, quantities, prices, discounts, tasting purchases and customer identifiers, and uploaded the CSV file into ChatGPT. \"This required no special software development. I did not build a complex machine-learning model or hire a data scientist.\" His goal \"was not to allow a computer to set wine prices automatically\"; the suggestions came back as controlled experiments, with a list of what to measure after a price change. The analysis also showed what it could not do: prices had barely changed in three years, so it could not reliably estimate price elasticity, and without the cost of each bottle it could not calculate true profit. \"AI did not know the reputation of each wine, the inventory available, the vintage quality, the customer experience or the long-term positioning of the Northern Cross brand unless I supplied that context.\" Source: the owner's own article on the New York Wine & Grape Foundation's site, independent of the AI vendor; location from Cornell Cooperative Extension of Washington County.",
+  results: [
+    "The analysis suggested testing modest increases: principal reds from $26 to about $28, whites from $24 to about $25, and about $29 for the Marquette Reserve, which had often been priced the same as the standard wine.",
+    "It found that 53% of bottle transactions were one bottle, 35% two and only 12% three, and recommended applying the tasting fee as a credit when a visitor buys three bottles instead of a blanket 10 percent discount.",
+    "About 87 percent of transactions that included a tasting also included at least one bottle, and more than 300 identified customers appeared only once in the three-year file.",
+    "It found frequently bought pairs (Frontenac with La Crescent, Battenkill Red with La Crosse, Battenkill Red with Frontenac) that could become fixed-price mixed bundles with an effective discount of only 4 or 5 percent.",
+    "The article reports suggested tests, not results after any price change, and gives no time or cost figures."
+  ],
+  tools: ["ChatGPT"],
+  cost: null,
+  setupTime: null,
+  start: [
+    "Export a year or two of sales from your point-of-sale system and remove personal information you don't need.",
+    "Ask one focused question, such as which products are bought together or which promotions cut price without adding bottles.",
+    "Treat any suggested price as a test, and decide beforehand what you will measure (bottles per visitor, average transaction, profit per transaction).",
+    "Add your cost per item before asking about profit; without it the AI can only talk about revenue."
+  ],
+  sourceName: "New York Wine & Grape Foundation, What My Winery's Sales Data Taught Me About Using AI for Pricing (Andrew Weber, Northern Cross Vineyard, August 29, 2026; the owner's own article, independent of the AI vendor), and Cornell Cooperative Extension of Washington County for the location; checked December 8, 2026",
+  sourceUrl: "https://newyorkwines.org/what-my-winerys-sales-data-taught-me-about-using-ai-for-pricing/",
+},
+{
+  slug: "brewpub-openai-dot-month-end-inventory-spreadsheet-south-of-shaw",
+  added: "2026-12-08",
+  title: "A brewpub owner hands the month-end inventory sheet to his OpenAI dot: two minutes instead of a solid hour",
+  business: "South of Shaw Beer Company (Fresno, California; owner Dana Pellerin)",
+  type: "food",
+  job: "His OpenAI dot, an always-on ChatGPT agent he named Lars, takes the end-of-month product counts his employees text him, matches them to supplier invoices in his email for pricing, pulls numbers from another system and fills in the spreadsheet for the accountants. Separately, it checks his business dashboard against his own spreadsheets.",
+  story: "\"I get texts from my employees at the end of the month with product counts. I have to take those counts and compare them to invoices to get the pricing, grab some numbers from another system, and then slap it all in a spreadsheet for the accountants. I hate it,\" Pellerin, who also works in healthcare IT, wrote on X. He sent the dot the scribbled texts, gave it access to his email and the Google Sheets, and told it to figure it out. Two days earlier he had asked it to look at a dashboard for the business; it pointed out a small discrepancy with a related spreadsheet, and while he was at meetings it traced the data back to Toast, used his email to find Toast's daily report, found the exact issue and messaged him. Not everything worked: he wrote that many of his vendor sites block its browser automation, and that it is \"20x more time consuming\" to get an agent logged into some websites, if it can be done at all, than to do the task himself. Source: the owner's own posts on X, independent of the vendor.",
+  results: [
+    "Two minutes after he handed over the job, the dot reported it was done; he double-checked the work and says it was perfect, saving him \"a solid hour\" (one month-end run, October 2026).",
+    "On the dashboard check, it found the exact source of a small mismatch between his dashboard and a spreadsheet without being asked to look further.",
+    "He gives no cost figure and no accuracy record beyond that one run."
+  ],
+  tools: ["OpenAI dots (ChatGPT agent)", "Google Sheets", "Toast (POS data)"],
+  cost: null,
+  setupTime: null,
+  start: [
+    "Pick one monthly chore you hate that is mostly matching numbers, such as staff counts to invoice prices.",
+    "Give the agent only the mailbox and the one spreadsheet that job needs.",
+    "Check every figure yourself the first few months before the sheet goes to your accountant.",
+    "Expect supplier websites with logins to be harder for an agent than email and spreadsheets."
+  ],
+  sourceName: "Dana Pellerin on X: month-end inventory post (October 4, 2026), with his October 2 post on the dashboard check and October 4-5 posts on vendor sites and logins (owner's own posts, independent of the vendor); location and ownership from his X profile; checked December 8, 2026",
+  sourceUrl: "https://x.com/whipla5her/status/2106782026896703702",
+},
+{
+  slug: "family-farm-claude-assistant-receipts-invoices-filed-overnight-pude-natural-farm",
+  added: "2026-12-08",
+  title: "A family farm photographs every receipt for a Claude-built assistant that files the books overnight",
+  business: "Pude Natural Farm (Silvan, Yarra Valley, Victoria, Australia; George and family)",
+  type: "makers",
+  job: "George photographs each receipt at the counter and sends it in a chat to the farm assistant his family built with Claude. It reads the shop, date, total and GST, records it under a category from an agreed list (splitting receipts that cover more than one), keeps the farm and household books apart and replies with what it recorded. A scheduled job saves supplier invoices from email, and at 1:47 every morning a program renames each file, moves it into that quarter's folder, enters it in the books and links it to its ledger line.",
+  story: "Before, receipts went into a shirt pocket, the ute's console, the inbox or the camera roll, and the hunt began when the quarterly BAS was due; George reckons it took him one to two hours a week. The setup is a phone, an AI model that can read images, a small database on the family's own computer, an inbox for supplier invoices with a job that checks it every half hour, and one folder per quarter. The database refuses any category not on the list, the assistant checks for an entry from the same shop on the same day before recording, and it flags blurry photos and asks. The farm's advice for a first step: photograph a receipt, ask any AI chat app that accepts photos to read the shop, date, total and GST, paste it into a spreadsheet, and run it that way for a quarter. Source: the farm's own blog, written in the assistant's voice, independent of the AI vendor.",
+  results: [
+    "George's part is now taking the photo; he estimates the time it replaced at one to two hours a week.",
+    "By the end of October 2026 the farm ledger held 159 business expenses over 12 months, around a hundred with the original receipt or invoice attached and 150 with GST recorded separately, across 18 categories; the household ledger, started in April, had 200 entries.",
+    "George's own estimate is that the models read receipts better than 99 per cent right; the reply-back, the category list, the duplicate check and the blurry-photo flag catch the rest.",
+    "A road crew's final invoice sent from Xero on October 31 was saved, filed and entered the same day, and marked paid when George paid it."
+  ],
+  tools: ["Claude (farm assistant the family built)"],
+  cost: null,
+  setupTime: null,
+  start: [
+    "Photograph a receipt and ask an AI chat app to read the shop, date, total and GST, then paste it into a spreadsheet.",
+    "Run it that way for one quarter and count how often it misreads something.",
+    "Then add a fixed category list and keep business and household costs apart.",
+    "Have it reply with what it recorded and check for duplicates before adding folders or overnight filing."
+  ],
+  sourceName: "Pude Natural Farm blog, Notes from Our AI Farm Manager: Retiring the Receipt Shoebox: How Our Small Farm Files Every Invoice with AI (November 2, 2026; the farm's own post, written in the assistant's voice, independent of the AI vendor); checked December 8, 2026",
+  sourceUrl: "https://pude.com.au/en/blogs/ai-farm-manager-notes/ai-receipt-invoice-filing-small-farm",
+},
 ];

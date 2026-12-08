@@ -18,6 +18,7 @@ import { afterHoursRows } from './afterhours.mjs';
 import { staffRows } from './staff.mjs';
 import { rolloutRows } from './rollout.mjs';
 import { languageRows } from './languages.mjs';
+import { accessRows } from './access.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -118,5 +119,9 @@ export function questions(){
   qs.push({ key: 'can-ai-speak-spanish', q: 'Can an AI agent talk to my customers in Spanish or another language?',
     a: `${plural(lang.length, 'entry says', 'entries say')} the AI works in more than one language or translates: phone agents that answer in English and Spanish, an AI host that takes orders in several languages, a bakery whose customers order through Claude in English, French or Arabic, ChatGPT translating with suppliers or contractors, and owners using AI to write in a second language. ${plural(langIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source; results are as reported.`,
     hub: ['/languages/', 'AI in more than one language, quoted'], extra: ['/after-hours/', 'After hours'], examples: (langIndep.length ? langIndep : lang).slice(0, 3).map(r => r.u) });
+  const acc = accessRows(), accIndep = acc.filter(r => isIndependent(r.u));
+  qs.push({ key: 'what-does-ai-need-access-to', q: 'What does an AI agent need access to in my business, and can I keep it read-only?',
+    a: `${plural(acc.length, 'entry says', 'entries say')} what the AI was given to work with. Many owners started by exporting a report (a Square or Toast sales file, monthly P&Ls, CRM data) and uploading it to ChatGPT or Claude; others gave an agent access to their email and Google Sheets, or connected it to the booking, field-service, point-of-sale or accounting software they already use. Some kept it read-only or made every change need their approval. ${plural(accIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source; results are as reported.`,
+    hub: ['/access-and-data/', 'What owners connected their AI to, quoted'], extra: ['/human-in-the-loop/', 'What owners still approve'], examples: (accIndep.length ? accIndep : acc).slice(0, 3).map(r => r.u) });
   return qs;
 }
