@@ -2941,4 +2941,79 @@ export const useCases = [
   sourceName: "Pude Natural Farm blog, Notes from Our AI Farm Manager: Retiring the Receipt Shoebox: How Our Small Farm Files Every Invoice with AI (November 2, 2026; the farm's own post, written in the assistant's voice, independent of the AI vendor); checked December 8, 2026",
   sourceUrl: "https://pude.com.au/en/blogs/ai-farm-manager-notes/ai-receipt-invoice-filing-small-farm",
 },
+{
+  slug: "plumbing-heating-custom-ai-assistant-plans-report-invoices-jades-heating",
+  added: "2026-12-09",
+  title: "A Wyoming plumbing and heating company had a custom AI assistant take over its office work, and fed it an 88-page set of plans",
+  business: "Jade's Heating and Plumbing (Jackson, Wyoming; co-founder Jade Beus)", type: "trades",
+  job: "A custom AI assistant, set up by a local builder who ties it into the software a business already uses (QuickBooks, customer management apps, email, text messages and calendars), handles the office work an office manager used to do. It drafts reports from construction plans, tracks utility bills across the owner's rental properties, alerts him when vendor part prices are trending upward, and checks online competitors' prices before he pays an invoice.",
+  story: "Beus saw the decision as adapt or die: \"I could be an observer of AI happening or I could be a participant in AI happening. I chose the latter.\" The assistant was built by Tanner Thompson, founder of DOBE in Jackson, who says he maps the programs a company already uses and wires a central AI agent on a dedicated Mac mini to handle them all. Nobody was fired: the office manager whose $80,000-a-year desk job the AI absorbed was moved into a hands-on role in the field. Beus personally clicks \"send\" on every email and \"pay\" on every bill. He compares working with it to training an apprentice who is occasionally \"lazy\": when he asked it for an employer identification number, it refused three times, citing chat privacy rules, until he told it not to flag that issue again. \"At the end of the day, if there's a mistake, it's because I didn't catch it.\" Source: Cowboy State Daily, a Wyoming news site; the results are as the owner told the reporter, and the price is the builder's figure.",
+  results: [
+    "He fed an 88-page set of construction plans into the system, and it drafted in 15 minutes a report that would normally take 10 to 15 hours, detailing the required material and labor and listing discrepancies and questions to ask the architect; Beus said it was accurate.",
+    "The work of the office manager role, an $80,000-a-year position, moved to the AI; the person was reassigned to field work, which expanded the company's capacity.",
+    "Before he pays an invoice, it checks online competitors' prices and tells him if he can find cheaper alternatives."
+  ],
+  tools: ["Custom AI assistant (DOBE, set up by Tanner Thompson)", "QuickBooks, email, text messages and calendars (connected)"],
+  cost: {"value": "$3,000 up front plus a $175 monthly maintenance fee.", "basis": "source", "note": "The price the builder, Tanner Thompson, told the paper for this setup and for a roofing client's; the article gives no separate AI subscription cost.", "url": null},
+  setupTime: null,
+  start: [
+    "List the office jobs nobody likes (bill tracking, invoice checks, reports from plans) before buying anything.",
+    "Connect an assistant to the software you already use instead of switching systems to suit it.",
+    "Keep sending every email and paying every bill yourself; let the AI draft and check.",
+    "Test it on one big document you know well, like a set of plans, and check its takeoff against your own."
+  ],
+  sourceName: "Cowboy State Daily, Artificial Intelligence Is Already Doing Entry-Level Jobs For Wyoming Businesses (Renée Jean, December 6, 2026; independent news report, figures as told by the owner and the builder); checked December 9, 2026",
+  sourceUrl: "https://cowboystatedaily.com/2026/12/06/artificial-intelligence-is-already-doing-entry-level-jobs-for-wyoming-businesses/",
+},
+{
+  slug: "salon-supply-stores-claude-built-chat-phone-email-support-salonplus",
+  added: "2026-12-09",
+  title: "A salon-supply web shop owner built his own AI chat, phone and email support by talking to Claude, and gave each channel a different level of freedom",
+  business: "Salonplus (Luspada Commerce B.V., Amsterdam, Netherlands; founder Luca Spanjaard)", type: "shops",
+  job: "A group of Shopify stores selling treatment chairs, pedicure motors and barber, tattoo and sterilization supplies to beauty professionals in 18 countries runs customer service on systems the founder built with Claude. The website chat works in the customer's language with read-only access to Shopify and answers order status, lost invoices, delivery dates and product questions on its own. The phone agent on the Dutch (and possibly German) stores mostly takes the question and emails it to the team. For email, AI drafts every reply into the help desk as a note, in the customer's language and in English, and a person always decides what gets sent.",
+  story: "The team is Spanjaard plus three part-time customer service freelancers, and his programming background is limited to self-taught Python he no longer uses. He started by having Claude replace simple apps such as stock feeds, then told it which features of his chat app he liked and asked for something similar. The stack is built with Claude Code; the chat runs on GPT-5.6 Luna, and for phone he is A/B testing OpenAI's GPT-Realtime 2.1 against Google's Gemini 3.8 Live. Every chat transcript is saved, and he has Claude sort the conversations the bot couldn't solve (missing specs, things it isn't allowed to do such as refunds, workflows not built yet, new cases) and automates the next slice. \"I don't send emails automatically, because that's really where I want the human to be there,\" he said. Under the EU AI Act the phone agent must say at the start of a call that it is an AI. Once, the chat told a customer it had cancelled an order when it could not; that ended in an apology and a refund and a stricter instruction. Source: Venice Founders' recap of his own talk to the founder network, independent of the AI vendors.",
+  results: [
+    "His slide showed 572 chat conversations, 32% solved by the bot alone; the rest escalate to customer service by email.",
+    "Of 97 phone calls on his slide, 42% stayed on the line with no person; about half of callers hang up or ask for a human as soon as the agent says it is an AI.",
+    "Of 1,944 email drafts, 37% went out without any change and another 15% with minor edits.",
+    "The chat bill went from about $250 a month to about $2, and Shopify hosting, apps and email marketing from around €3K a month to about €800.",
+    "Orders doubled while the freelancers' customer service hours did not, though he says some of that may be new customers who ask less.",
+    "When he replaced his email marketing app with his own system, about 50,000 Black Friday emails from new sending addresses were flagged as spam."
+  ],
+  tools: ["Claude and Claude Code (builds and maintains the systems)", "GPT-5.6 Luna (website chat)", "OpenAI GPT-Realtime 2.1 and Google Gemini 3.8 Live (phone, A/B tested)", "Freshdesk", "Shopify (read-only)"],
+  cost: {"value": "About $2 a month for the website chat (about $0.004 per conversation), $0.005 to $0.28 per phone call depending on the model, about $0.06 per email draft, plus about €170 to €180 a month for Freshdesk.", "basis": "source", "note": "The founder's own figures from his talk; they don't include his time.", "url": null},
+  setupTime: {"value": "A couple of hours spread over a couple of weeks, maybe 10 hours in total, for the support system.", "basis": "source", "note": "His own rough estimate; he had already spent months working in Claude.", "url": null},
+  start: [
+    "Replace one small paid app first before you try to build customer service.",
+    "Give each channel its own level of freedom: chat can answer alone, email drafts for a person to send.",
+    "Give the chat read-only access to orders, so it can look things up but not change them.",
+    "Save transcripts, review the ones the bot couldn't solve every few weeks, and fix the most common gap.",
+    "If you move email marketing to your own system, send a small share from new addresses first."
+  ],
+  sourceName: "Venice Founders, Building Your Own AI Customer Service Team: Luca Spanjaard on replacing chat, phone, email and Klaviyo with Claude (recap of his December 2, 2026 talk, published December 3, 2026; the founder's own account, independent of the AI vendors); checked December 9, 2026",
+  sourceUrl: "https://www.venicefounders.com/blog/building-your-own-ai-customer-service-team-luca-spanjaard",
+},
+{
+  slug: "yogurt-brand-gemini-sheets-production-models-gmail-triage-sourmilk",
+  added: "2026-12-09",
+  title: "A two-person yogurt brand builds its production models with Gemini in Google Sheets and triages hundreds of emails in Gmail",
+  business: "Sourmilk (New York City; co-founders Elan Halpern and Kiki Couchman)", type: "makers",
+  job: "Gemini in Google Sheets helps the founders create production models for their probiotic Greek yogurt, and Gemini in Gmail helps them triage hundreds of email replies in minutes.",
+  story: "Halpern's homemade yogurt experiments outgrew her kitchen, and in 2025 she and Couchman launched Sourmilk. They often run the two-person business from their delivery bikes in New York City. Note: this comes from Google's own blog post about small businesses using Google Workspace with Gemini (November 19, 2026); it is vendor-published and not independent. It gives no hours, dollar figure, setup time or running cost.",
+  results: [
+    "Hundreds of email replies triaged in minutes (per Google).",
+    "Google says the duo has been able to operate like a 10-person team and scale into more than 100 grocery stores within the brand's first year; the post does not separate Gemini's part in that growth."
+  ],
+  tools: ["Gemini in Google Sheets (Google Workspace)", "Gemini in Gmail (Google Workspace)"],
+  cost: null,
+  setupTime: null,
+  start: [
+    "Put your batch sizes, ingredient amounts and orders in one spreadsheet before asking AI to model production.",
+    "Ask for one formula or table at a time and check it against a batch you already made.",
+    "Use AI in your inbox to sort replies into 'needs me today', 'later' and 'no action' before you answer any.",
+    "Read every reply yourself before it goes to a grocery buyer."
+  ],
+  sourceName: "Google blog (The Keyword), Small businesses, big results: How teams scale with AI (November 19, 2026; vendor-published, not independent); checked December 9, 2026",
+  sourceUrl: "https://blog.google/products-and-platforms/products/workspace/google-workspace-gemini-small-business-stories/",
+},
 ];

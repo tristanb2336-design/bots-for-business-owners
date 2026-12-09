@@ -19,6 +19,7 @@ import { staffRows } from './staff.mjs';
 import { rolloutRows } from './rollout.mjs';
 import { languageRows } from './languages.mjs';
 import { accessRows } from './access.mjs';
+import { reactionRows } from './reactions.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -123,5 +124,9 @@ export function questions(){
   qs.push({ key: 'what-does-ai-need-access-to', q: 'What does an AI agent need access to in my business, and can I keep it read-only?',
     a: `${plural(acc.length, 'entry says', 'entries say')} what the AI was given to work with. Many owners started by exporting a report (a Square or Toast sales file, monthly P&Ls, CRM data) and uploading it to ChatGPT or Claude; others gave an agent access to their email and Google Sheets, or connected it to the booking, field-service, point-of-sale or accounting software they already use. Some kept it read-only or made every change need their approval. ${plural(accIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source; results are as reported.`,
     hub: ['/access-and-data/', 'What owners connected their AI to, quoted'], extra: ['/human-in-the-loop/', 'What owners still approve'], examples: (accIndep.length ? accIndep : acc).slice(0, 3).map(r => r.u) });
+  const rea = reactionRows(), reaIndep = rea.filter(r => isIndependent(r.u));
+  qs.push({ key: 'how-do-customers-react-to-ai', q: 'How do customers react to talking to an AI, and should I tell them it is one?',
+    a: `${plural(rea.length, 'entry says', 'entries say')} how customers, callers or guests took to the AI. Some owners report regulars who haven't minded and few callers asking for a person; others report callers hanging up once the agent says it is an AI, complaints about not reaching a person, or negative reviews over AI-generated ads. A caravan park found guests got frustrated until it told every caller upfront, and in the EU phone agents must now say they are AI. ${plural(reaIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source; results are as reported.`,
+    hub: ['/customer-reactions/', 'How customers reacted, quoted'], extra: ['/what-went-wrong/', 'What went wrong'], examples: (reaIndep.length ? reaIndep : rea).slice(0, 3).map(r => r.u) });
   return qs;
 }
