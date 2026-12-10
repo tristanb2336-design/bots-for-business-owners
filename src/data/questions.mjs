@@ -20,6 +20,7 @@ import { rolloutRows } from './rollout.mjs';
 import { languageRows } from './languages.mjs';
 import { accessRows } from './access.mjs';
 import { reactionRows } from './reactions.mjs';
+import { skepticRows } from './skeptics.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -128,5 +129,9 @@ export function questions(){
   qs.push({ key: 'how-do-customers-react-to-ai', q: 'How do customers react to talking to an AI, and should I tell them it is one?',
     a: `${plural(rea.length, 'entry says', 'entries say')} how customers, callers or guests took to the AI. Some owners report regulars who haven't minded and few callers asking for a person; others report callers hanging up once the agent says it is an AI, complaints about not reaching a person, or negative reviews over AI-generated ads. A caravan park found guests got frustrated until it told every caller upfront, and in the EU phone agents must now say they are AI. ${plural(reaIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source; results are as reported.`,
     hub: ['/customer-reactions/', 'How customers reacted, quoted'], extra: ['/what-went-wrong/', 'What went wrong'], examples: (reaIndep.length ? reaIndep : rea).slice(0, 3).map(r => r.u) });
+  const skp = skepticRows(), skpIndep = skp.filter(r => isIndependent(r.u));
+  qs.push({ key: 'skeptical-about-ai', q: "I'm skeptical about AI for my business. What changed other owners' minds?",
+    a: `${plural(skp.length, 'entry says', 'entries say')} an owner, staff member or customer doubted the AI at first. A plumbing owner started out an AI skeptic; a microgreens grower was reluctant until someone showed him one concrete job; a salon co-founder worried for months that automated follow-ups were bugging people until she saw the numbers; restaurant staff were squeamish about an AI phone host and are now glad not to answer the phone. Some doubts stayed: one employee says it is going too fast. ${plural(skpIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
+    hub: ['/skeptical-at-first/', 'Skeptical at first, quoted'], extra: ['/rolling-it-out/', 'Rolling it out'], examples: (skpIndep.length ? skpIndep : skp).slice(0, 3).map(r => r.u) });
   return qs;
 }

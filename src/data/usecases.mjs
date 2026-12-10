@@ -3016,4 +3016,80 @@ export const useCases = [
   sourceName: "Google blog (The Keyword), Small businesses, big results: How teams scale with AI (November 19, 2026; vendor-published, not independent); checked December 9, 2026",
   sourceUrl: "https://blog.google/products-and-platforms/products/workspace/google-workspace-gemini-small-business-stories/",
 },
+{
+  slug: "hazardous-waste-collector-ai-agent-admin-sales-160-euros-clikeco-armorique",
+  added: "2026-12-10",
+  title: "A six-person hazardous-waste collection firm in Brittany runs its admin and sales groundwork through a €160-a-month AI agent, and hired with the time saved",
+  business: "Clikeco Armorique (Briec, Finistère, France; manager Ferdinand Bézu)", type: "services",
+  job: "A generative AI agent, on a €160 monthly subscription, handles part of the company's administration and sales development: financial statements, analysis of possible growth leads and building Excel tables. The manager says administration and the sales-manager role are the two main areas where he relies on it.",
+  story: "Clikeco Armorique collects hazardous waste such as paint and solvents from businesses across a wide area of Brittany, from Brest to Saint-Brieuc and Vannes. Asked who he was chatting with, Bézu said: \"We haven't named it; we'd have to ask it whether it has a first name, but I'm chatting with my generative AI.\" He says the point is not cutting labour costs: \"we are a very small business and I couldn't afford to recruit for those roles.\" Not everyone is convinced. Morgane Fraval, who prepares the collection rounds and also works with spreadsheets and data, says: \"I'm not really on board with it. I find it's going too fast, because I'm more about artisanal intelligence than artificial intelligence.\" Bézu admits he sometimes has to learn to put the tool on pause, to keep control of decisions. Quotes translated from French. Source: France 3 Bretagne, a French public TV news report; the results are as the manager told the reporter, and the report does not name the AI product.",
+  results: [
+    "The company grew 68% in two years; Bézu credits his employees' commitment first, and also the productivity gains from AI.",
+    "He says the time saved on administrative and sales tasks paid for new hires: a work-study salesperson and a collection technician.",
+    "\"All the time I save using AI has let me reinvest it in creating jobs,\" he said, so he can concentrate on sales strategy."
+  ],
+  tools: ["Generative AI agent (product not named in the report)", "Excel"],
+  cost: {"value": "€160 a month subscription.", "basis": "source", "note": "The subscription price given in the report; it does not name the product or say what the price includes.", "url": null},
+  setupTime: null,
+  start: [
+    "Pick the two roles you can't afford to hire for (for many small firms, admin and sales) and try the AI there first.",
+    "Use it for the groundwork: statements, tables and lists of leads, while you make the decisions.",
+    "Put the time you save into the work only people can do, such as collection rounds or customer visits.",
+    "Expect some of your team to be wary, and keep their way of working where it works.",
+    "Pause the tool now and then and check you are still the one deciding."
+  ],
+  sourceName: "France 3 Bretagne, \"Je discute avec mon IA\" : ce chef d'entreprise lui confie une partie de son travail (Pierre-Guillaume Creignou, December 3, 2026; independent public TV news report, in French); checked December 10, 2026",
+  sourceUrl: "https://france3-regions.franceinfo.fr/bretagne/finistere/quimper/je-discute-avec-mon-ia-ce-chef-d-entreprise-lui-confie-une-partie-de-son-travail-3460094.html",
+},
+{
+  slug: "one-man-electrician-claude-admin-ad-tracking-40-to-150-hours-simon-barker",
+  added: "2026-12-10",
+  title: "A one-man electrical business owner worked out that Claude saved him about 40 to 150 hours of admin in a few months, starting with ad tracking his website had been blocking",
+  business: "Simon Barker, one-man electrical business (owner's own LinkedIn post; town not stated)", type: "trades",
+  job: "Claude handles the admin around the electrical work: ad tracking, pricing rules, enquiry routing and follow-ups. He is also building automations on top of it that keep giving him time back each week.",
+  story: "Barker, who works on his own, started using Claude heavily in July and later worked out how much time it had saved. His best example was one day in July: his new website had been quietly blocking all his Facebook and Google ad tracking since launch because of a single setting buried in the platform. \"I'd have spent two or three days on forums trying to find that, or paid someone to dig it out. It took a few hours.\" He is open that it hasn't all been wins: \"I built one automation that didn't perform, and I've paused it. Some days the tools were slower than doing it myself.\" He says none of it replaced a person: \"most of this work would never have been outsourced. It just wouldn't have got done, or I'd have been doing it at 10pm after a full day on the tools!\" Source: the owner's own LinkedIn post, independent of the AI vendor; the hours and pounds are his own estimates.",
+  results: [
+    "His own estimate of time saved since July: about 40 hours at the low end and closer to 150 at the high end, \"somewhere between one and four working weeks back.\"",
+    "He puts that at between £2,000 and £7,500 if he had paid a specialist to do the same work.",
+    "Finding the website setting that blocked his ad tracking took a few hours instead of the two or three days he expected.",
+    "\"Every hour I save there goes back into actual electrical work for customers, or back into my evenings.\""
+  ],
+  tools: ["Claude (Anthropic)"],
+  cost: null,
+  setupTime: null,
+  start: [
+    "List the admin jobs that wait until the evening: ad tracking, price rules, sorting enquiries, follow-ups.",
+    "Start with the one that costs you money when it breaks, and give the AI the exact symptoms and what your website or ad platform shows.",
+    "Check each fix yourself in the ad platform before moving on.",
+    "Keep a rough log of hours saved and what you would have paid someone, so you know which jobs are worth it.",
+    "Pause any automation that doesn't perform instead of leaving it running."
+  ],
+  sourceName: "Simon Barker on LinkedIn, \"Since July I've been using Claude heavily in my electrical business\" (October 21, 2026; the owner's own post, independent of the AI vendor; found via AI Business Plays, December 2, 2026); checked December 10, 2026",
+  sourceUrl: "https://www.linkedin.com/posts/sbarkeruk_since-july-ive-been-using-claude-heavily-activity-7518621543355006976-ou8b",
+},
+{
+  slug: "windows-doors-firm-arrow-ai-receptionist-after-seven-call-centres-getty-glass",
+  added: "2026-12-10",
+  title: "A Northern Ireland windows and doors firm replaced ten years of call centres with an AI receptionist on its freephone number",
+  business: "Getty Glass (Ballygowan, County Down, Northern Ireland; owner David Blair)", type: "trades",
+  job: "An AI receptionist named Stephanie answers the company's main freephone number whenever it rings, greets the caller, finds out what they need and takes their name, number and reason for calling, then sends that message straight to the team's inbox so they can call back.",
+  story: "Blair has fitted windows, doors and verandas across Northern Ireland for 35 years. Over ten years he tried seven call centres; some missed calls altogether, others read from stiff scripts. \"We'd get complaints about calls not being returned, or customers saying they felt fobbed off. I was spending more time chasing missed leads, and trying to train call centres, than running my business.\" He heard about the AI receptionist from another tradesman and was sceptical at first. Now: \"Customers have told me how friendly and professional our receptionist is. Some of our customers didn't even realise she was AI until she told them!\" When anything changes at the business, the vendor updates the receptionist to match. Note: this is the vendor's own case study, written by ARROW's founder, so it is not independent; it gives no call counts beyond \"hundreds of calls a month\" and no price Getty Glass pays.",
+  results: [
+    "The receptionist now handles hundreds of calls a month, at any hour, per the vendor.",
+    "The vendor says the service costs \"a fraction\" of what he was paying the call centres; no figure is given.",
+    "\"Before, I was paying for people to do a job, and still doing half of it myself,\" Blair says."
+  ],
+  tools: ["ARROW AI receptionist (aiphonecalls.co.uk)"],
+  cost: {"value": "From £99 a month with 150 minutes of call time included; higher usage costs more. No contract.", "basis": "list-price", "note": "Tool list price from the vendor pricing page linked from the case study, checked December 10, 2026. Not what this business paid.", "url": "https://aiphonecalls.co.uk/pricing"},
+  setupTime: {"value": "Live in 7 days from onboarding (the case-study page says 3 to 7 days).", "basis": "list-price", "note": "The vendor's general claim on its pricing and case-study pages, checked December 10, 2026; not Getty Glass's own setup time.", "url": "https://aiphonecalls.co.uk/pricing"},
+  start: [
+    "Count the calls you or your answering service miss in a normal week before you change anything.",
+    "Ring the vendor's demo line yourself and test it with a real enquiry from your trade.",
+    "Decide exactly what it should take down (name, number, what they need) and where the message lands.",
+    "Keep your existing number and route calls to it, so customers don't notice a change.",
+    "Let it say it is an AI, and tell the vendor whenever your services or hours change."
+  ],
+  sourceName: "ARROW (aiphonecalls.co.uk), Getty Glass case study: Every Call Answered, Without the Overheads (Ben Milsom, December 2, 2026; vendor case study, not independent); checked December 10, 2026",
+  sourceUrl: "https://aiphonecalls.co.uk/case-studies/getty-glass-case-study",
+},
 ];

@@ -7,7 +7,7 @@
 import { useCases } from './usecases.mjs';
 
 // Hosts run by AI-tool makers, software vendors or builders named in entries, plus this site.
-const VENDOR_HOST = /(^|\.)(openai\.com|chatgpt\.com|chatgptpro\.substack\.com|google|google\.com|claude\.com|anthropic\.com|microsoft\.com|squareup\.com|shopify\.com|servicetitan\.com|telnyx\.com|marlie\.ai|holidaybrands\.com\.au|calibrategroup\.ai|choosepam\.ai|meta\.com|smallbizstrategy\.ai|lgp\.dev|bots-for-business-owners\.vercel\.app)$/i;
+const VENDOR_HOST = /(^|\.)(openai\.com|chatgpt\.com|chatgptpro\.substack\.com|google|google\.com|claude\.com|anthropic\.com|microsoft\.com|squareup\.com|shopify\.com|servicetitan\.com|telnyx\.com|marlie\.ai|holidaybrands\.com\.au|calibrategroup\.ai|choosepam\.ai|meta\.com|smallbizstrategy\.ai|lgp\.dev|aiphonecalls\.co\.uk|bots-for-business-owners\.vercel\.app)$/i;
 // Wording entries use to flag a source that is not independent of the vendor or builder.
 const FLAG = /not (an )?independent|vendor-published|vendor (case|claim|blog)|case study|customer stor|success story|press release|partner (case|story)|published by the company|company's own|its own (blog|account|customer)|client story|sponsored|\bspons\b|affiliated with this site|ties to Meta|brought in to test|vendor founder|vendor's (own )?founder/i;
 
