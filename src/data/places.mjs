@@ -28,6 +28,9 @@ export const COUNTRIES = {
 export const PLACES = {
   'hazardous-waste-collector-ai-agent-admin-sales-160-euros-clikeco-armorique': ['france', 'Briec, Finistère, France'],
   'windows-doors-firm-arrow-ai-receptionist-after-seven-call-centres-getty-glass': ['united-kingdom', 'Ballygowan, County Down, Northern Ireland'],
+  'bureka-shop-claude-code-back-office-inventory-sops-bake-forecasts-buba-bureka': ['united-states', 'New York City'],
+  'wedding-planner-florist-gemini-catering-quotes-mood-boards-proposals-pollyanna-richter': ['united-states', 'Atlanta, Georgia'],
+  'plumbing-company-podium-ai-employee-cloned-gm-voice-books-one-in-four-jobs-spicewood-plumbing': ['united-states', 'west of Austin, Texas'],
   'plumbing-heating-custom-ai-assistant-plans-report-invoices-jades-heating': ['united-states', 'Jackson, Wyoming'],
   'salon-supply-stores-claude-built-chat-phone-email-support-salonplus': ['netherlands', 'Amsterdam, Netherlands'],
   'yogurt-brand-gemini-sheets-production-models-gmail-triage-sourmilk': ['united-states', 'New York City'],

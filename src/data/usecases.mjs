@@ -3092,4 +3092,81 @@ export const useCases = [
   sourceName: "ARROW (aiphonecalls.co.uk), Getty Glass case study: Every Call Answered, Without the Overheads (Ben Milsom, December 2, 2026; vendor case study, not independent); checked December 10, 2026",
   sourceUrl: "https://aiphonecalls.co.uk/case-studies/getty-glass-case-study",
 },
+{
+  slug: "bureka-shop-claude-code-back-office-inventory-sops-bake-forecasts-buba-bureka",
+  added: "2026-12-11",
+  title: "A New York bureka shop's co-founder, who had never written code, built its whole back office with Claude Code",
+  business: "BUBA Bureka (Bleecker Street, New York City; co-founder Fritz Oleshansky)", type: "food",
+  job: "The co-founder built the shop's operating layer himself: inventory, prep, SOPs and catering. He started by asking ChatGPT and Claude questions in a chat window, then moved to Claude Code (and later Fable) to do the building. The first build was a front-of-house and back-of-house inventory log.",
+  story: "BUBA Bureka sells out most days, and Oleshansky had barely worked in restaurants before opening it. Old-school food costing pushed him toward automation before AI came into it. Per the podcast, he used AI to mine years of staff text threads for the shop's unspoken know-how and turn it into real SOPs; connected the POS, a weather API and sales history to suggest how much to bake; and built a system that turns a rambling voice memo into a formatted SOP, texts it to the whole staff the moment a recipe or allergen changes, and tracks who has read it. Not everything worked first time: a rainy day threw the bake suggestions off, and an early database-less \"staff hub\" built on digital sticky notes was a mess until he fixed it. He says none of it replaces the job of a restaurateur; freed from spreadsheets, he spends more time making people feel welcome. Note: this comes from the episode description of the Pilot Wave podcast, run by a private-equity firm that invests in AI-driven businesses; it is not published by Anthropic or OpenAI, and the description gives no hours or dollar figures.",
+  results: [
+    "Recipe and allergen changes go out to the whole staff by text as soon as they change, with a record of who has read them.",
+    "Bake quantities are suggested from POS sales history and the weather forecast (a rainy day once got it wrong).",
+    "Years of staff text threads were turned into written SOPs.",
+    "He thinks AI infrastructure belongs as a line item on every new restaurant's opening budget."
+  ],
+  tools: ["Claude Code (Anthropic)", "Claude (Anthropic)", "ChatGPT (OpenAI)", "Fable (Anthropic)"],
+  cost: {"value": "Claude Pro, which includes Claude Code: $17/month billed annually, $20 month-to-month. Fable is paid with usage credits on Pro.", "basis": "list-price", "note": "Tool list price from the vendor's pricing page, checked December 11, 2026. The source does not say which plan the shop uses or what it pays.", "url": "https://claude.com/pricing"},
+  setupTime: null,
+  start: [
+    "Start in a chat window: ask the AI to help with one spreadsheet you already keep, like food costing or inventory.",
+    "Make your first build small, such as a shared inventory log for front and back of house.",
+    "Export old staff group texts and ask the AI to pull out the recurring instructions as draft SOPs, then correct them yourself.",
+    "If you try bake or prep forecasts, keep a person checking them against the weather and the day; expect misses at first.",
+    "Have every recipe or allergen change sent to staff with a read receipt, so you know who has seen it."
+  ],
+  sourceName: "Pilot Wave podcast, \"The Viral NYC Bureka Shop That Runs on Claude Code, with Fritz Oleshansky, Co-founder of BUBA Bureka\" (September 21, 2026; episode description; the podcast is run by a private-equity firm, not by the AI vendors); checked December 11, 2026",
+  sourceUrl: "https://pilotwave.podbean.com/e/how-a-non-engineer-built-buba-bureka-s-ai-operating-system-with-fritz-oleshansky/",
+},
+{
+  slug: "wedding-planner-florist-gemini-catering-quotes-mood-boards-proposals-pollyanna-richter",
+  added: "2026-12-11",
+  title: "A one-woman Atlanta wedding planner and florist uses Gemini to compare caterer quotes, draft mood boards and price floral proposals",
+  business: "Pollyanna Richter's wedding planning, design and floral company (Atlanta, Georgia; founder Pollyanna Richter)", type: "services",
+  job: "Gemini, connected to her Google Workspace, pulls files from Google Drive and compares vendor quotes against a client's budget, creates mood-board images for design proposals, builds first-draft floral proposals from a similar past wedding plus her wholesaler's stem prices and target margins, and drafts client email replies using past threads. She reviews and sends everything herself. She also uses the Ask Advisor beta in Google Ads and Performance Max for her ads.",
+  story: "Richter spent 20 years in accounting before starting her business after her own 2014 wedding. \"I'm not a tech person; I've always been a little resistant to new technology. But with AI it was different.\" She took the Google AI Fundamentals course. On quotes: \"I was comparing three catering quotes for a wedding early next year. I saved all three files to Google Drive, I asked Gemini to pull the files, compare quotes, and services based on my client's budget. I got a summary, reviewed the comparison and used it to guide my recommendations to the couple.\" The mood boards are \"not the final design, but it starts the conversation\" before a client signs. Note: this is an interview published by Google, so it is not independent of the vendor; it gives no plan, price or business name.",
+  results: [
+    "Mood boards for design proposals take a couple of hours instead of the two days she used to spend building them by hand.",
+    "First-draft floral proposals for weddings up to 12 months out start from a similar past wedding, her stem prices and her target margins; she verifies and finalizes each one.",
+    "\"I honestly don't know how I ran a one-woman business without AI. I have more time for myself, more time to spend with each couple.\""
+  ],
+  tools: ["Gemini in Google Workspace (Google)", "Google Ads Ask Advisor (beta) and Performance Max (Google)"],
+  cost: null,
+  setupTime: null,
+  start: [
+    "Save the vendor quotes for one event into one folder, then ask the AI to compare them against the client's budget.",
+    "Read the comparison yourself before you recommend anything to the client.",
+    "For proposals, give it a similar past job, your current supplier prices and the margin you need, and treat what comes back as a first draft.",
+    "Use AI images only to start the design conversation, not as the final design.",
+    "Have it draft email replies from the past thread, then edit them so they sound like you before sending."
+  ],
+  sourceName: "Google Public Policy, \"How an Atlanta Wedding Planner and Floral Designer Is Using Google AI to Bring Couples' Dream Weddings to Life\" (interview with Pollyanna Richter; published by Google, not independent); checked December 11, 2026",
+  sourceUrl: "https://publicpolicy.google/stories/pollyanna-richter-georgia/",
+},
+{
+  slug: "plumbing-company-podium-ai-employee-cloned-gm-voice-books-one-in-four-jobs-spicewood-plumbing",
+  added: "2026-12-11",
+  title: "A Texas Hill Country plumbing company gave its AI receptionist the general manager's cloned voice, and nearly one in four jobs is now booked by AI",
+  business: "Spicewood Plumbing (west of Austin, Texas; general manager Laura Butler)", type: "trades",
+  job: "An AI employee named Lucy, speaking in a clone of the general manager's voice, greets callers, says it is a virtual assistant and books jobs. A second AI tool answers the manager's questions about revenue, invoices and technician hours, creates tasks and assigns customer conversations to staff. Calls are transcribed and texts recorded in one place, so she can pick up a conversation later from her phone.",
+  story: "Spicewood Plumbing has served customers west of Austin for more than 25 years and came under new management in 2023. Butler found its previous field-service software built for much bigger companies: the implementation took about six months, booked jobs sometimes \"would just vanish off the dispatch board,\" and the monthly bill grew from about $1,800 to about $3,400 as features were added. The company was already using Podium for phones and moved its field-service work there too; she called the onboarding \"a piece of cake.\" On the cloned voice: \"Because [the AI] is my voice, it doesn't sound robotic.\" Because conversations are recorded and reachable from anywhere, one dispatcher works from home while raising seven children: \"She's an excellent employee, who I would never have hired... if we didn't have Podium.\" Note: this is Podium's own customer story about switching from a competitor, so it is not independent; it gives no baseline or time frame for the lead and message figures, and no price Spicewood pays.",
+  results: [
+    "Nearly 1 in 4 jobs is booked through AI, per the vendor.",
+    "25% of collected revenue is attributed to AI-booked jobs, per the vendor.",
+    "123% more leads and 55% more messages handled per day, per the vendor (no baseline or period given).",
+    "\"The intelligence of the Podium software works as a second set of hands.\""
+  ],
+  tools: ["Podium AI Employee", "Podium AI Operator"],
+  cost: null,
+  setupTime: null,
+  start: [
+    "Count a month of unanswered calls and slow text replies before you change anything.",
+    "Give the AI your service area, job types, pricing rules and emergency policy, and let it book straight into your schedule.",
+    "If you clone a real team member's voice, have the greeting say clearly that it is a virtual assistant.",
+    "Read the call transcripts every day for the first couple of weeks and correct what it gets wrong.",
+    "Tag AI-booked jobs in your software so you can see what share of jobs and revenue they bring in."
+  ],
+  sourceName: "Podium customer story, \"From ServiceTitan to Podium: How Spicewood Plumbing Found a Better Fit\" (vendor customer story, not independent; found via Local AI Wins, December 7, 2026); checked December 11, 2026",
+  sourceUrl: "https://homeservices.podium.com/resources/customer-stories/spicewood-plumbing-servicetitan-to-podium",
+},
 ];

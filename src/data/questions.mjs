@@ -21,6 +21,7 @@ import { languageRows } from './languages.mjs';
 import { accessRows } from './access.mjs';
 import { reactionRows } from './reactions.mjs';
 import { skepticRows } from './skeptics.mjs';
+import { replacedGroups, replacedRows } from './replaced.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -133,5 +134,9 @@ export function questions(){
   qs.push({ key: 'skeptical-about-ai', q: "I'm skeptical about AI for my business. What changed other owners' minds?",
     a: `${plural(skp.length, 'entry says', 'entries say')} an owner, staff member or customer doubted the AI at first. A plumbing owner started out an AI skeptic; a microgreens grower was reluctant until someone showed him one concrete job; at a family salon the owner's wife worried for months that automated follow-ups were bugging people until he showed her the dashboard; restaurant staff were squeamish about an AI phone host and are now glad not to answer the phone. Some doubts stayed: one employee says it is going too fast. ${plural(skpIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
     hub: ['/skeptical-at-first/', 'Skeptical at first, quoted'], extra: ['/rolling-it-out/', 'Rolling it out'], examples: (skpIndep.length ? skpIndep : skp).slice(0, 3).map(r => r.u) });
+  const rpl = replacedRows(), rplIndep = rpl.filter(r => isIndependent(r.u)), rplN = k => replacedGroups().find(g => g.key === k).rows.length;
+  qs.push({ key: 'will-ai-replace-my-staff', q: 'Can AI replace my answering service, my software or a hire? Will it replace my staff?',
+    a: `${plural(rpl.length, 'entry says', 'entries say')} what the AI took the place of, or that it replaced no one. ${plural(rplN('answering-service'), 'business', 'businesses')} moved calls from a paid answering service or call centre to an AI phone agent; ${rplN('software')} dropped a paid tool or replaced spreadsheets (a hardware store dropped a $79/month inventory tool, a salon cancelled a $35/month copywriting tool); ${rplN('hire')} say it stood in for a helper, a planned hire or an outside specialist; and ${rplN('not-people')} owners say plainly it replaced no one. ${plural(rplIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
+    hub: ['/what-ai-replaced/', 'What AI replaced, quoted'], extra: ['/staff-and-hiring/', 'Staff and hiring'], examples: (rplIndep.length ? rplIndep : rpl).slice(0, 3).map(r => r.u) });
   return qs;
 }

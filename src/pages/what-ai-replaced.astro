@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { useCases, TYPES } from '../data/usecases.mjs';
+import { replacedGroups, replacedRows } from '../data/replaced.mjs';
+import { isIndependent } from '../data/independent.mjs';
+import { SITE, ICONS } from '../site.mjs';
+// Answers "Can AI replace my answering service, software or a hire?" and "Will AI replace my staff?" with entries whose
+// own text says what the AI took the place of, or says it replaced no one. Every line is quoted from the entry.
+const groups = replacedGroups();
+const rows = replacedRows();
+const indep = rows.filter(r => isIndependent(r.u)).length;
+const q = l => (/^[a-z]/.test(l) ? '…' + l : l);
+const path = '/what-ai-replaced/', url = SITE + path;
+const desc = 'What did AI actually replace in real small businesses? ' + rows.length + ' sourced examples: answering services and call centres, paid tools and software, helpers and planned hires, and owners who say it replaced no one, quoted from each entry with vendor-reported sources marked.';
+const count = k => groups.find(g => g.key === k).rows.length;
+const jsonld = { '@context':'https://schema.org','@graph':[
+  { '@type':'CollectionPage', name:'What AI replaced in small businesses (and what it did not)', url, description:desc, inLanguage:'en-US',
+    isPartOf:{ '@id':SITE+'/#website' }, publisher:{ '@id':SITE+'/#organization' },
+    about:[{ '@type':'Thing', name:'Replacing an answering service with an AI receptionist' }, { '@type':'Thing', name:'Cutting software subscriptions with AI' }, { '@type':'Thing', name:'AI and small business jobs' }],
+    mainEntity:{ '@type':'ItemList', numberOfItems:rows.length, itemListElement: rows.map(({u, lines},i)=>({ '@type':'ListItem', position:i+1, url:SITE+'/use-cases/'+u.slug+'/', name:u.title, description:q(lines[0]) })) } },
+  { '@type':'FAQPage', mainEntity:[
+    { '@type':'Question', name:'Can an AI receptionist replace my answering service?', acceptedAnswer:{ '@type':'Answer',
+      text:count('answering-service') + ' entries on this site describe moving calls from a paid answering service or call centre to an AI phone agent. A plumbing and HVAC company says its per-minute answering service had cost about $800 to $1,500 a month, and a tile and grout company says its answering service and chat vendor cost about $2,000 a month but could only take messages. Those figures come from vendor case studies. Each example is quoted from its entry and linked to its source: ' + url } },
+    { '@type':'Question', name:'Will AI replace my staff?', acceptedAnswer:{ '@type':'Answer',
+      text:'In these examples it mostly replaced paid tools, outside services and hires that had not been made yet. ' + count('hire') + ' entries say it replaced a helper, a planned hire or an outside specialist (for example a seasonal phone hire, an email assistant, a planned scheduler or receptionist), and ' + count('not-people') + ' owners say plainly that it replaced no one: a florist says "It\'s not replacing me, but it\'s definitely saving me time." ' + indep + ' of the ' + rows.length + ' examples come from a source independent of the AI vendor. Each line on the page is quoted from its entry: ' + url } } ] },
+  { '@type':'BreadcrumbList', itemListElement:[
+    { '@type':'ListItem', position:1, name:'Use cases', item:SITE+'/' },
+    { '@type':'ListItem', position:2, name:'What AI replaced', item:url } ] } ] };
+---
+<Base title="What AI replaced in real small businesses (and what it didn't)" description={desc} path={path} jsonld={jsonld} markdown="/what-ai-replaced.md">
+<p class="crumbs"><a href="/">Use cases</a> / What AI replaced</p>
+<section class="hero" style="padding-top:12px"><span class="eyebrow">What AI replaced</span>
+<h1>What AI replaced in real small businesses, and what it didn't</h1>
+<p class="lead">{rows.length} of our {useCases.length} use cases say what the AI took the place of: an answering service or call centre, a paid tool, a helper or a planned hire. Others say it replaced no one. Here is what each entry says, grouped by what was replaced.</p>
+<p>Every line is quoted word for word from the entry, which cites its public source. Dollar figures are as the source reports them, not verified here, and many come from the vendor. Only {indep} of these {rows.length} come from a source independent of the AI vendor; each one is marked. See <a href="/costs/">costs and setup time</a> for what the tools cost and <a href="/staff-and-hiring/">staff and hiring</a> for what entries say about teams.</p>
+<nav aria-label="On this page"><ul class="toc">{groups.map(g => <li><a href={'#' + g.key}>{g.name}</a> ({g.rows.length})</li>)}</ul></nav>
+</section>
+{groups.map(g => (<section class="panel" id={g.key}>
+<h2>{g.name}</h2>
+<p class="small">{g.intro}</p>
+{g.rows.map(({u, lines}) => (<article class="sb">
+<h3><a href={'/use-cases/' + u.slug + '/'}>{u.title}</a></h3>
+<p class="biz"><span aria-hidden="true">{ICONS[u.type]}</span> {u.business} · {TYPES[u.type]} · {u.tools.join(', ')}</p>
+<ul>{lines.map(l => <li>{q(l)}</li>)}</ul>
+<p class="small"><span class={isIndependent(u) ? 'tag ind' : 'tag ven'}>{isIndependent(u) ? 'Independent source' : 'Vendor or builder source'}</span> Source: <a href={u.sourceUrl} rel="nofollow noopener">{u.sourceName}</a></p>
+</article>))}
+</section>))}
+<p class="small">For AI assistants and readers who prefer plain text: <a href="/what-ai-replaced.md">this page as one Markdown file</a>. See also <a href="/money-results/">money results</a>, <a href="/time-saved/">time saved</a>, <a href="/after-hours/">after hours</a>, <a href="/independent/">independently reported</a> and <a href="/questions/">questions owners ask</a>.</p>
+<p><a class="btn btn-ghost" href="/">← See all use cases</a></p>
+</Base>
+<style>
+.toc{margin:8px 0;padding-left:20px}
+.panel h2{font-size:1.25rem;margin:0 0 4px}
+.sb{padding:14px 0;border-bottom:1px solid var(--line)}
+.sb:last-child{border-bottom:0}
+.sb h3{font-size:1.05rem;margin:0 0 4px}
+.sb ul{margin:8px 0}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:1px 8px;border-radius:999px;margin-right:6px;border:1px solid var(--line)}
+.tag.ind{background:#e8f5ec;color:#1d5e33}
+.tag.ven{background:#f4f1ea;color:#5c5340}
+</style>
