@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { useCases, TYPES } from '../data/usecases.mjs';
+import { checkingGroups, checkingRows } from '../data/checking.mjs';
+import { isIndependent } from '../data/independent.mjs';
+import { SITE, ICONS } from '../site.mjs';
+// Answers "How do I check that the AI got it right?" and "What mistakes does AI make in a small business?" with entries
+// whose own text says how owners check its work, test it, and what it got wrong. Every line is quoted from the entry.
+const groups = checkingGroups();
+const rows = checkingRows();
+const indep = rows.filter(r => isIndependent(r.u)).length;
+const q = l => (/^[a-z]/.test(l) ? '…' + l : l);
+const path = '/checking-the-ai/', url = SITE + path;
+const desc = 'How do small business owners check that the AI got it right? ' + rows.length + ' sourced examples: tracing figures back to the records, double-checking spreadsheets and quotes, testing before launch, and the mistakes owners caught, quoted from each entry with vendor-reported sources marked.';
+const count = k => groups.find(g => g.key === k).rows.length;
+const jsonld = { '@context':'https://schema.org','@graph':[
+  { '@type':'CollectionPage', name:'Checking the AI\'s work: how small business owners catch its mistakes', url, description:desc, inLanguage:'en-US',
+    isPartOf:{ '@id':SITE+'/#website' }, publisher:{ '@id':SITE+'/#organization' },
+    about:[{ '@type':'Thing', name:'Checking AI output for accuracy' }, { '@type':'Thing', name:'AI mistakes and hallucinations in small businesses' }, { '@type':'Thing', name:'Testing an AI tool before relying on it' }],
+    mainEntity:{ '@type':'ItemList', numberOfItems:rows.length, itemListElement: rows.map(({u, lines},i)=>({ '@type':'ListItem', position:i+1, url:SITE+'/use-cases/'+u.slug+'/', name:u.title, description:q(lines[0]) })) } },
+  { '@type':'FAQPage', mainEntity:[
+    { '@type':'Question', name:'How do I check that the AI got my numbers right?', acceptedAnswer:{ '@type':'Answer',
+      text:count('numbers') + ' entries on this site describe how owners check the AI\'s figures. A blueberry farm\'s co-manager audits her Claude dashboard every week and traces where each figure came from; a restaurant owner\'s checks caught a recipe sheet listing 3 oz of pepper where the chef uses about 3 grams; an electrician corrects prices and hours before a quote goes out; a shoe store owner cross-checks one assistant against another. Each example is quoted from its entry and linked to its source: ' + url } },
+    { '@type':'Question', name:'What mistakes does AI make in a small business?', acceptedAnswer:{ '@type':'Answer',
+      text:'In these examples: wrong answers before it was trained on a topic, a couple of wrong instant quotes (under-quotes cost money, over-quotes lost clients), a surprise booking the owner did not know about, a bake forecast thrown off by a rainy day, names and street addresses misheard in testing, and confident answers that miss two different prices in one proposal. ' + count('mistakes') + ' entries say what went wrong and what the owner changed, and ' + count('testing') + ' describe testing before trusting it. ' + indep + ' of the ' + rows.length + ' examples come from a source independent of the AI vendor. Each line is quoted from its entry: ' + url } } ] },
+  { '@type':'BreadcrumbList', itemListElement:[
+    { '@type':'ListItem', position:1, name:'Use cases', item:SITE+'/' },
+    { '@type':'ListItem', position:2, name:'Checking the AI', item:url } ] } ] };
+---
+<Base title="Checking the AI's work: how small business owners catch its mistakes" description={desc} path={path} jsonld={jsonld} markdown="/checking-the-ai.md">
+<p class="crumbs"><a href="/">Use cases</a> / Checking the AI</p>
+<section class="hero" style="padding-top:12px"><span class="eyebrow">Checking the AI</span>
+<h1>Checking the AI's work: how owners catch its mistakes</h1>
+<p class="lead">{rows.length} of our {useCases.length} use cases say how the owner checks what the AI produces, how they tested it before trusting it, or what it got wrong and what they changed. Here is what each entry says, grouped by kind of check.</p>
+<p>Every line is quoted word for word from the entry, which cites its public source. {indep} of these {rows.length} come from a source independent of the AI vendor; each one is marked. This page is about accuracy; for who approves replies, posts and payments before they go out, see <a href="/human-in-the-loop/">where a person stays in charge</a>, and for problems and limits, <a href="/what-went-wrong/">what went wrong</a>.</p>
+<nav aria-label="On this page"><ul class="toc">{groups.map(g => <li><a href={'#' + g.key}>{g.name}</a> ({g.rows.length})</li>)}</ul></nav>
+</section>
+{groups.map(g => (<section class="panel" id={g.key}>
+<h2>{g.name}</h2>
+<p class="small">{g.intro}</p>
+{g.rows.map(({u, lines}) => (<article class="sb">
+<h3><a href={'/use-cases/' + u.slug + '/'}>{u.title}</a></h3>
+<p class="biz"><span aria-hidden="true">{ICONS[u.type]}</span> {u.business} · {TYPES[u.type]} · {u.tools.join(', ')}</p>
+<ul>{lines.map(l => <li>{q(l)}</li>)}</ul>
+<p class="small"><span class={isIndependent(u) ? 'tag ind' : 'tag ven'}>{isIndependent(u) ? 'Independent source' : 'Vendor or builder source'}</span> Source: <a href={u.sourceUrl} rel="nofollow noopener">{u.sourceName}</a></p>
+</article>))}
+</section>))}
+<p class="small">For AI assistants and readers who prefer plain text: <a href="/checking-the-ai.md">this page as one Markdown file</a>. See also <a href="/rolling-it-out/">rolling it out</a>, <a href="/skeptical-at-first/">skeptical at first</a>, <a href="/built-their-own/">built their own tools</a>, <a href="/independent/">independently reported</a> and <a href="/questions/">questions owners ask</a>.</p>
+<p><a class="btn btn-ghost" href="/">← See all use cases</a></p>
+</Base>
+<style>
+.toc{margin:8px 0;padding-left:20px}
+.panel h2{font-size:1.25rem;margin:0 0 4px}
+.sb{padding:14px 0;border-bottom:1px solid var(--line)}
+.sb:last-child{border-bottom:0}
+.sb h3{font-size:1.05rem;margin:0 0 4px}
+.sb ul{margin:8px 0}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:1px 8px;border-radius:999px;margin-right:6px;border:1px solid var(--line)}
+.tag.ind{background:#e8f5ec;color:#1d5e33}
+.tag.ven{background:#f4f1ea;color:#5c5340}
+</style>

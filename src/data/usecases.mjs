@@ -3169,4 +3169,75 @@ export const useCases = [
   sourceName: "Podium customer story, \"From ServiceTitan to Podium: How Spicewood Plumbing Found a Better Fit\" (vendor customer story, not independent; found via Local AI Wins, December 7, 2026); checked December 11, 2026",
   sourceUrl: "https://homeservices.podium.com/resources/customer-stories/spicewood-plumbing-servicetitan-to-podium",
 },
+{
+  slug: "organic-vegetable-farm-chatgpt-claude-irrigation-projects-organic-paperwork-first-cut-farm",
+  added: "2026-12-12",
+  title: "An organic vegetable farmer keeps his irrigation systems in ChatGPT and Claude projects that tell him how long to run the sprinklers",
+  business: "First Cut Farm (Mount Vernon, Skagit County, Washington; co-owners Sam Bowhay and Linda Fenstermaker)", type: "makers",
+  job: "He uses ChatGPT and Claude to build projects that keep track of the farm's irrigation systems: where each one is used and on which crops. He can then ask specific questions about a system. For potatoes, if he wants to apply one inch of water, the project tells him how long to run the sprinklers and how fast the sprinkler boom needs to retract as it moves through the field. He also uses AI to help complete the paperwork a certified organic farm has to file.",
+  story: "Bowhay co-owns the certified organic vegetable farm with his wife, Linda Fenstermaker, and calls himself an early adopter. \"Farmers, we wear a lot of hats, and we're like professional problem-solvers in many ways,\" he said. He finds AI most useful when \"it's a combination of lots of boring words with math,\" and says it has changed quickly: \"Last year, it was nothing like this. It could barely do any of this stuff.\" He hopes it will ease the organic compliance burden, which he has seen grow. He does not see AI building relationships or doing the farm's marketing, has his own concerns about big tech companies' privacy and data collection, and notes that robots to weed or drive a tractor are still out of small farmers' reach on cost; even then, \"my labor and other people's labors just moves to other stuff upstream.\" Source: Salish Current, a nonprofit local news site in northwest Washington; the article gives no hours or dollar figures.",
+  results: [
+    "For a given crop and depth of water (for example one inch on potatoes), the project gives the sprinkler run time and the boom retraction speed.",
+    "AI helps him complete the paperwork required for organic certification; he hopes it will cut the compliance burden (no time saving given)."
+  ],
+  tools: ["ChatGPT (OpenAI)", "Claude (Anthropic)"],
+  cost: null,
+  setupTime: null,
+  start: [
+    "Start a project for one piece of equipment you set up again and again, such as an irrigation system, and write down where and on which crops it runs.",
+    "Give it the numbers you already know (flow, spacing, boom speed) and ask it to work out run times for a target amount of water.",
+    "Check its first answers against your own calculation or a rain gauge before trusting it in the field.",
+    "Try it on one recurring form, such as organic certification paperwork, and read every line before you file."
+  ],
+  sourceName: "Salish Current, Use of artificial intelligence offers convenience in farming industry (Kira Erickson, December 3, 2026; independent nonprofit local news report); checked December 12, 2026",
+  sourceUrl: "https://salish-current.org/2026/12/03/use-of-artificial-intelligence-offers-convenience-in-farming-industry/",
+},
+{
+  slug: "blueberry-farm-claude-desktop-ten-year-data-dashboard-weekly-audit-norris-blueberry-farms",
+  added: "2026-12-12",
+  title: "A family blueberry farm's co-manager built her own ten-year data dashboard in Claude, and audits it every week",
+  business: "Norris Blueberry Farms (Roseburg, Oregon; run by sisters Carrie Norris and Ellie Norris-Assmus)", type: "makers",
+  job: "Ellie Norris-Assmus uploaded the farm's order, sales and harvest data from the past 10 years to Claude desktop, Anthropic's AI assistant, built her own data analysis dashboard, and told it to find trends in production, nutrient use and harvests and to point out blind spots she might be missing.",
+  story: "Her parents, Paul and Sandy Norris, planted the first 5 acres in 1976; the farm now has 700 acres of blueberries, split half conventional and half organic, a packing house with six sorting and six packing lines, a year-round crew and more than 120 seasonal workers. She says she is \"a farmer first and a nerd second, which means that the technology has to work and has to help us save labour and costs.\" Rather than add expensive automation to already expensive harvesters, the farm put its money into software that links soil scanning, bloom, yield predictions, harvest, sorting, packing, orders, sales and shipping, and switched to it in the middle of the season. \"It meant slowing down first in order to go fast later.\" The new platform produced so much data that she struggled to keep an overview, which is when she turned to Claude. She does not take its analysis on trust: \"I audit the data my dashboard provides every week, also to find out where Claude gets the data from, because I have to make sure the origin of the data is correct.\" Source: an interview with the trade magazine Future Farming at the FIRA USA show in Yakima, Washington; it gives no hours, dollar figures or results from the dashboard.",
+  results: [
+    "Ten years of order, sales and harvest records were brought into one dashboard she built herself, with trends in production, nutrient use and harvests.",
+    "She checks the dashboard's figures every week and traces where Claude took each one from."
+  ],
+  tools: ["Claude desktop (Anthropic)", "Innov8.ag (farm software platform the data comes from)"],
+  cost: null,
+  setupTime: null,
+  start: [
+    "Export several years of your orders, sales and harvest or production records into spreadsheets first.",
+    "Upload them to an AI assistant and ask for trends and for blind spots you might be missing, not for decisions.",
+    "Each week, pick a few figures from the dashboard and trace them back to the original records.",
+    "\"Start with simple tasks,\" as she advises other farmers."
+  ],
+  sourceName: "Future Farming, Oregon blueberry grower Ellie Norris-Assmus: 'Farmer first, nerd second' (René Koerhuis, November 26, 2026; independent agricultural trade magazine interview); checked December 12, 2026",
+  sourceUrl: "https://www.futurefarming.com/smart-farming/tools-data/oregon-blueberry-grower-ellie-norris-assmus-farmer-first-nerd-second/",
+},
+{
+  slug: "office-supply-dealer-microsoft-copilot-meeting-summaries-product-descriptions-wist-business-supplies",
+  added: "2026-12-12",
+  title: "An Arizona office-supply dealer uses Microsoft Copilot for meeting notes, sales prospecting and product descriptions, and dropped a paid truck-maintenance service",
+  business: "Wist Business Supplies and Equipment (Tempe, Arizona; president Ian Wist)", type: "shops",
+  job: "The company uses Microsoft Copilot to summarize its meetings, with next steps and who is responsible for what; to help sales reps prospect (what protocols a type of customer such as a daycare center follows, which of the dealer's products fit, and the biggest daycare centers in the area); to write product descriptions with keywords; and to build maintenance checklists for its delivery trucks.",
+  story: "Wist uses several AI tools personally, including Gemini and ChatGPT, but for the business he prefers Copilot: \"It's part of Microsoft and integrated in the price. The Copilot dropdown is in the top-right corner of the screen, making it very convenient.\" Meeting summaries came first: \"Two people can hear the same thing and come away with two different versions.\" For the trucks, the company used to subscribe to a service that told it when vehicles were due for oil changes, tire rotations and filter and wiper replacements, \"but it was expensive. Now we enter the models and get an AI checklist,\" and the work goes to less expensive shops. Not everyone took to it: \"Incorporating AI is a challenge in getting people to do it. They are used to doing the job and problem-solving the old-fashioned way.\" Source: Independent Dealer, a trade magazine for independent office-products dealers; the figures are as the owner told the magazine, and it gives no dollar amounts.",
+  results: [
+    "Product descriptions with keywords: \"Where it used to take maybe 40 minutes to complete a task like this, AI spits it out in seconds.\"",
+    "The paid vehicle-maintenance monitoring subscription was replaced by AI checklists built from the truck models, and servicing goes to cheaper shops.",
+    "Copilot meeting summaries list next steps and owners, which he says helps eliminate miscommunications."
+  ],
+  tools: ["Microsoft Copilot (Microsoft 365)"],
+  cost: null,
+  setupTime: null,
+  start: [
+    "If you already pay for Microsoft 365, check whether Copilot is in your plan before buying another tool.",
+    "Start by having it summarize one weekly meeting into next steps and owners, and send that to everyone.",
+    "Give sales reps a few prompts about a customer type (what they need, which of your products fit) and have them check what comes back.",
+    "Look at the small subscriptions you pay for reminders or checklists and test whether an AI checklist does the job.",
+    "Make it a daily habit, as he puts it: \"Just like you brush your teeth morning and night.\""
+  ],
+  sourceName: "Independent Dealer, Intelligent use of AI in the IDC (cover story, February 2, 2026; independent trade magazine for office-products dealers); checked December 12, 2026",
+  sourceUrl: "https://idealercentral.com/intelligent-use-of-ai-in-the-idc/",
+},
 ];

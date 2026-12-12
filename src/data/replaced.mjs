@@ -18,6 +18,7 @@ export const GROUPS = [
     intro: 'Owners who dropped a subscription, moved off software that had grown too expensive, or replaced spreadsheets with something the AI helped them build.',
     items: [
       ['hardware-store-chatgpt-plus-supplier-emails-hennessey', ['He dropped the $79/month inventory tool.']],
+      ['office-supply-dealer-microsoft-copilot-meeting-summaries-product-descriptions-wist-business-supplies', ['The paid vehicle-maintenance monitoring subscription was replaced by AI checklists built from the truck models, and servicing goes to cheaper shops.']],
       ['salon-canva-glossgenius-captions-booking-marisol', ['She cancelled a separate $35/month copywriting tool.']],
       ['family-coffee-shop-gemini-sales-forecast-newsletter-henrys-house-of-coffee', ['Instead of paying for tracking software, he asked Gemini in everyday language to write custom code for a daily sales forecaster, and shared screenshots with it to troubleshoot errors.']],
       ['plumbing-company-podium-ai-employee-cloned-gm-voice-books-one-in-four-jobs-spicewood-plumbing', ['the monthly bill grew from about $1,800 to about $3,400 as features were added.', 'The company was already using Podium for phones and moved its field-service work there too']],
