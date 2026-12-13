@@ -23,6 +23,7 @@ import { reactionRows } from './reactions.mjs';
 import { skepticRows } from './skeptics.mjs';
 import { replacedGroups, replacedRows } from './replaced.mjs';
 import { checkingGroups, checkingRows } from './checking.mjs';
+import { helpGroups, helpBusinesses } from './gothelp.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -143,5 +144,9 @@ export function questions(){
   qs.push({ key: 'how-do-i-check-the-ai', q: 'How do I check that the AI got it right, and what mistakes does it make?',
     a: `${plural(chk.length, 'entry says', 'entries say')} how the owner checks the AI's work or what it got wrong. ${chkN('numbers')} describe checking its numbers and analysis (a blueberry farm audits its Claude dashboard every week and traces each figure back; a restaurant's checks caught 3 oz of pepper where the chef uses about 3 grams; an electrician corrects prices and hours before a quote goes out); ${chkN('testing')} describe testing it before trusting it; and ${chkN('mistakes')} say what it got wrong (wrong answers before it was trained on a topic, wrong instant quotes, a surprise booking, a bake forecast thrown off by rain) and what they changed. ${plural(chkIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
     hub: ['/checking-the-ai/', 'Checking the AI, quoted'], extra: ['/what-went-wrong/', 'What went wrong'], examples: (chkIndep.length ? chkIndep : chk).slice(0, 3).map(r => r.u) });
+  const hb = helpBusinesses(), hbIndep = hb.filter(u => isIndependent(u)), hN = k => helpGroups().find(g => g.key === k).rows.length;
+  qs.push({ key: 'do-i-need-to-hire-someone-to-set-up-ai', q: 'Do I need to hire someone to set up AI, or where can I learn it?',
+    a: `${plural(hb.length, 'entry says', 'entries say')} who helped the owner get started. ${hN('classes')} name a class, workshop or course (a 10-week class run by a local nonprofit, a six-week city workshop, free courses from Goldman Sachs, Microsoft, Google and Meta); ${hN('coaching')} had free one-to-one coaching or help from a Small Business Development Center; ${hN('hired')} paid a consultant, agency or developer, mostly for an AI phone receptionist; ${hN('family')} had help from family or a student intern; and ${hN('no-developer')} say they did it with no developer at all. ${plural(hbIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
+    hub: ['/getting-help/', 'Who helped them, quoted'], extra: ['/built-their-own/', 'Built their own tools'], examples: (hbIndep.length ? hbIndep : hb).slice(0, 3) });
   return qs;
 }

@@ -3240,4 +3240,51 @@ export const useCases = [
   sourceName: "Independent Dealer, Intelligent use of AI in the IDC (cover story, February 2, 2026; independent trade magazine for office-products dealers); checked December 12, 2026",
   sourceUrl: "https://idealercentral.com/intelligent-use-of-ai-in-the-idc/",
 },
+{
+  slug: "local-events-publisher-codex-claude-code-sales-reports-site-launches-video-newscast-kidsoutandabout",
+  added: "2026-12-13",
+  title: "A non-coding founder of a local family-events site uses Codex and Claude Code to cut new-region launches from six weeks to four and a half hours",
+  business: "KidsOutAndAbout.com (Rochester, New York; founder and publisher Debra Ross; about 20 people across 52 regions in the US and Canada)", type: "services",
+  job: "The site lists family activities in each region it serves and is paid for by local advertising. Ross, an English major who never learned to code, uses ChatGPT or Claude as \"my very specific expert developer who understands my business\" to write the prompts she passes to Codex or Claude Code. With a summer data-science intern, the company built Vera, a chatbot that pulls each advertising campaign's results from Salesforce and the ad platforms into a database updated nightly, so sales reps get an editable campaign report in minutes. She also built programs that check a list of approved local organizations one by one to see if they are still live and what information they have, which feeds the launch of new regional sites. A third system has Codex turn each region's events into a script of about a minute and a half; she reviews the 52 scripts, and they are read in an ElevenLabs clone of her voice and assembled with Remotion into a weekly local newscast for YouTube.",
+  story: "Ross started the site in 2001 and has acted as its CTO since about 2015, working with a contracted developer. As AI search began to change how families find information, she decided to \"meet people where they are\" rather than chase traffic to the site. Early tries went badly: two years ago, when she asked an AI tool for a list of private schools in San Jose, \"it would make up a whole lot of private schools in San Jose.\" Vera came from a University of Rochester summer internship: the intern, Maryame Kouram, built it with Claude and Claude Code in about a month, then rewrote it to cut the Claude credits it uses to about 10% of what it cost in the summer. Before, pulling a major client's end-of-campaign results together \"would take hours and hours.\" Launching a region used to mean one staff member or contractor spending about six weeks adding 700 to 1,500 local organizations by hand. The newscast nearly went wrong: about two weeks before the interview the scripts suddenly turned \"wooden\" and \"not how I say things\"; she thinks the model changed and reworked the process. \"Expect it to break,\" she says, and a person on her team still checks before anything new goes on the site. Her advice: \"Think about what you hate to do.\" Source: an interview on The Artificial Intelligence Show, a podcast from SmarterX and the Marketing AI Institute, which is independent of the AI vendors; the figures are as she told the host.",
+  results: [
+    "Launching a new regional site went from about six weeks of one person's work to \"about a day and a half\" earlier in 2026, and now \"four and a half hours\"; she plans to go from 52 regions to 160 over 2027.",
+    "Campaign reports that took hours are produced in minutes; the rewritten Vera runs for \"a hundred dollars a year or so.\"",
+    "Each content-team member can go from managing seven regions to 20, she says."
+  ],
+  tools: ["Codex (OpenAI)", "Claude Code (Anthropic)", "ChatGPT (OpenAI)", "Claude (Anthropic)", "ElevenLabs (voice clone)", "Remotion (video assembly)", "Salesforce"],
+  cost: {"value": "Vera, the sales-report chatbot, runs for \"a hundred dollars a year or so\" after the rewrite. Ross says she is \"literally still on the $20 version right now\" of each of the main AI assistants.", "basis": "source", "note": "As the founder said in the podcast interview; the intern's time and the contracted developer are not costed.", "url": null},
+  setupTime: {"value": "Vera was built in \"about a month\" by a summer intern, who spent the rest of the two-month internship making it cheaper to run.", "basis": "source", "note": "As the founder said in the podcast interview.", "url": null},
+  start: [
+    "List the tasks you hate doing, as she advises, and pick one that is tedious and repetitive.",
+    "Ask a chat assistant to interview you about your business, then have it write the prompt for a coding tool, rather than prompting the coding tool cold.",
+    "If you have a local university, ask about student capstone projects or summer internships for a data problem like campaign reporting.",
+    "Review everything before it goes out, and expect a working process to break when the model changes."
+  ],
+  sourceName: "The Artificial Intelligence Show, Episode 257: How a Small Business Owner Taught Herself to Build With AI (Mike Kaput with Debra Ross, December 10, 2026; podcast from SmarterX and the Marketing AI Institute, independent of the AI vendors; transcript on the show notes page); checked December 13, 2026",
+  sourceUrl: "https://podcast.smarterx.ai/shownotes/257",
+},
+{
+  slug: "restaurant-chef-ai-ice-cream-formula-recipe-book-invoices-one-by-spork",
+  added: "2026-12-13",
+  title: "A Pittsburgh chef uses AI for recipe math and his recipe book, and ignores its cooking advice when it is wrong",
+  business: "One by Spork (Bloomfield, Pittsburgh, Pennsylvania; executive chef Christian Frangiadis)", type: "food",
+  job: "Frangiadis enters ingredients, a target such as 13% butterfat and the cooking method into an AI tool, and it works out the proportions and writes the recipe up in a format his kitchen staff can use. He has also used it to calculate the programming for a rotary evaporator, and uses AI to organize handwritten notes, keep track of invoices and meetings, and occasionally test ideas for elaborate dishes.",
+  story: "For an ice cream base of toasted cream, toasted koji rice, milk, sugar, egg yolks, salt and glucose, cooked in a Thermomix and processed in a Pacojet, he knew what he wanted to make; the tedious part was calculating the proportions and writing the recipe up. Within five minutes he had a formula and a document for the restaurant's recipe book. The cooking advice is less reliable: asked how to prepare a delicate whitefish mousse, the AI suggested unmolding it, vacuum-sealing it and cooking it at 160 degrees Fahrenheit, which he says was too hot and would have ruined its shape, so he cooked it in its mold at a lower temperature instead. He considers AI a sounding board, not a chef. \"I don't think there is a recipe that we've developed that's existence is owed to AI,\" he said. \"AI has not fundamentally changed our workflow.\" Source: Pittsburgh's Public Source, a nonprofit local newsroom, in a report on how Pittsburgh businesses are using AI; the article does not name the AI tool.",
+  results: [
+    "The ice cream formula and recipe-book document took about five minutes: \"That probably saved me 45 minutes of tedious work and freed me up to do something else.\"",
+    "He disregarded the AI's wrong advice on the whitefish mousse and got better results his own way.",
+    "\"It does allow me to spend more time creating by taking other tasks off my plate.\""
+  ],
+  tools: ["AI assistant (tool not named in the article)"],
+  cost: null,
+  setupTime: null,
+  start: [
+    "Use AI for the arithmetic of a recipe you already know you want: give it the ingredients, the target (butterfat, yield) and the method.",
+    "Ask it to write the result in the format your kitchen's recipe book uses.",
+    "Treat its technique suggestions as ideas to test, and trust your own experience when they look wrong."
+  ],
+  sourceName: "Pittsburgh's Public Source, Pittsburgh businesses are putting AI to work. Who's actually benefiting? (Aakanksha Agarwal, December 8, 2026; independent nonprofit local news report); checked December 13, 2026",
+  sourceUrl: "https://www.publicsource.org/pittsburgh-businesses-nonprofits-ai/",
+},
 ];
