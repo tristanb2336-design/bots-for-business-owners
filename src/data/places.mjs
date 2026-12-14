@@ -26,6 +26,9 @@ export const COUNTRIES = {
 
 // slug -> [country key, place as stated in the entry]
 export const PLACES = {
+  'vegetable-farm-chatgpt-fieldlark-spray-records-cover-crop-roi-a-and-m-farms': ['united-states', "Georgia's Vidalia onion region"],
+  'hvac-plumbing-company-ai-built-servicetitan-dashboard-standup-summaries-debrief-app-genz-ryan': ['united-states', 'Burnsville, Minnesota'],
+  'local-newsroom-founder-ai-assisted-coding-newsletter-tool-voter-guide-planet-detroit': ['united-states', 'Detroit, Michigan'],
   'local-events-publisher-codex-claude-code-sales-reports-site-launches-video-newscast-kidsoutandabout': ['united-states', 'Rochester, New York'],
   'restaurant-chef-ai-ice-cream-formula-recipe-book-invoices-one-by-spork': ['united-states', 'Pittsburgh, Pennsylvania'],
   'organic-vegetable-farm-chatgpt-claude-irrigation-projects-organic-paperwork-first-cut-farm': ['united-states', 'Mount Vernon, Washington'],

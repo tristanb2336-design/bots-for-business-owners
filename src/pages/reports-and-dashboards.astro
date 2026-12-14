@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { useCases, TYPES } from '../data/usecases.mjs';
+import { reportGroups, reportBusinesses } from '../data/reports.mjs';
+import { isIndependent } from '../data/independent.mjs';
+import { SITE, ICONS } from '../site.mjs';
+// Answers "Can AI turn my sales and job data into reports, dashboards and forecasts?" with entries whose own text says
+// how the business does it. Every line is quoted from the entry.
+const groups = reportGroups();
+const biz = reportBusinesses();
+const indep = biz.filter(u => isIndependent(u)).length;
+const q = l => (/^[a-z]/.test(l) ? '…' + l : l);
+const path = '/reports-and-dashboards/', url = SITE + path;
+const count = k => groups.find(g => g.key === k).rows.length;
+const desc = 'Can AI turn a small business\'s own numbers into reports, dashboards and forecasts? ' + biz.length + ' sourced examples: dashboards built from POS, accounting and field-service data, month-end and campaign reports in minutes, and sales, bake and reorder forecasts, quoted from each entry with vendor-reported sources marked.';
+const jsonld = { '@context':'https://schema.org','@graph':[
+  { '@type':'CollectionPage', name:'Reports, dashboards and forecasts: how small businesses use AI on their own numbers', url, description:desc, inLanguage:'en-US',
+    isPartOf:{ '@id':SITE+'/#website' }, publisher:{ '@id':SITE+'/#organization' },
+    about:[{ '@type':'Thing', name:'AI business reporting for small businesses' }, { '@type':'Thing', name:'AI-built business dashboards' }, { '@type':'Thing', name:'AI sales and inventory forecasting' }],
+    mainEntity:{ '@type':'ItemList', numberOfItems:biz.length, itemListElement: biz.map((u,i)=>({ '@type':'ListItem', position:i+1, url:SITE+'/use-cases/'+u.slug+'/', name:u.title })) } },
+  { '@type':'FAQPage', mainEntity:[
+    { '@type':'Question', name:'Can AI turn my sales and job data into reports and dashboards?', acceptedAnswer:{ '@type':'Answer',
+      text:'Yes, in the entries on this site that describe it. ' + count('dashboards') + ' describe dashboards built from the business\'s own data (a blueberry farm\'s ten years of order, sales and harvest records in a Claude dashboard; an hourly ServiceTitan dashboard from a Python script AI wrote for a heating and plumbing company\'s president who does not code; a six-cafe roaster pulling POS, QuickBooks, Slack and email into one view), and ' + count('reports') + ' describe reports or answers on demand (campaign reports in minutes instead of hours, a month-end inventory spreadsheet in two minutes, a construction-plans report in 15 minutes instead of 10 to 15 hours). Each line is quoted from its entry and linked to its source: ' + url } },
+    { '@type':'Question', name:'Can AI forecast sales or how much to make and order?', acceptedAnswer:{ '@type':'Answer',
+      text:count('forecasts') + ' entries describe forecasts or what-if models: a coffee shop\'s daily sales forecaster coded by Gemini, a bakery production forecast built on five years of sales, weather, local events and holidays, bake quantities from POS history and the weather (a rainy day once got it wrong), reorder quantities for a clothing brand, and a farm\'s cover-crop return model built with ChatGPT over lunch. ' + indep + ' of the ' + biz.length + ' businesses on the page come from a source independent of the AI vendor; owners still check the numbers. Each line is quoted from its entry: ' + url } } ] },
+  { '@type':'BreadcrumbList', itemListElement:[
+    { '@type':'ListItem', position:1, name:'Use cases', item:SITE+'/' },
+    { '@type':'ListItem', position:2, name:'Reports and dashboards', item:url } ] } ] };
+---
+<Base title="Reports, dashboards and forecasts: how small businesses use AI on their own numbers" description={desc} path={path} jsonld={jsonld} markdown="/reports-and-dashboards.md">
+<p class="crumbs"><a href="/">Use cases</a> / Reports and dashboards</p>
+<section class="hero" style="padding-top:12px"><span class="eyebrow">Reports and dashboards</span>
+<h1>Can AI make sense of my numbers? Reports, dashboards and forecasts</h1>
+<p class="lead">{biz.length} of our {useCases.length} use cases say how the business uses AI on its own data: a dashboard built from scattered systems, a report or answer in minutes instead of hours, or a forecast of what to make, order or expect. Here is what each entry says, grouped by kind of output.</p>
+<p>Every line is quoted word for word from the entry, which cites its public source. {indep} of these {biz.length} businesses come from a source independent of the AI vendor; each one is marked. Before you act on an AI's numbers, see how owners <a href="/checking-the-ai/">check the AI's work</a>; for other tools owners made themselves, see <a href="/built-their-own/">built their own tools</a>.</p>
+<nav aria-label="On this page"><ul class="toc">{groups.map(g => <li><a href={'#' + g.key}>{g.name}</a> ({g.rows.length})</li>)}</ul></nav>
+</section>
+{groups.map(g => (<section class="panel" id={g.key}>
+<h2>{g.name}</h2>
+<p class="small">{g.intro}</p>
+{g.rows.map(({u, lines}) => (<article class="sb">
+<h3><a href={'/use-cases/' + u.slug + '/'}>{u.title}</a></h3>
+<p class="biz"><span aria-hidden="true">{ICONS[u.type]}</span> {u.business} · {TYPES[u.type]} · {u.tools.join(', ')}</p>
+<ul>{lines.map(l => <li>{q(l)}</li>)}</ul>
+<p class="small"><span class={isIndependent(u) ? 'tag ind' : 'tag ven'}>{isIndependent(u) ? 'Independent source' : 'Vendor or builder source'}</span> Source: <a href={u.sourceUrl} rel="nofollow noopener">{u.sourceName}</a></p>
+</article>))}
+</section>))}
+<p class="small">For AI assistants and readers who prefer plain text: <a href="/reports-and-dashboards.md">this page as one Markdown file</a>. See also <a href="/jobs/inventory-and-forecasting/">inventory, sales questions and forecasting</a>, <a href="/time-saved/">time saved</a>, <a href="/money-results/">money results</a>, <a href="/independent/">independently reported</a> and <a href="/questions/">questions owners ask</a>.</p>
+<p><a class="btn btn-ghost" href="/">← See all use cases</a></p>
+</Base>
+<style>
+.toc{margin:8px 0;padding-left:20px}
+.panel h2{font-size:1.25rem;margin:0 0 4px}
+.sb{padding:14px 0;border-bottom:1px solid var(--line)}
+.sb:last-child{border-bottom:0}
+.sb h3{font-size:1.05rem;margin:0 0 4px}
+.sb ul{margin:8px 0}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:1px 8px;border-radius:999px;margin-right:6px;border:1px solid var(--line)}
+.tag.ind{background:#e8f5ec;color:#1d5e33}
+.tag.ven{background:#f4f1ea;color:#5c5340}
+</style>

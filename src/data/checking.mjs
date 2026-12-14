@@ -24,6 +24,7 @@ export const GROUPS = [
   { key: 'testing', name: 'Testing it before trusting it',
     intro: 'Businesses that ran checks before launch, kept testing against real data, had one assistant review another, or set rules for what must be verified.',
     items: [
+      ['hvac-plumbing-company-ai-built-servicetitan-dashboard-standup-summaries-debrief-app-genz-ryan', ['His warning is that AI can be wrong: set a "source of truth" and make the AI check its work against it.']],
       ['bakery-claude-connector-orders-owner-runs-shop-from-chat-samarkand', ['The connector went through 121 automated checks on a copy of the site before launch, then staff checked it again on the live site.']],
       ['engraving-shop-microsoft-copilot-grants-listings-let-it-be-company', ['The shop\'s rules: the tool drafts and the human ships, every fact, setting and number is verified (test laser settings on scrap, because AI will invent them), and customer relationships stay personal.']],
       ['lawn-care-owner-jobber-ai-receptionist-catches-missed-calls-perfect-pass', ['In testing it sometimes got names and street addresses wrong, so he listens to the recordings and calls back.']],

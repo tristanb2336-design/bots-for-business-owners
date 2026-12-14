@@ -24,6 +24,7 @@ import { skepticRows } from './skeptics.mjs';
 import { replacedGroups, replacedRows } from './replaced.mjs';
 import { checkingGroups, checkingRows } from './checking.mjs';
 import { helpGroups, helpBusinesses } from './gothelp.mjs';
+import { reportGroups, reportBusinesses } from './reports.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -148,5 +149,9 @@ export function questions(){
   qs.push({ key: 'do-i-need-to-hire-someone-to-set-up-ai', q: 'Do I need to hire someone to set up AI, or where can I learn it?',
     a: `${plural(hb.length, 'entry says', 'entries say')} who helped the owner get started. ${hN('classes')} name a class, workshop or course (a 10-week class run by a local nonprofit, a six-week city workshop, free courses from Goldman Sachs, Microsoft, Google and Meta); ${hN('coaching')} had free one-to-one coaching or help from a Small Business Development Center; ${hN('hired')} paid a consultant, agency or developer, mostly for an AI phone receptionist; ${hN('family')} had help from family or a student intern; and ${hN('no-developer')} say they did it with no developer at all. ${plural(hbIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
     hub: ['/getting-help/', 'Who helped them, quoted'], extra: ['/built-their-own/', 'Built their own tools'], examples: (hbIndep.length ? hbIndep : hb).slice(0, 3) });
+  const rb = reportBusinesses(), rbIndep = rb.filter(u => isIndependent(u)), rN = k => reportGroups().find(g => g.key === k).rows.length;
+  qs.push({ key: 'can-ai-make-reports-dashboards-forecasts', q: 'Can AI turn my sales and job data into reports, dashboards and forecasts?',
+    a: `${plural(rb.length, 'entry says', 'entries say')} how the business uses AI on its own numbers. ${rN('dashboards')} describe dashboards built from their own data (a blueberry farm's ten years of records in a Claude dashboard it audits weekly; an hourly ServiceTitan dashboard from a Python script AI wrote for a president who does not code); ${rN('reports')} describe reports or answers on demand (campaign reports in minutes instead of hours, a month-end inventory spreadsheet in two minutes, a farm's crop cost totals in five minutes instead of about four hours); and ${rN('forecasts')} describe forecasts or what-if models (a daily sales forecaster, bake quantities from POS history and the weather, reorder quantities, a cover-crop return model). ${plural(rbIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
+    hub: ['/reports-and-dashboards/', 'Reports and dashboards, quoted'], extra: ['/checking-the-ai/', 'Checking the AI'], examples: (rbIndep.length ? rbIndep : rb).slice(0, 3) });
   return qs;
 }

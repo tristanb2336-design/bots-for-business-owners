@@ -3287,4 +3287,81 @@ export const useCases = [
   sourceName: "Pittsburgh's Public Source, Pittsburgh businesses are putting AI to work. Who's actually benefiting? (Aakanksha Agarwal, December 8, 2026; independent nonprofit local news report); checked December 13, 2026",
   sourceUrl: "https://www.publicsource.org/pittsburgh-businesses-nonprofits-ai/",
 },
+{
+  slug: "vegetable-farm-chatgpt-fieldlark-spray-records-cover-crop-roi-a-and-m-farms",
+  added: "2026-12-14",
+  title: "A Georgia onion farm's soil-health manager uses ChatGPT on the farm's field records to total crop expenses in five minutes and price a cover crop over lunch",
+  business: "A&M Farms (Georgia's Vidalia onion region; crop and soil health manager Jackson Newton; owned by Aries and Megan; about 800 acres owned and rented)",
+  type: "makers",
+  job: "Newton keeps a Google Doc for every field, where he writes observations and adds photos each time he goes out, and one Google Sheet with a tab per field listing every application: the date, product, rate, notes and who put it out. He has connected ChatGPT to his Google Docs and Sheets so it can work from those records alongside sap-test results. He uses FieldLark, an AI agronomy tool, before planting and to interpret sap tests from the Apical lab and recommend what to apply. The farm also runs an Ecorobotix AI precision sprayer, which uses cameras to tell crop from weed and sprays only what it is told to.",
+  story: "Newton was not raised on a farm; he studied agribusiness at the University of Georgia and was hired after shadowing the owner, Aries. Besides Vidalia onions the farm grows cabbage, watermelons, squash, beets, peas and other crops, and he has taken on working out how AI fits the business, though he calls himself \"naturally I'm a Luddite.\" When Aries texted asking for the total expense on the cabbage so far, with different blocks treated differently, Newton gave ChatGPT a PDF of everything applied and the prices; it costed every fertility pass, split what came from inventory from what had to be bought, and projected the rest of the crop. He estimates the job would have taken him about four hours by hand; he had it to Aries in about five minutes. When Aries wanted to show his fertilizer suppliers the return on a cover crop versus a pre-plant fertilizer, Newton built an ROI spreadsheet in a conversation with ChatGPT over a 45-minute lunch, using soil tests from before and after, a forage test of the cover crop and commercial fertilizer prices, with conservative, moderate and aggressive estimates. Aries then built his own comparison against planting corn, which Newton says took him 15 to 20 minutes. Newton started the Google Sheet of applications because the farm's paid spray-record software takes at least 20 minutes per entry, against about 45 seconds in the sheet, and he had been sitting down every Friday for two and a half hours to enter records. His advice to beginners: describe your whole operation to the AI and have it ask you one question at a time; \"you have to guide it and answer questions,\" and that only comes with practice. Source: an interview on The Survival Podcast, an independent podcast with no tie to the AI vendors; the figures are as he told the host, and quotes are from a third-party transcript of the episode.",
+  results: [
+    "Totalling the cabbage fertility costs from a PDF of applications took about five minutes, against what he estimates would have been about four hours by hand.",
+    "The cover-crop ROI spreadsheet, built over a 45-minute lunch, estimated savings of $80 to $120 per acre on a 120-acre field after the costs of planting, watering, seed and inoculants.",
+    "Logging an application in the Google Sheet takes about 45 seconds, against at least 20 minutes in the paid spray-record software.",
+    "He puts the herbicide cut from the camera-guided sprayer at \"probably 80 to 90\" percent, depending on how early it is used."
+  ],
+  tools: ["ChatGPT (OpenAI), connected to Google Docs and Sheets","FieldLark (AI agronomy tool)","Ecorobotix (AI precision sprayer)","Google Docs and Google Sheets"],
+  cost: null,
+  setupTime: null,
+  start: [
+    "Keep simple, consistent records first: one document per field or job and one sheet of what was applied, when, at what rate and by whom.",
+    "When the boss asks for a number, give the assistant the raw records and the prices, and check its totals before you send them.",
+    "For a bigger question like a cover crop's return, build the model with the assistant step by step and ask for conservative, moderate and aggressive versions.",
+    "Start by describing your whole operation and letting the AI ask you one question at a time."
+  ],
+  sourceName: "The Survival Podcast, Building Regenerative Commercial Farms with AI, Epi-3952 (Jack Spirko with Jackson Newton, December 9, 2026; independent podcast with no tie to the AI vendors; quotes checked against the WhipScribe transcript of the episode); checked December 14, 2026",
+  sourceUrl: "https://www.thesurvivalpodcast.com/regenerative-farms-ai",
+},
+{
+  slug: "hvac-plumbing-company-ai-built-servicetitan-dashboard-standup-summaries-debrief-app-genz-ryan",
+  added: "2026-12-14",
+  title: "A Minnesota heating and plumbing company's president had AI write the code for an hourly dashboard, standup summaries and a manager debrief app",
+  business: "Genz-Ryan Heating, Cooling, Plumbing & Electrical (Burnsville, Minnesota; president Jon Ryan)",
+  type: "trades",
+  job: "Ryan's first project was a platform connected to ServiceTitan that refreshes every hour, run by a Python script AI wrote for him. The company's daily 15-minute standup huddles are recorded and transcribed, with AI pulling out action items and keeping a running history, and each morning managers can start with a five-day AI-generated summary by division that looks for recurring problems and suggests adjustments. He also used AI to build an app called Debrief that walks each manager through a conversational review of any KPIs that fell short that day, creates action items and calendar reminders, and gives him a summary of every manager's debrief the next morning. In the field, AI checks technicians' required photos, for example whether a furnace picture really shows the cover off and is clear enough, and can recognize an electrical panel subject to a national recall in a plumber's photo so a customer service rep can follow up with the homeowner.",
+  story: "The company's information was spread across ServiceTitan, its ERP and accounting systems, marketing dashboards, Google tools and managers' own spreadsheets. \"The problem wasn't that the information was inaccurate,\" Ryan said. \"It was stranded across multiple platforms. And none of it talks.\" His managers, he said, were \"playing whack-a-mole.\" He had heard of Python but did not write the script himself: \"I just told the AI to explain it to me like I'm Homer Simpson. And it did all the programming for us.\" Asked how he got there: \"By breaking stuff.\" Employees were skeptical at first and wanted to know what the technology would collect and whether it was there to replace people; he has since added an idea page to the Debrief app where staff submit ideas. His warning is that AI can be wrong: set a \"source of truth\" and make the AI check its work against it. \"The technology doesn't replace a person's judgment,\" he said. \"Someone still has to decide whether the result makes sense.\" He spoke on a Nexstar Network panel in San Antonio in September 2026 with Jamie Vaughan of Jay's Heating, Air & Plumbing in Mt. Airy, North Carolina, who built an hourly ServiceTitan KPI dashboard the same way. The article says both used tools such as ChatGPT and Claude, but does not say which Ryan used for each project. Source: PHCPPros, a plumbing, heating and cooling trade publication, reporting on the panel; independent of the AI vendors.",
+  results: [
+    "An hourly dashboard from ServiceTitan data, built from a Python script AI wrote for a president who does not code.",
+    "Standups, and increasingly other meetings plus advertising, payroll and accounting information, feed one system meant \"to connect the numbers with the conversations surrounding those numbers.\"",
+    "A plumber's photo of a recalled electrical panel can prompt a follow-up and an electrician visit: \"The plumber doesn't have to diagnose the electrical problem or sell the work.\"",
+    "The article gives no time or money figures."
+  ],
+  tools: ["ChatGPT (OpenAI; named as a tool both panelists used)","Claude (Anthropic; named as a tool both panelists used)","ServiceTitan (field-service software, the data source)","Debrief (the company's own AI-built app)"],
+  cost: null,
+  setupTime: null,
+  start: [
+    "List where your numbers live (field-service software, accounting, marketing, spreadsheets) and start by pulling just one source into a dashboard.",
+    "If you can't code, ask the AI to explain each step in plain words while it writes the script.",
+    "Record and transcribe a short daily huddle and have AI pull out the action items.",
+    "Pick a \"source of truth\" and make the AI check its answers against it; a person still decides whether the result makes sense."
+  ],
+  sourceName: "PHCPPros, How Two Contractors Are Putting AI to Work (Steve Smith, December 1, 2026; trade press report on a Nexstar Network Super Meeting 2026 panel, independent of the AI vendors); checked December 14, 2026",
+  sourceUrl: "https://www.phcppros.com/articles/24555-how-two-contractors-are-putting-ai-to-work",
+},
+{
+  slug: "local-newsroom-founder-ai-assisted-coding-newsletter-tool-voter-guide-planet-detroit",
+  added: "2026-12-14",
+  title: "A five-person Detroit newsroom's founder used AI-assisted coding to cut newsletter production from about four hours to about 30 minutes",
+  business: "Planet Detroit (Detroit, Michigan; founder, publisher and editor Nina Ignaczak; five-person staff)",
+  type: "services",
+  job: "Ignaczak, the only technical person on the staff, started with a small AI-assisted coding experiment: showing Detroit's current air quality rating on the website. She went on to build a web tool that simplifies producing the site's email newsletter, an interactive voter guide for the November midterm elections, and a Civic Action Toolbox that shows readers how to act on what they read, such as writing to lawmakers or attending public meetings. She is expanding the toolbox so other newsrooms can share it, and plans to turn the candidates' voting-history feature in the voter guide into an ongoing legislative tracker.",
+  story: "Burt Herman, co-founder of Hacks/Hackers, which holds show-and-tell sessions where people share what they have built with AI coding tools, wrote about her in Nieman Lab's annual predictions series. She doesn't need to argue for resources with an IT department, he notes, \"because she doesn't have one.\" It has not all gone smoothly: a custom signup form she built attracted bots, and a spike in subscribers brought a surprise bill from her email provider and a morning of cleanup. Herman points out that user testing, security updates and other upkeep now fall on whoever built the tool. \"There's so many things that I wanted to do for years that were just out of reach,\" she told him. The essay does not name the AI coding tool she used. Source: Nieman Journalism Lab, published by Harvard's Nieman Foundation and independent of the AI vendors; the figures are as reported in the essay.",
+  results: [
+    "Producing the email newsletter went from about four hours of work to about 30 minutes.",
+    "The interactive voter guide she built became the site's main traffic driver.",
+    "The bot-filled signup form cost her an unexpected email bill and a morning of cleanup."
+  ],
+  tools: ["AI-assisted coding (tool not named in the essay)"],
+  cost: null,
+  setupTime: null,
+  start: [
+    "Start with one small, visible feature, like her air quality number, before building anything bigger.",
+    "Pick a recurring production chore, such as putting together a newsletter, and build a tool for just that.",
+    "Protect any signup form you build against bots, and watch your email provider's bill when subscribers spike.",
+    "Budget time for testing, security updates and upkeep; with no IT department, they fall on you."
+  ],
+  sourceName: "Nieman Journalism Lab, Now we will all build (Burt Herman, co-founder of Hacks/Hackers; Predictions for Journalism 2027, December 2026; published by Harvard's Nieman Foundation, independent of the AI vendors); checked December 14, 2026",
+  sourceUrl: "https://www.niemanlab.org/2026/12/now-we-will-all-build/",
+},
 ];
