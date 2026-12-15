@@ -25,12 +25,16 @@ const toolKeysOf = x => new Set(TOOL_GROUPS.filter(g => x.tools.some(t => g.matc
 const myToolKeys = toolKeysOf(u);
 const score = x => { let n = 0; for (const k of jobKeysOf(x)) if (myJobKeys.has(k)) n += 3; for (const k of toolKeysOf(x)) if (myToolKeys.has(k)) n += 2;
   if (loc && placeOf(x)?.key === loc.key) n += 1; return n; };
-const related = useCases.filter(x => x.type === u.type && x.slug !== u.slug).map(x => ({ x, n: score(x) }))
+// "Also from this source": other entries citing the same article, podcast or report (e.g. two contractors on one panel),
+// so readers, crawlers and AI assistants can see every business that one source covers. Shown first, then left out below.
+const sameSource = useCases.filter(x => x.sourceUrl === u.sourceUrl && x.slug !== u.slug);
+const sameSourceSlugs = new Set(sameSource.map(x => x.slug));
+const related = useCases.filter(x => x.type === u.type && x.slug !== u.slug && !sameSourceSlugs.has(x.slug)).map(x => ({ x, n: score(x) }))
   .sort((a, b) => b.n - a.n || b.x.added.localeCompare(a.x.added) || a.x.slug.localeCompare(b.x.slug)).slice(0, 3).map(({ x }) => x);
 // Cross-links by AI tool: which /tools/ groups this entry belongs to, plus up to 3 other entries using the same tool.
 const myGroups = TOOL_GROUPS.filter(g => u.tools.some(t => g.match.test(t)));
 const toolLinks = myGroups.length ? myGroups.map(g => ({ key: g.key, name: g.name })) : [{ key: 'other', name: 'Other AI agents and custom setups' }];
-const shown = new Set([u.slug, ...related.map(r => r.slug)]);
+const shown = new Set([u.slug, ...sameSourceSlugs, ...related.map(r => r.slug)]);
 const sameTool = myGroups.flatMap(g => useCases.filter(x => x.tools.some(t => g.match.test(t))).map(x => ({ x, g })))
   .filter(({ x }) => !shown.has(x.slug) && (shown.add(x.slug), true)).slice(0, 3);
 // Named AI products this entry uses, as SoftwareApplication entities with their maker, so search engines and AI assistants
@@ -108,6 +112,7 @@ const addedLabel = new Date(u.added + 'T12:00:00Z').toLocaleDateString('en-US', 
 <a href={`mailto:?subject=${shareText}&body=${encodeURIComponent(url)}`} aria-label="Share by email">Email</a></div></div>
 </aside>
 </div>
+{sameSource.length > 0 && (<section style="margin-top:48px" id="same-source"><h2 class="section-title">Also from this source</h2><p class="small">{u.sourceName.split(" (")[0]} also covers {sameSource.length === 1 ? "this business" : "these " + sameSource.length + " businesses"}:</p><div class="grid">{sameSource.map(x => <Card u={x} />)}</div></section>)}
 {related.length > 0 && (<section style="margin-top:48px"><h2 class="section-title">More for {TYPES[u.type].toLowerCase()}</h2><div class="grid">{related.map(r => <Card u={r} />)}</div></section>)}
 {sameTool.length > 0 && (<section style="margin-top:40px"><h2 class="section-title">Other businesses using {myGroups.length === 1 ? myGroups[0].name : 'the same AI tools'}</h2><div class="grid">{sameTool.map(({ x }) => <Card u={x} />)}</div><p><a class="see-all-tools" href={`/tools/#${toolLinks[0].key}`}>See every use case by AI tool →</a></p></section>)}
 </Base>

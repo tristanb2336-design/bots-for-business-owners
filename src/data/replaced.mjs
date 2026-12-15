@@ -28,6 +28,7 @@ export const GROUPS = [
   { key: 'hire', name: 'A hire, a helper or an outside specialist',
     intro: 'Owners who say the AI meant they stopped paying a helper, did not make a planned hire, or did work in-house they would have paid someone for.',
     items: [
+      ['solo-home-buying-investor-claude-replaced-marketing-bookkeeping-contractors-131-cash-home-buyers', ['Before the switch he was paying $2,500 a month for marketing and nearly $1,000 a month for a bookkeeper.']],
       ['restaurant-ai-phone-agent-silvios', ['The dedicated seasonal phone hire is no longer needed.']],
       ['charcuterie-shop-chatgpt-drafts-customer-email-replies-bohemian-picnics', ['She stopped paying the assistant she had hired the previous year to help with email.']],
       ['donut-shop-chatgpt-emails-social-graphics-dear-donut', ['Emails and social graphics done in about five minutes instead of paying a designer roughly $500 for five hours of work (the owner\'s comparison).']],

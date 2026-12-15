@@ -3364,4 +3364,55 @@ export const useCases = [
   sourceName: "Nieman Journalism Lab, Now we will all build (Burt Herman, co-founder of Hacks/Hackers; Predictions for Journalism 2027, December 2026; published by Harvard's Nieman Foundation, independent of the AI vendors); checked December 14, 2026",
   sourceUrl: "https://www.niemanlab.org/2026/12/now-we-will-all-build/",
 },
+{
+  slug: "solo-home-buying-investor-claude-replaced-marketing-bookkeeping-contractors-131-cash-home-buyers",
+  added: "2026-12-15",
+  title: "A one-person St. Petersburg home-buying business let its marketing and bookkeeping contractors go and has Claude do that work for about $100 a month",
+  business: "131 Cash Home Buyers (St. Petersburg, Florida; owner Alex Jandick, the company's only employee)",
+  type: "rentals",
+  job: "Jandick says Claude now handles nearly every administrative task in his one-person real-estate investing business, from marketing to bookkeeping. He tells it what to do from his office; a human still has to check the information and give it the right prompts, and the AI takes it from there. He puts in 25 to 30 hours a week and estimates Claude puts in about the same.",
+  story: "Before the switch he was paying $2,500 a month for marketing and nearly $1,000 a month for a bookkeeper. Asked whether he told them he had replaced them with AI, he said: \"Nope. I just let them go.\" He spent about two weeks setting up and fine-tuning the system and said the results were immediate: \"It was everything that I had wanted to get done at a cheaper rate for a year.\" Asked what Claude does on the marketing side, he said: \"Everything, everything that I tell it to.\" Because he is the company's only employee, no staff lost jobs, though he faced criticism after posting online about the savings. He also said working alone used to be lonely: \"Before Claude, I did get lonely,\" and now he wakes up with more energy because he doesn't have to work so hard to break even each month. His caveat: \"it does take a little bit of legwork to get all set up.\" Source: a Tampa Bay 28 (Scripps) local TV news report, independent of the AI vendors; the figures are as he told the reporter.",
+  results: [
+    "Marketing and bookkeeping went from more than $3,500 a month in contractors ($2,500 marketing, nearly $1,000 bookkeeping) to about $100 a month for Claude, which he puts at more than $41,000 a year saved.",
+    "He estimates he and Claude each put in about 25 to 30 hours a week.",
+    "\"I have not found anything that is a better cost cutter than AI at this point.\""
+  ],
+  tools: ["Claude (Anthropic)"],
+  cost: {"value": "About $100 a month for Claude, replacing more than $3,500 a month in marketing and bookkeeping contractors.", "basis": "source", "note": "As the owner told Tampa Bay 28; the report does not name the Claude plan.", "url": null},
+  setupTime: {"value": "About two weeks setting up and fine-tuning the system.", "basis": "source", "note": "As the owner told Tampa Bay 28.", "url": null},
+  start: [
+    "Write down what you pay outside contractors each month and which of their tasks are repeatable instructions you could give an assistant.",
+    "Give yourself a couple of weeks to set the assistant up and fine-tune it before judging the results.",
+    "Keep a person checking the information it produces, especially anything touching your books.",
+    "If you let a contractor go, keep a plan for who checks the numbers at tax time."
+  ],
+  sourceName: "Tampa Bay 28 (WFTS, Scripps), St. Pete investor saves $41K a year by replacing contractors with AI (Michael Paluska, August 19, 2026; local TV news, independent of the AI vendors); checked December 15, 2026",
+  sourceUrl: "https://www.tampabay28.com/news/region-pinellas/st-pete-investor-saves-41k-a-year-by-replacing-contractors-with-ai",
+},
+{
+  slug: "hvac-plumbing-company-ai-built-hourly-servicetitan-kpi-dashboard-jays-heating-air-plumbing",
+  added: "2026-12-15",
+  title: "A North Carolina heating, air and plumbing company's president used AI to build an hourly KPI dashboard from ServiceTitan, and now managers ask him for more",
+  business: "Jay's Heating, Air & Plumbing (Mt. Airy, North Carolina; president Jamie Vaughan)",
+  type: "trades",
+  job: "Vaughan used AI to build a live KPI dashboard that pulls information directly from ServiceTitan and refreshes every hour, with its own view for each department. He mostly watches how much work each department has committed to for the day and where there is unused capacity to fill; if a department is short on sales calls, management can address it while there is still time.",
+  story: "\"ServiceTitan has all this information for us,\" Vaughan said, \"but it's just hard to get that data and make it usable where we can all use that information.\" He wasn't looking for more data but for a way to make quicker KPI decisions with what he already had. He does not code; the article says he and fellow panelist Jon Ryan of Genz-Ryan used tools such as ChatGPT and Claude to build what they needed, without saying which Vaughan used for the dashboard. His method: \"You've got to keep hitting AI with a prompt, and just keep asking again.\" Instead of stopping to ask someone to pull a report, his managers now come into discussions knowing where their departments stand. Employees were skeptical at first: \"At first, everybody's skeptical. And then all of a sudden, they're asking, 'Can it do this? Can it do that?'\" He now gets two or three requests a week from department managers for new tools or improvements, and picks his next project by asking his team what they are struggling with. He spoke on a Nexstar Network Super Meeting panel in San Antonio in September 2026. Source: PHCPPros, a plumbing, heating and cooling trade publication, reporting on the panel; independent of the AI vendors.",
+  results: [
+    "An hourly, department-by-department KPI dashboard built from ServiceTitan data by a president who used AI to do the programming.",
+    "Managers come to discussions already knowing where their departments stand instead of asking someone to pull a report.",
+    "He now gets two or three requests a week from managers with ideas for new tools.",
+    "The article gives no time or money figures."
+  ],
+  tools: ["ChatGPT (OpenAI; named as a tool both panelists used)", "Claude (Anthropic; named as a tool both panelists used)", "ServiceTitan (field-service software, the data source)"],
+  cost: null,
+  setupTime: null,
+  start: [
+    "\"Go on YouTube and just watch some videos\": search with your question, watch a couple and start asking an AI assistant.",
+    "Start with one number you check every day, such as work committed per department, and have AI help you build a view of just that.",
+    "Keep re-prompting when the first attempt doesn't work.",
+    "Ask your team what they are struggling with and make that the next project."
+  ],
+  sourceName: "PHCPPros, How Two Contractors Are Putting AI to Work (Steve Smith, December 1, 2026; trade press report on a Nexstar Network Super Meeting 2026 panel, independent of the AI vendors); checked December 15, 2026",
+  sourceUrl: "https://www.phcppros.com/articles/24555-how-two-contractors-are-putting-ai-to-work",
+},
 ];

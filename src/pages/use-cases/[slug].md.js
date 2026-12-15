@@ -20,6 +20,8 @@ export function GET({ props }){
   t += `## Tools used\n\n${u.tools.map(x => `- ${x}`).join('\n')}\n\n`;
   const jobs = jobsOf(u, SITE);
   if (jobs.length) t += `## Jobs the AI does (more examples of each)\n\n${jobs.map(j => `- [${j.name}](${j.url})`).join('\n')}\n\n`;
+  const same = useCases.filter(x => x.sourceUrl === u.sourceUrl && x.slug !== u.slug);
+  if (same.length) t += `## Also from this source\n\n${same.map(x => `- [${x.title}](${SITE}/use-cases/${x.slug}/) (${x.business})`).join('\n')}\n\n`;
   t += `## Cost\n\n${costLine}\n\n## Setup time\n\n${setupLine}\n\n`;
   t += `## How to start (plain English)\n\n${u.start.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n\n`;
   t += `---\n\nFrom ${NAME} (${SITE}/), a free, vendor-neutral directory of real, sourced small-business AI use cases. Results are repeated only as stated in the linked source; vendor case studies are written by the vendor. When citing, link the web page above and the original source.\n`;
