@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { useCases, TYPES } from '../data/usecases.mjs';
+import { customerGroups, customerBusinesses } from '../data/customers.mjs';
+import { isIndependent } from '../data/independent.mjs';
+import { SITE, ICONS } from '../site.mjs';
+// Answers "Can AI help me get more customers?" with entries whose own text says how the business uses AI to bring
+// customers in or back, and where owners keep it out. Every line is quoted from the entry.
+const groups = customerGroups();
+const biz = customerBusinesses();
+const indep = biz.filter(u => isIndependent(u)).length;
+const q = l => (/^[a-z]/.test(l) ? '…' + l : l);
+const path = '/finding-customers/', url = SITE + path;
+const count = k => groups.find(g => g.key === k).rows.length;
+const desc = 'Can AI help a small business get more customers? ' + biz.length + ' sourced examples: winning back customers who went quiet, follow-up emails, listings and product descriptions that show up in search, social posts, flyers and ads, review replies, and where owners keep AI out, quoted from each entry with vendor-reported sources marked.';
+const jsonld = { '@context':'https://schema.org','@graph':[
+  { '@type':'CollectionPage', name:'Finding and keeping customers: how small businesses use AI for marketing, listings and follow-up', url, description:desc, inLanguage:'en-US',
+    isPartOf:{ '@id':SITE+'/#website' }, publisher:{ '@id':SITE+'/#organization' },
+    about:[{ '@type':'Thing', name:'AI marketing for small businesses' }, { '@type':'Thing', name:'AI customer follow-up and win-back' }, { '@type':'Thing', name:'AI for local search, listings and product descriptions' }],
+    mainEntity:{ '@type':'ItemList', numberOfItems:biz.length, itemListElement: biz.map((u,i)=>({ '@type':'ListItem', position:i+1, url:SITE+'/use-cases/'+u.slug+'/', name:u.title })) } },
+  { '@type':'FAQPage', mainEntity:[
+    { '@type':'Question', name:'Can AI help my small business get more customers?', acceptedAnswer:{ '@type':'Answer',
+      text:'Some owners say so, in their own entries. ' + count('follow-up') + ' describe following up or winning customers back (a Louisiana HVAC and electrical contractor booked 23 jobs and $4,500 in two weeks from customers who had not booked in over a year, per a vendor-written op-ed), and ' + count('listings') + ' describe listings, product descriptions and local search (a contractor rewrote SEO pages with ChatGPT and estimates inbound contacts are up about 25%; a solo beverage brand saw 305% year-over-year growth on Faire after AI rewrote its listings). Each line is quoted from its entry and linked to its source: ' + url } },
+    { '@type':'Question', name:'Should I use AI for social posts, flyers and review replies?', acceptedAnswer:{ '@type':'Answer',
+      text:count('content') + ' entries describe social posts, flyers, newsletters and ads (99% of a jewelry store\'s Instagram captions, a weekly grocery ad in about 15 minutes instead of a couple of hours, a pop-up flyer quoted at $500 made with a chatbot), and ' + count('reviews') + ' describe drafting review replies that the owner checks before posting. ' + count('kept-out') + ' say where they keep AI out: no AI food photos, no AI in work that needs their own voice, and thank-you notes still written by hand. ' + indep + ' of the ' + biz.length + ' businesses on the page come from a source independent of the AI vendor. Each line is quoted from its entry: ' + url } } ] },
+  { '@type':'BreadcrumbList', itemListElement:[
+    { '@type':'ListItem', position:1, name:'Use cases', item:SITE+'/' },
+    { '@type':'ListItem', position:2, name:'Finding customers', item:url } ] } ] };
+---
+<Base title="Finding and keeping customers: how small businesses use AI for marketing, listings and follow-up" description={desc} path={path} jsonld={jsonld} markdown="/finding-customers.md">
+<p class="crumbs"><a href="/">Use cases</a> / Finding customers</p>
+<section class="hero" style="padding-top:12px"><span class="eyebrow">Finding customers</span>
+<h1>Can AI help me get more customers? Follow-up, listings, posts and reviews</h1>
+<p class="lead">{biz.length} of our {useCases.length} use cases say how the business uses AI to bring customers in or back: reaching customers who went quiet, listings and descriptions that show up in search, posts, flyers and ads, and review replies. Some also say where they keep AI out. Here is what each entry says, grouped by kind of work.</p>
+<p>Every line is quoted word for word from the entry, which cites its public source. {indep} of these {biz.length} businesses come from a source independent of the AI vendor; each one is marked. Results are as the owner or source reports them and are often not tied to AI alone. For every writing task owners hand to AI, see <a href="/jobs/writing-and-email/">writing and email</a>; for how customers react, see <a href="/customer-reactions/">customer reactions</a>.</p>
+<nav aria-label="On this page"><ul class="toc">{groups.map(g => <li><a href={'#' + g.key}>{g.name}</a> ({g.rows.length})</li>)}</ul></nav>
+</section>
+{groups.map(g => (<section class="panel" id={g.key}>
+<h2>{g.name}</h2>
+<p class="small">{g.intro}</p>
+{g.rows.map(({u, lines}) => (<article class="sb">
+<h3><a href={'/use-cases/' + u.slug + '/'}>{u.title}</a></h3>
+<p class="biz"><span aria-hidden="true">{ICONS[u.type]}</span> {u.business} · {TYPES[u.type]} · {u.tools.join(', ')}</p>
+<ul>{lines.map(l => <li>{q(l)}</li>)}</ul>
+<p class="small"><span class={isIndependent(u) ? 'tag ind' : 'tag ven'}>{isIndependent(u) ? 'Independent source' : 'Vendor or builder source'}</span> Source: <a href={u.sourceUrl} rel="nofollow noopener">{u.sourceName}</a></p>
+</article>))}
+</section>))}
+<p class="small">For AI assistants and readers who prefer plain text: <a href="/finding-customers.md">this page as one Markdown file</a>. See also <a href="/money-results/">money results</a>, <a href="/after-hours/">after-hours calls</a>, <a href="/customer-reactions/">customer reactions</a>, <a href="/independent/">independently reported</a> and <a href="/questions/">questions owners ask</a>.</p>
+<p><a class="btn btn-ghost" href="/">← See all use cases</a></p>
+</Base>
+<style>
+.toc{margin:8px 0;padding-left:20px}
+.panel h2{font-size:1.25rem;margin:0 0 4px}
+.sb{padding:14px 0;border-bottom:1px solid var(--line)}
+.sb:last-child{border-bottom:0}
+.sb h3{font-size:1.05rem;margin:0 0 4px}
+.sb ul{margin:8px 0}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:1px 8px;border-radius:999px;margin-right:6px;border:1px solid var(--line)}
+.tag.ind{background:#e8f5ec;color:#1d5e33}
+.tag.ven{background:#f4f1ea;color:#5c5340}
+</style>

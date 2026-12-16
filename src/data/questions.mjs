@@ -25,6 +25,7 @@ import { replacedGroups, replacedRows } from './replaced.mjs';
 import { checkingGroups, checkingRows } from './checking.mjs';
 import { helpGroups, helpBusinesses } from './gothelp.mjs';
 import { reportGroups, reportBusinesses } from './reports.mjs';
+import { customerGroups, customerBusinesses } from './customers.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -153,5 +154,9 @@ export function questions(){
   qs.push({ key: 'can-ai-make-reports-dashboards-forecasts', q: 'Can AI turn my sales and job data into reports, dashboards and forecasts?',
     a: `${plural(rb.length, 'entry says', 'entries say')} how the business uses AI on its own numbers. ${rN('dashboards')} describe dashboards built from their own data (a blueberry farm's ten years of records in a Claude dashboard it audits weekly; an hourly ServiceTitan dashboard from a Python script AI wrote for a president who does not code); ${rN('reports')} describe reports or answers on demand (campaign reports in minutes instead of hours, a month-end inventory spreadsheet in two minutes, a farm's crop cost totals in five minutes instead of about four hours); and ${rN('forecasts')} describe forecasts or what-if models (a daily sales forecaster, bake quantities from POS history and the weather, reorder quantities, a cover-crop return model). ${plural(rbIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
     hub: ['/reports-and-dashboards/', 'Reports and dashboards, quoted'], extra: ['/checking-the-ai/', 'Checking the AI'], examples: (rbIndep.length ? rbIndep : rb).slice(0, 3) });
+  const cb = customerBusinesses(), cbIndep = cb.filter(u => isIndependent(u)), cN = k => customerGroups().find(g => g.key === k).rows.length;
+  qs.push({ key: 'can-ai-help-me-get-more-customers', q: 'Can AI help me get more customers?',
+    a: `${plural(cb.length, 'entry says', 'entries say')} how the business uses AI to bring customers in or back. ${cN('follow-up')} describe following up or winning customers back (a Louisiana HVAC and electrical contractor booked 23 jobs and $4,500 in two weeks from customers who had not booked in over a year, per a vendor-written op-ed); ${cN('listings')} describe listings, product descriptions and local search (a contractor's ChatGPT-rewritten SEO pages, a florist's keyword-rich descriptions, a solo beverage brand's AI-rewritten Faire listings before 305% year-over-year growth there); ${cN('content')} describe social posts, flyers, newsletters and ads; ${cN('reviews')} describe review replies the owner checks before posting; and ${cN('kept-out')} say where they keep AI out (no AI food photos, nothing that needs their own voice). Results are as reported and often not tied to AI alone.`,
+    hub: ['/finding-customers/', 'Finding customers, quoted'], extra: ['/jobs/writing-and-email/', 'Writing and email'], examples: (cbIndep.length ? cbIndep : cb).slice(0, 3) });
   return qs;
 }

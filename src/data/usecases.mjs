@@ -3415,4 +3415,78 @@ export const useCases = [
   sourceName: "PHCPPros, How Two Contractors Are Putting AI to Work (Steve Smith, December 1, 2026; trade press report on a Nexstar Network Super Meeting 2026 panel, independent of the AI vendors); checked December 15, 2026",
   sourceUrl: "https://www.phcppros.com/articles/24555-how-two-contractors-are-putting-ai-to-work",
 },
+{
+  slug: "functional-beverage-brand-chatgpt-sounding-board-ai-faire-listings-nano-banana-photos-pow-organics",
+  added: "2026-12-16",
+  title: "A one-person mushroom coffee brand had AI rewrite its wholesale listings, makes product photos with Nano Banana and trains ChatGPT to push back on its ideas",
+  business: "Pow Organics (functional beverage brand selling mushroom matcha and mushroom coffee; solo founder Ezra Rufino; location not stated in the source)",
+  type: "makers",
+  job: "Rufino asked AI to act as a consultant on his listings on Faire, the wholesale marketplace; it came back with rewritten listings, photography suggestions and other recommendations. He uses Nano Banana, Google's image model, to make product images that keep the brand looking current, and he has set up ChatGPT as a \"pseudo co-founder\": a sounding board he trains to push back on his ideas.",
+  story: "Rufino runs his consumer packaged goods brand on his own in an industry dominated by conglomerates with teams of specialists. \"I'm able to keep up with things that bigger brands with bigger teams are able to do,\" he said. \"Would I prefer to have a big team that could help me? Of course. But it's way better than just me.\" On the Faire listings: \"I implemented everything, and almost immediately our business started to grow on Faire.\" The article says big companies can spend thousands of dollars on photoshoots for every new product or season; of Nano Banana, he said: \"It's pretty amazing the photos that it's able to generate.\" On why he wants ChatGPT to argue with him: \"I can get an email about an opportunity and get excited about it, but maybe it's not really where I should be putting my time. I only have so many hours in the day.\" The article does not say which AI tool he used for the Faire listings. Source: Business Insider (independent of the AI vendors).",
+  results: [
+    "305% year-over-year growth on Faire in the fourth quarter after he implemented the AI's listing recommendations (Business Insider says it confirmed the figure from a tracking document).",
+    "Product images made with Nano Banana instead of paying for a photoshoot for every new product or season.",
+    "The article gives no cost or time figures."
+  ],
+  tools: ["ChatGPT (OpenAI)", "Nano Banana (Google's Gemini image model)"],
+  cost: null,
+  setupTime: null,
+  start: [
+    "Paste one of your marketplace or wholesale listings into an AI assistant and ask it to act as a consultant: what would it rewrite, and what photos are missing?",
+    "Change one listing at a time and keep a simple tracking sheet so you can see whether sales on that platform actually move.",
+    "Try an AI image tool for seasonal or new-product images, and check every image against the real product before you post it.",
+    "Tell your assistant to push back on new opportunities and ask whether each one is worth your limited hours."
+  ],
+  sourceName: "Business Insider, Solo founders are using AI to take on the consumer brand industry, dominated by giants (Erin Greenawald, February 3, 2026; part of BI's The AI-Powered Solopreneur series, independent of the AI vendors); checked December 16, 2026",
+  sourceUrl: "https://www.businessinsider.com/ai-gives-small-business-owners-edge-cpg-industry-2026-2",
+},
+{
+  slug: "solo-skincare-brand-claude-chatgpt-market-research-ingredient-vetting-competitor-campaigns-medalist-skin",
+  added: "2026-12-16",
+  title: "A solo skincare founder uses Claude and ChatGPT in place of a market research team and to vet ingredients before paying her product developer",
+  business: "Medalist Skin (athlete-focused skincare brand; solo founder Ann Ragan Kearns; location not stated in the source)",
+  type: "shops",
+  job: "Kearns uses Claude and ChatGPT in lieu of a market research team: she uploads reports from industry publications and asks about ingredients that could suit her brand, with prompts such as \"Is this affordable?\" and \"Can it be put into different kinds of formulations?\" Only after an ingredient passes that conversation does she spend the time and money to take it to her fractional product developer. She also uploads competitor campaigns she admires, or that went viral, and asks AI to estimate what they cost, then what she can borrow within her budget.",
+  story: "AI also pointed out website changes that would be obvious to user-interface experts but weren't to her: \"Who knew that I just needed to move my free shipping banner from the bottom to the top?\" She said she has previously spent tens of thousands of dollars on contractors who didn't turn out to be the right fit, and feels AI has saved her from that kind of cost going forward. \"I feel like there are people who, unfortunately, take advantage of solopreneurs because there's a ton of stuff that we don't know,\" she said. The competitor estimates usually come back well above what she can spend; instead of discouraging her, she follows up with prompts like \"What can I take from this campaign that's within my budget?\", \"What are some win-back strategies on their website that I could implement quickly?\" and \"What are they doing in terms of community building that could resonate with my brand?\" \"It's really helped me calm me down in terms of expectations,\" she said. Source: Business Insider (independent of the AI vendors).",
+  results: [
+    "Ingredients are screened in an AI conversation before she pays her fractional product developer to work on them.",
+    "Website fixes such as moving the free shipping banner to the top came from asking AI rather than hiring a consultant.",
+    "The article gives no cost, time or sales figures for her business."
+  ],
+  tools: ["Claude (Anthropic)", "ChatGPT (OpenAI)"],
+  cost: null,
+  setupTime: null,
+  start: [
+    "Upload an industry report you already have and ask an AI assistant which ideas in it fit your product, price point and formulation limits.",
+    "Use those answers as a first filter, then pay your expert (developer, formulator, consultant) only for the ideas that survive.",
+    "Show it a competitor campaign you admire, ask roughly what it cost, then ask what part of it you could do on your budget.",
+    "Ask it to review your own website for small fixes, such as where your free-shipping message sits, and test one change at a time."
+  ],
+  sourceName: "Business Insider, Solo founders are using AI to take on the consumer brand industry, dominated by giants (Erin Greenawald, February 3, 2026; part of BI's The AI-Powered Solopreneur series, independent of the AI vendors); checked December 16, 2026",
+  sourceUrl: "https://www.businessinsider.com/ai-gives-small-business-owners-edge-cpg-industry-2026-2",
+},
+{
+  slug: "hvac-electrical-contractor-ai-workflow-lapsed-customer-outreach-23-jobs-acadiana-comfort-systems",
+  added: "2026-12-16",
+  title: "A Louisiana HVAC and electrical contractor built an AI workflow to reach customers who hadn't booked in over a year, and booked 23 jobs in two weeks",
+  business: "Acadiana Comfort Systems (HVAC and electrical contractor, Louisiana)",
+  type: "trades",
+  job: "The team built a shared workflow with AI to organize outreach to hundreds of customers who hadn't scheduled service in more than a year: the calls every owner knows they should make and almost none have time for.",
+  story: "The example comes from a Fortune commentary by Roland Ligtenberg, co-founder and Chief AI Officer of Housecall Pro, the field-service software company, drawing on its platform data and the contractors who use it. The op-ed does not name the AI tool Acadiana used or say who on the team built the workflow, and it gives no cost or setup time. In the same piece he writes that, in Housecall Pro's data, the typical shop that adopted its AI receptionist kept the same headcount, and that he can't say AI caused the faster growth seen at shops that use it. Source: vendor-written commentary (not independent of the software vendor); the figures are as the author reports them.",
+  results: [
+    "23 jobs booked and $4,500 brought in during the first two weeks of the outreach, per the op-ed.",
+    "Outreach organized across hundreds of customers who hadn't scheduled service in more than a year."
+  ],
+  tools: ["Unnamed AI tool (the op-ed does not say which; written by a co-founder of Housecall Pro, the field-service software maker)"],
+  cost: null,
+  setupTime: null,
+  start: [
+    "Pull a list from your field-service or billing software of customers with no service visit in the past 12 months.",
+    "Have an AI assistant draft a short, personal reminder for each type of customer (maintenance due, past repair, membership lapsed) and read every draft before it goes out.",
+    "Put the list in one shared place so the whole office can see who has been contacted, who answered and who booked.",
+    "Count the jobs and revenue booked from the list in the first two weeks so you know whether it is worth repeating each season."
+  ],
+  sourceName: "Fortune commentary, Housecall Pro co-founder: Your plumber is probably using AI. Our data shows just how much the trades rely on it (Roland Ligtenberg, co-founder and Chief AI Officer of Housecall Pro, December 11, 2026; vendor-written op-ed, not independent); checked December 16, 2026",
+  sourceUrl: "https://fortune.com/2026/12/11/contractors-prices-margins-ai-home-services-housecall-pro/",
+},
 ];
