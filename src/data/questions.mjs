@@ -26,6 +26,7 @@ import { checkingGroups, checkingRows } from './checking.mjs';
 import { helpGroups, helpBusinesses } from './gothelp.mjs';
 import { reportGroups, reportBusinesses } from './reports.mjs';
 import { customerGroups, customerBusinesses } from './customers.mjs';
+import { priceGroups, priceBusinesses } from './prices.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -158,5 +159,9 @@ export function questions(){
   qs.push({ key: 'can-ai-help-me-get-more-customers', q: 'Can AI help me get more customers?',
     a: `${plural(cb.length, 'entry says', 'entries say')} how the business uses AI to bring customers in or back. ${cN('follow-up')} describe following up or winning customers back (a Louisiana HVAC and electrical contractor booked 23 jobs and $4,500 in two weeks from customers who had not booked in over a year, per a vendor-written op-ed); ${cN('listings')} describe listings, product descriptions and local search (a contractor's ChatGPT-rewritten SEO pages, a florist's keyword-rich descriptions, a solo beverage brand's AI-rewritten Faire listings before 305% year-over-year growth there); ${cN('content')} describe social posts, flyers, newsletters and ads; ${cN('reviews')} describe review replies the owner checks before posting; and ${cN('kept-out')} say where they keep AI out (no AI food photos, nothing that needs their own voice). Results are as reported and often not tied to AI alone.`,
     hub: ['/finding-customers/', 'Finding customers, quoted'], extra: ['/jobs/writing-and-email/', 'Writing and email'], examples: (cbIndep.length ? cbIndep : cb).slice(0, 3) });
+  const pb = priceBusinesses(), pbIndep = pb.filter(u => isIndependent(u)), pN = k => priceGroups().find(g => g.key === k).rows.length;
+  qs.push({ key: 'can-ai-help-with-pricing-costing-supplier-bills', q: 'Can AI help me with pricing, food or job costing, and supplier bills?',
+    a: `${plural(pb.length, 'entry says', 'entries say')} how the business uses AI on its prices and costs. ${pN('costing')} describe costing recipes, products or jobs (a restaurant's plate-costing model built with Claude from vendor invoices, whose checks caught 3 oz of pepper written where the chef uses about 3 grams; a Pittsburgh landscaper that found labor running about 10% above what it had been pricing); ${pN('pricing')} describe setting or quoting prices (a competitor menu-price check before a price update, one shared price list for a chatbot, quote form and phone agent); ${pN('bills')} describe checking supplier bills and vendor prices (a vegan cheese maker that clawed back carrier overcharges after Claude read a year of invoices against the contract, per Fast Company); and ${pN('kept-human')} say where pricing decisions stay with a person. ${plural(pbIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
+    hub: ['/prices-and-costs/', 'Prices and costs, quoted'], extra: ['/costs/', 'What the AI tools cost'], examples: (pbIndep.length ? pbIndep : pb).slice(0, 3) });
   return qs;
 }

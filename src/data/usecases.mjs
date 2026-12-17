@@ -3489,4 +3489,75 @@ export const useCases = [
   sourceName: "Fortune commentary, Housecall Pro co-founder: Your plumber is probably using AI. Our data shows just how much the trades rely on it (Roland Ligtenberg, co-founder and Chief AI Officer of Housecall Pro, December 11, 2026; vendor-written op-ed, not independent); checked December 16, 2026",
   sourceUrl: "https://fortune.com/2026/12/11/contractors-prices-margins-ai-home-services-housecall-pro/",
 },
+{
+  slug: "solo-property-selling-service-ai-agents-code-support-daily-checks-ads-offagent",
+  added: "2026-12-17",
+  title: "A one-person online property-selling service in Shropshire has AI agents fix its code, handle customer requests and run daily checks, for about £540 a month",
+  business: "OffAgent (lets people sell their property without an estate agent, for £99 a month; Shropshire, England; solo founder Dougal Hutley)", type: "services",
+  job: "AI agents work directly inside the business's app and database, payments, Google Ads and email rather than just answering questions: they write and fix code, deal with customer issues, run daily checks on listings and payments, and manage ad campaigns.",
+  story: "Hutley, 40, is a former carpenter who does not come from a technology background. He launched OffAgent in 2024, runs it by himself and started using AI agents in March 2026. His example from one morning: \"a seller asked for his buyer enquiries to go to a second email address. The AI found his account, changed the system so enquiries are copied to the new address, sent a test and confirmed it had gone out. That took a few minutes.\" He says he is not hands-off: \"I check what the AI agents do, it sometimes gets things wrong, and earlier this year we switched off some AI phone agents because customers didn't like them. The lesson for me has been that the AI makes service faster, but a human still needs to be accountable.\" He still deals with complaints and refund disputes himself, when a person needs to take responsibility. He plans to hire his first employee, a product engineer: \"Using AI means I can grow much further before taking someone on.\" The article does not name the AI agents, models or tools he uses. Source: the i (inews.co.uk), independent of the AI vendors; the savings figure is his own estimate.",
+  results: [
+    "Roughly £100,000 a year saved, by his own estimate: \"Without AI I'd need a developer, a customer support person and someone running day-to-day operations. That's three salaries plus National Insurance, against about £5,400 a year on AI subscriptions.\"",
+    "A customer's request to copy buyer enquiries to a second email address was found, changed, tested and confirmed by the AI in a few minutes.",
+    "Some AI phone agents were switched off earlier in 2026 because customers didn't like them."
+  ],
+  tools: ["Unnamed AI agents (the article does not say which tools or models)"],
+  cost: {"value": "AI subscriptions cost about £540 a month (he also puts it at about £5,400 a year), out of total outgoings of about £6,900 a month, most of which is advertising, Rightmove listings and software.", "basis": "source", "note": "As the founder told the i; both AI figures are as quoted, and the article does not name the AI tools or plans.", "url": null},
+  setupTime: null,
+  start: [
+    "List the routine jobs you would otherwise hire for (fixing small bugs, answering account requests, checking payments) and pick one to hand to an AI agent first.",
+    "Give the agent access only to the systems that job needs, and check what it did after each task until you trust it.",
+    "Keep complaints, refunds and anything that needs a person to take responsibility for yourself.",
+    "If customers don't like an AI phone agent, switch it off: OffAgent did."
+  ],
+  sourceName: "the i (inews.co.uk), I use AI agents instead of staff for my business – it's saving me £100,000 a year (Alina Khan, December 11, 2026; independent of the AI vendors); checked December 17, 2026",
+  sourceUrl: "https://inews.co.uk/inews-lifestyle/money/use-ai-instead-staff-business-saving-100000-4968111",
+},
+{
+  slug: "family-bakery-claude-built-erp-orders-costing-production-brioche-and-company",
+  added: "2026-12-17",
+  title: "Three cousins running a small brioche bakery built their own orders, costing and production system with Claude, and locked the costing rules it may not change",
+  business: "Brioche & Company (family brioche bakery run by three cousins; Philippines; co-founder Lou Gonzales)", type: "food",
+  job: "Claude helped build what the owners call their ERP: a single-file web app that handles orders, delivery scheduling, production planning, ingredient costing, inventory and a profit-and-loss view with charts. It is on its 19th major version and now runs on its own Netlify site behind a sign-in, so the team can pull up Orders, Delivery and Production on their phones on bake day. Claude also drafts brand copy and helped with costing for seasonal and new products.",
+  story: "The bakery turns out salt brioche, brioche loaves and brioche rolls on Tuesdays and Saturdays from a family recipe, and went live to the public in October 2026 with a website, Instagram and Facebook pages and an order form. Before, orders came in by message, cash was tracked in a cash-on-hand spreadsheet and costing lived in a workbook \"with a layout only we could make sense of.\" Gonzales, a writer, did not write the app line by line: \"I described what the business needed, Claude proposed ways to build it, and then I used the thing with real orders and real money until something broke.\" She found that \"an AI will cheerfully 'improve' those rules unless you tell it not to,\" so the costing rules are written down and locked: packaging is costed per order, ingredient cost flows into the P&L exactly once, a complimentary order shows ₱0 revenue but keeps its ingredient cost, and a cancelled order drops out of sales but stays in production. \"Claude is not allowed to touch them without asking me first.\" Her other habits: ask for two or three options before anything is built, report bugs precisely, and have the numbers rechecked after every change. Claude still makes confident mistakes: as she wrote, the production schedule showed 175°C for 35 minutes when the loaves bake at 190°C for 30. The website was first built in Claude and then recreated by a developer. Source: the co-founder's own essay in The Diarist.ph, independent of the AI vendors.",
+  results: [
+    "For the first time the owners could check their supplier's billing against what their recipes actually call for.",
+    "Real production timings showed the kitchen should bake in staggered waves of two batches (a full batch is about 4.2 kg of dough) so dough is not left overproofing while it waits for the oven.",
+    "She says an enterprise resource planning system alone would otherwise have cost \"hundreds of thousands\"; the essay gives no figure for what Claude costs or how long the build took."
+  ],
+  tools: ["Claude (Anthropic)", "Netlify (hosting for the app)"],
+  cost: null,
+  setupTime: null,
+  start: [
+    "Write down your costing rules first (how packaging, free samples and cancelled orders count) and tell the AI it may not change them without asking.",
+    "Describe what you need in plain words and ask the AI for two or three ways to build it before anything gets built.",
+    "Use the tool on real orders, and when something breaks, report exactly what broke rather than \"it's wrong.\"",
+    "Compare your supplier's bills against what your recipes say you should be using."
+  ],
+  sourceName: "The Diarist.ph, Claude, the fourth cousin: How AI became the back office of our family bakery, one bug report at a time (Lou Gonzales, co-founder, December 15, 2026; owner's essay, independent of the AI vendors); checked December 17, 2026",
+  sourceUrl: "https://www.thediarist.ph/claude-the-fourth-cousin/",
+},
+{
+  slug: "boutique-chatgpt-gemini-trained-on-store-voice-purse-sales-by-style-gallery-512",
+  added: "2026-12-17",
+  title: "A small-town boutique trained ChatGPT and Gemini on its voice and had AI sort a year of purse sales by style in minutes",
+  business: "Gallery 512 Boutique (boutique established in 2013 with 12 part-time employees; New Ulm, Minnesota; sisters Danielle Marti and Jessica Fischer-Hoffmann)", type: "shops",
+  job: "The boutique uses ChatGPT and Gemini as virtual assistants that the owners have trained on the store's voice, business and brand, and used AI to categorize 12 months of purse sales by style.",
+  story: "The sisters spoke on the New Ulm Area Chamber of Commerce's fourth annual CEO panel on September 10, 2026. Marti said 85 percent of the boutique's sales come from local or repeat customers. \"We've really trained it to know our voice, our business, our brand -- it knows everything about us,\" she said. \"It has to be assistant. It has to be something that makes your life easier because you still have to be authentic to your customer.\" Fischer-Hoffmann added: \"Keeping it, it's still us. You know, we use it as a tool.\" The article does not say which of the two assistants sorted the purse sales, what the boutique pays or how long setup took. Source: The Journal (New Ulm) local news, independent of the AI vendors.",
+  results: [
+    "12 months of purse sales categorized by style in minutes, Marti said.",
+    "The article gives no cost or other time figures."
+  ],
+  tools: ["ChatGPT (OpenAI)", "Gemini (Google)"],
+  cost: null,
+  setupTime: null,
+  start: [
+    "Give your AI assistant a short write-up of your store, your customers and a few past posts or emails so its drafts sound like you.",
+    "Export a year of sales for one product category from your point-of-sale system and ask the assistant to group it by style, color or price band.",
+    "Check the groupings against what you know sells before you change what you order.",
+    "Keep anything customers will read in your own voice, and edit drafts before they go out."
+  ],
+  sourceName: "The Journal (New Ulm), From employee retention to artificial intelligence: Fourth annual Chamber CEO panel tackles top business issues (Amy Zents, September 12, 2026; local news, independent of the AI vendors); checked December 17, 2026",
+  sourceUrl: "https://www.nujournal.com/news/local-news/2026/09/12/from-employee-retention-to-artificial-intelligence/",
+},
 ];

@@ -22,10 +22,14 @@ export const COUNTRIES = {
   'belgium': { name: 'Belgium', short: 'Belgium' },
   'south-korea': { name: 'South Korea', short: 'South Korea' },
   'morocco': { name: 'Morocco', short: 'Morocco' },
+  'philippines': { name: 'Philippines', short: 'the Philippines' },
 };
 
 // slug -> [country key, place as stated in the entry]
 export const PLACES = {
+  'solo-property-selling-service-ai-agents-code-support-daily-checks-ads-offagent': ['united-kingdom', 'Shropshire, England'],
+  'family-bakery-claude-built-erp-orders-costing-production-brioche-and-company': ['philippines', 'Philippines'],
+  'boutique-chatgpt-gemini-trained-on-store-voice-purse-sales-by-style-gallery-512': ['united-states', 'New Ulm, Minnesota'],
   'hvac-electrical-contractor-ai-workflow-lapsed-customer-outreach-23-jobs-acadiana-comfort-systems': ['united-states', 'Louisiana'],
   'vegetable-farm-chatgpt-fieldlark-spray-records-cover-crop-roi-a-and-m-farms': ['united-states', "Georgia's Vidalia onion region"],
   'hvac-plumbing-company-ai-built-servicetitan-dashboard-standup-summaries-debrief-app-genz-ryan': ['united-states', 'Burnsville, Minnesota'],
