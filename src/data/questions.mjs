@@ -27,6 +27,7 @@ import { helpGroups, helpBusinesses } from './gothelp.mjs';
 import { reportGroups, reportBusinesses } from './reports.mjs';
 import { customerGroups, customerBusinesses } from './customers.mjs';
 import { priceGroups, priceBusinesses } from './prices.mjs';
+import { bookkeepingGroups, bookkeepingBusinesses } from './bookkeeping.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -163,5 +164,10 @@ export function questions(){
   qs.push({ key: 'can-ai-help-with-pricing-costing-supplier-bills', q: 'Can AI help me with pricing, food or job costing, and supplier bills?',
     a: `${plural(pb.length, 'entry says', 'entries say')} how the business uses AI on its prices and costs. ${pN('costing')} describe costing recipes, products or jobs (a restaurant's plate-costing model built with Claude from vendor invoices, whose checks caught 3 oz of pepper written where the chef uses about 3 grams; a Pittsburgh landscaper that found labor running about 10% above what it had been pricing); ${pN('pricing')} describe setting or quoting prices (a competitor menu-price check before a price update, one shared price list for a chatbot, quote form and phone agent); ${pN('bills')} describe checking supplier bills and vendor prices (a vegan cheese maker that clawed back carrier overcharges after Claude read a year of invoices against the contract, per Fast Company); and ${pN('kept-human')} say where pricing decisions stay with a person. ${plural(pbIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
     hub: ['/prices-and-costs/', 'Prices and costs, quoted'], extra: ['/costs/', 'What the AI tools cost'], examples: (pbIndep.length ? pbIndep : pb).slice(0, 3) });
+  
+  const bg = bookkeepingGroups(), bb = bookkeepingBusinesses(), bbIndep = newestFirst(bb.filter(u => isIndependent(u))), bN = k => bg.find(g => g.key === k).rows.length;
+  qs.push({ key: 'can-ai-help-with-bookkeeping-invoices-and-payroll', q: 'Can AI help me with bookkeeping, invoices and payroll?',
+    a: `${plural(bb.length, 'entry says', 'entries say')} how the business uses AI on its books, bills or payroll. ${bN('invoices')} describe invoices and receipts (a family farm photographs receipts into a Claude assistant that logs GST and splits farm and household books; a contractor's Microsoft Copilot agent prefills GL codes for project-manager review in Teams); ${bN('bookkeeping')} describe bookkeeping, bank reconciliation and Xero or QuickBooks workflows; ${bN('payroll')} describe payroll and timecards (a pasta maker's Claude agent checks Square hours against the pay award and generates a payroll file); and ${bN('oversight')} note where a person, bookkeeper or CPA stays in the loop. ${plural(bbIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
+    hub: ['/bookkeeping-and-payroll/', 'Bookkeeping and payroll, quoted'], extra: ['/prices-and-costs/', 'Prices and costs'], examples: (bbIndep.length ? bbIndep : bb).slice(0, 3) });
   return qs;
 }

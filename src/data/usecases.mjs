@@ -3560,4 +3560,61 @@ export const useCases = [
   sourceName: "The Journal (New Ulm), From employee retention to artificial intelligence: Fourth annual Chamber CEO panel tackles top business issues (Amy Zents, September 12, 2026; local news, independent of the AI vendors); checked December 17, 2026",
   sourceUrl: "https://www.nujournal.com/news/local-news/2026/09/12/from-employee-retention-to-artificial-intelligence/",
 },
+
+{
+  slug: "solo-ecommerce-operator-claude-chatgpt-12-brands-lone-trail-alex-willen",
+  added: "2026-12-18",
+  title: "A solo e-commerce operator runs 12 brands with Claude for bookkeeping, support and ads and OpenAI image tools for product photos",
+  business: "Alex Willen (12 e-commerce brands with no employees, including hunting-gear brand Lone Trail)", type: "shops",
+  job: "Anthropic's Claude helps with bookkeeping, customer service, advertising and inventory across his 12 e-commerce brands, OpenAI image tools replace photography and listing-design contractors, and ChatGPT and Claude helped rebuild Lone Trail's Shopify store alongside AI-assisted Meta ads.",
+  story: "Willen runs 12 e-commerce brands by himself and expects them to generate between $2.5 million and $3 million in 2026 with no employees. Roughly 80% of his overall revenue still comes through Amazon, while he uses Meta and Shopify to expand direct sales. Without AI, he told CNBC, \"I'd probably need one other full-time person, plus I'd need to use contractors for photography, design, bookkeeping, and ad management.\" He said a traditional product photography shoot could cost $2,000 to $5,000 and a designer $300 to $1,000 for new listing images. After acquiring Lone Trail, a hunting-gear brand selling binocular harnesses, packs and other outdoor accessories, its Shopify site accounted for roughly 1% of sales; rather than shut it down, he used ChatGPT and Claude to rebuild the site and AI to help run Meta advertising, and in a recent 30-day period Shopify accounted for roughly 30% of Lone Trail's revenue. \"That's going to end up being at least six figures of annual revenue that would not exist without AI,\" he said. The article does not state what he pays for AI subscriptions or how long setup took. Source: CNBC, independent of the AI vendors; revenue and cost-avoidance figures are the owner's own.",
+  results: [
+    "Expects his 12 e-commerce brands to generate between $2.5 million and $3 million in 2026 with no employees, per CNBC.",
+    "Lone Trail's Shopify channel grew from roughly 1% of sales to roughly 30% in a recent 30-day period after rebuilding the site with ChatGPT and Claude and using AI to help run Meta ads — \"at least six figures of annual revenue that would not exist without AI,\" he said.",
+    "Avoids hiring one full-time person plus contractors for bookkeeping, ad management, product photography ($2,000 to $5,000 per shoot) and listing design ($300 to $1,000), by his own estimate."
+  ],
+  tools: ["Claude (Anthropic)", "ChatGPT and image tools (OpenAI)"],
+  cost: null,
+  setupTime: null,
+  start: [
+    "List the recurring contractor bills eating into your margins (product photos, listing design, bookkeeping, ad management) and test replacing one with an AI workflow first.",
+    "If you have a neglected sales channel like a low-traffic Shopify store, use AI to rebuild its pages and product copy before deciding to shut it down.",
+    "Keep track of what stays concentrated on big platforms like Amazon versus direct sales so you know where new channel revenue actually comes from."
+  ],
+  sourceName: "CNBC, America's newest small business owners with no employees are off to a hot start in AI era (Barbara Booth, November 7, 2026; independent of the AI vendors); checked December 18, 2026",
+  sourceUrl: "https://www.cnbc.com/2026/11/07/americas-new-no-employee-small-business-owners-start-hot-in-ai-era.html",
+},
+{
+  slug: "solo-ai-consultancy-free-copilot-chatgpt-launch-pricing-proposals-trnsfrmaitn",
+  added: "2026-12-18",
+  title: "A solo consultant used free Microsoft Copilot and ChatGPT to launch in 60 days, set workshop prices and reach $250,000 contracted in seven months for under $60 a month",
+  business: "trnsfrmAItn (solo AI-adoption consultancy with no employees or regular contractors; founder Kristin Ginn)", type: "services",
+  job: "Uses Microsoft Copilot and OpenAI's ChatGPT to pressure-test business offers, draft brand copy, website text and a lead-magnet ebook, research workshop pricing, and help with proposals and client strategy.",
+  story: "Ginn worked in corporate marketing for nearly a decade, including AI product marketing at Microsoft, with no experience running a business. She started by brain-dumping her idea into the free version of Microsoft Copilot and cross-checking the same questions in ChatGPT, asking what was wrong with it and running what she calls \"C-suite focus group mode\" across CEO and CFO personas. Both tools warned that enterprise sales cycles could take months while individuals hire faster, which led her to pivot to prompting workshops and land her first two paying clients in 60 days (late July to early September). For brand materials, website copy, an AI readiness assessment and an ebook, she estimated AI got her 70–80% of the way there before she edited it to sound like herself. To price a 90-minute workshop, she described the offer to both Copilot and ChatGPT, asked for a price range with reasoning, then deleted the chat and repeated the test four times; both tools returned the same higher figure, and the client said yes. By November 2026 — seven months after leaving Microsoft in March — CNBC reported she had roughly $250,000 in business received or contracted through year-end with no employees or regular contractors, while spending less than $60 a month on paid AI tools and exploring an AI agent for a labor-intensive client process. Sources: Business Insider (May 5, 2026) and CNBC (November 7, 2026), both independent of the AI vendors; revenue and spend figures are the owner's own.",
+  results: [
+    "Turned her initial idea into her first two paying clients in 60 days using the free versions of Microsoft Copilot and ChatGPT, per Business Insider.",
+    "Seven months after leaving Microsoft in March 2026, roughly $250,000 in business received or contracted through year-end with no employees or regular contractors, per CNBC.",
+    "Spends less than $60 a month on paid AI tools as of November 2026; estimated AI got her 70–80% of the way through her ebook and website drafts before editing."
+  ],
+  tools: ["Microsoft Copilot", "ChatGPT (OpenAI)"],
+  cost: {
+    value: "Started on the free versions of Microsoft Copilot and ChatGPT; spends less than $60 a month on paid AI tools.",
+    basis: "source",
+    note: "As the founder told Business Insider (free tiers at launch) and CNBC (less than $60/month by November 2026).",
+    url: null,
+  },
+  setupTime: {
+    value: "60 days from initial idea (late July) to first two paying clients (early September).",
+    basis: "source",
+    note: "Time to launch the solo business and land first clients using free Copilot and ChatGPT, as she told Business Insider.",
+    url: null,
+  },
+  start: [
+    "Test your business idea in two different AI tools and explicitly ask each one \"what is wrong with this?\" so you don't take an agreeable first answer at face value.",
+    "Use a clean chat to check pricing: describe the service, ask for a price range with reasoning, then delete the chat and repeat it a few times to see if the number holds up.",
+    "Start on free tiers until you have paying customers; edit every AI draft so it sounds like you."
+  ],
+  sourceName: "Business Insider, I used free AI tools to build my solo business in 60 days (Erin Greenawald, May 5, 2026) and CNBC, America's newest small business owners with no employees are off to a hot start in AI era (Barbara Booth, November 7, 2026); both independent of the AI vendors; checked December 18, 2026",
+  sourceUrl: "https://www.cnbc.com/2026/11/07/americas-new-no-employee-small-business-owners-start-hot-in-ai-era.html",
+},
 ];
