@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, NAME } from '../site.mjs';
+import { TYPES, useCases } from '../data/usecases.mjs';
+import { inventoryGroups, inventoryBusinesses } from '../data/inventory.mjs';
+import { isIndependent } from '../data/independent.mjs';
+
+const groups = inventoryGroups();
+const businesses = inventoryBusinesses();
+const indep = businesses.filter(u => isIndependent(u)).length;
+const title = `Inventory, reordering and suppliers: how small businesses use AI on stock and vendors — ${NAME}`;
+const desc = `${businesses.length} real small businesses that use AI to track stock and par levels, forecast demand and reorder points, source suppliers and compare vendor prices — plus where owners dropped an inventory tool. Every line quoted from its source.`;
+const q = l => (/^[a-z]/.test(l) ? '…' + l : l);
+const faqs = [
+  { q: 'Can AI actually help a small business track inventory and par levels?',
+    a: `Yes, when it fits how the shop already works. ${groups[0].rows.length} entries on this page describe tracking stock — from a café custom GPT that turns a photo of a paper inventory sheet into a store-by-store shopping list to a BBQ restaurant's phone ops app and a POS that auto-marks dishes out of stock when a shared ingredient runs out.` },
+  { q: 'Do small businesses use AI to forecast demand and set reorder points?',
+    a: `${groups[1].rows.length} entries describe demand forecasting and reordering — using Square AI across 13,000 SKUs, Shopify AI plus Gemini in Sheets for manufacturer reorders, and Claude connected to Lightspeed Retail POS to update reorder points.` },
+  { q: 'Can AI help with suppliers and vendor pricing?',
+    a: `${groups[2].rows.length} entries describe supplier work: comparing prices between two plumbing suppliers, tracking vendor pricing updates automatically, drafting supplier emails from dictated notes, reading retailer delivery-guideline PDFs to avoid chargebacks, and sourcing ingredient suppliers.` },
+  { q: 'When does an AI inventory tool fail for a small shop?',
+    a: `When setup demands more manual labor than a tiny team has. One 22-year hardware store owner abandoned a $79/month AI inventory optimizer after two months because it wanted every SKU scanned across about 14,000 items with two employees.` },
+];
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Inventory, reordering and suppliers', description: desc, url: `${SITE}/inventory-and-suppliers/`,
+    mainEntity: { '@type': 'ItemList', numberOfItems: businesses.length, itemListElement: businesses.map((u, i) => ({ '@type': 'ListItem', position: i + 1, name: u.title, url: `${SITE}/use-cases/${u.slug}/` })) } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+    { '@type': 'ListItem', position: 2, name: 'Inventory and suppliers', item: `${SITE}/inventory-and-suppliers/` }
+  ] }
+];
+---
+<Base title={title} description={desc} canonical="/inventory-and-suppliers/" ld={ld} markdown="/inventory-and-suppliers.md">
+  <div class="wrap">
+    <p class="crumb"><a href="/">All use cases</a> / Inventory and suppliers</p>
+    <h1 class="page-title">Inventory, reordering and suppliers</h1>
+    <p class="lede"><strong>{businesses.length} of {useCases.length}</strong> real small businesses in this directory say how they use AI on stock, reorders and suppliers: tracking par levels and shopping lists, forecasting seasonal batches, comparing vendor prices and dealing with distributors — plus where owners dropped a tool or kept stock decisions human. {indep} of these {businesses.length} come from a source independent of the AI vendor. Every line below is copied verbatim from the entry, which links to its public source.</p>
+
+    <div class="chips" style="margin:18px 0 26px">
+      {groups.map(g => <a class="chip" href={`#${g.key}`}>{g.name} ({g.rows.length})</a>)}
+    </div>
+
+    {groups.map(g => (
+      <section id={g.key} style="margin:30px 0 34px">
+        <h2 style="font-size:1.3rem;margin:0 0 6px">{g.name} <span style="color:var(--muted);font-weight:400;font-size:.95rem">({g.rows.length})</span></h2>
+        <p style="color:var(--muted);margin:0 0 14px">{g.intro}</p>
+        <div class="grid">
+          {g.rows.map(({ u, lines }) => (
+            <article class="card">
+              <div class="card-meta">
+                <a class="badge" href={`/type/${u.type}/`} style="text-decoration:none">{TYPES[u.type]}</a>
+                <span class="badge" style={isIndependent(u) ? 'background:#eef6ee;color:#1e5631' : ''}>{isIndependent(u) ? 'Independent source' : 'Vendor / builder source'}</span>
+              </div>
+              <h3 style="margin:6px 0 4px;font-size:1.05rem"><a href={`/use-cases/${u.slug}/`}>{u.title}</a></h3>
+              <p class="biz" style="margin:0 0 10px">{u.business}</p>
+              <ul style="margin:0 0 10px;padding-left:18px">
+                {lines.map(l => <li style="margin:0 0 6px">{q(l)}</li>)}
+              </ul>
+              <p style="font-size:.86rem;color:var(--muted);margin:0">Tools: {u.tools.join(', ')} · <a href={`/use-cases/${u.slug}/`}>Full entry &amp; source →</a></p>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <section class="panel" style="margin-top:32px">
+      <h2 style="margin-top:0;font-size:1.15rem">Related pages</h2>
+      <p style="margin:0">See also <a href="/prices-and-costs/">prices and costs</a>, <a href="/bookkeeping-and-payroll/">bookkeeping and payroll</a>, <a href="/reports-and-dashboards/">reports and dashboards</a>, <a href="/what-went-wrong/">what went wrong</a> and <a href="/questions/">questions owners ask</a>. Plain-text Markdown version: <a href="/inventory-and-suppliers.md">/inventory-and-suppliers.md</a>.</p>
+    </section>
+  </div>
+</Base>

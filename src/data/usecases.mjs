@@ -3617,4 +3617,92 @@ export const useCases = [
   sourceName: "Business Insider, I used free AI tools to build my solo business in 60 days (Erin Greenawald, May 5, 2026) and CNBC, America's newest small business owners with no employees are off to a hot start in AI era (Barbara Booth, November 7, 2026); both independent of the AI vendors; checked December 18, 2026",
   sourceUrl: "https://www.cnbc.com/2026/11/07/americas-new-no-employee-small-business-owners-start-hot-in-ai-era.html",
 },
+  {
+    "slug": "business-mentor-claude-admin-outreach-voice-projects-dean-williams",
+    "added": "2026-12-19",
+    "title": "A business mentor handed stakeholder outreach, inbox drafts and research to Claude and got 15 to 20 hours a week back — after fixing long-chat forgetfulness",
+    "business": "Dean Williams (solo business mentor and advisor; London, England)",
+    "type": "services",
+    "job": "Uses Anthropic's Claude (which he calls Claudette) to build and update his stakeholder outreach spreadsheet, read replies and draft responses for his approval, run market research and brainstorming, and capture spoken thoughts by microphone.",
+    "story": "Williams has spent more than a decade mentoring small business owners and decided to hand his own admin and operations work to one AI tool rather than chasing every new app. He started with stakeholder outreach: Claude builds and updates his contact spreadsheet, reads incoming replies and drafts each response, while he reads and approves every draft before anything goes out in his name. That workflow alone gave him back at least four to five hours a week. He also uses Claude for market research and brainstorming — cutting work that could take days or weeks down to hours — and speaks directly into the microphone because he is neurodiverse, letting Claude tidy his thoughts and read them back so he can check clarity. In total he says it gives him back at least 15 to 20 hours every week, freeing time for priority work and his role as a director at Havilah Children's Home in Kenya. He is candid about where it let him down: when a chat gets too long, Claude can forget tasks, overpromise and simply not deliver — including closing an event on a platform like Eventbrite and pieces of marketing material it was supposed to build or follow up on. His fix was moving long-form, in-depth work into Claude Projects (where far less is forgotten than in a single chat) and having Claude keep memories and schedules so key tasks stay tracked. The article does not state which paid Claude tier he uses or how long initial setup took. Source: ByteStart (first-person article by Dean Williams, December 18, 2026; independent of Anthropic); time-saved figures are the owner's own.",
+    "results": [
+      "Reports getting back at least 15 to 20 hours every week overall, including at least four to five hours a week from stakeholder outreach spreadsheets and inbox reply drafts alone.",
+      "Research and brainstorming work that could have taken days or weeks now takes hours, per his ByteStart account.",
+      "Hit a real limit when long chats forgot tasks (such as closing an event on Eventbrite or following up on marketing material) and overpromised; solved it by moving in-depth work into Projects and using memories and schedules."
+    ],
+    "tools": [
+      "Claude (Anthropic)"
+    ],
+    "cost": {
+      "value": "Free tier ($0); Claude Pro lists at $20/month ($17/month billed annually) and includes Projects and scheduled tasks; Max lists at $100/month.",
+      "basis": "list-price",
+      "note": "Anthropic public list prices checked December 19, 2026. Not what this business paid; the article does not state which plan he uses.",
+      "url": "https://www.anthropic.com/pricing"
+    },
+    "setupTime": null,
+    "start": [
+      "Start with one recurring admin job — like tracking outreach in a spreadsheet and drafting email replies — and read every draft before anything goes out in your name.",
+      "Keep long-running or multi-step work in a dedicated Project with clear reminders or schedules rather than one giant chat thread that can lose track of tasks.",
+      "If typing slows you down, try dictating into the microphone and asking the assistant to organize and read back what you meant."
+    ],
+    "sourceName": "ByteStart, I handed my admin to AI and got 15 hours of my week back (Dean Williams, December 18, 2026; independent of Anthropic); checked December 19, 2026",
+    "sourceUrl": "https://www.bytestart.co.uk/ai-for-business/ai-admin-15-hours-week/"
+  },
+  {
+    "slug": "pizzeria-ditches-ai-phone-order-system-after-customer-pushback-dedham-house-of-pizza",
+    "added": "2026-12-19",
+    "title": "A neighborhood pizzeria tried an AI phone ordering system during a staffing shortage — and shut it off after customer complaints and a sales drop",
+    "business": "The Dedham House of Pizza (neighborhood pizzeria; Dedham, Massachusetts; owner George Panagopoulos)",
+    "type": "food",
+    "job": "Implemented an AI phone-ordering system to answer incoming calls and take customer takeout orders during a staffing shortage; later turned it off and returned phone orders to front-of-house staff.",
+    "story": "Facing staffing challenges, owner George Panagopoulos installed an AI phone system where callers spoke with an AI operator to place their pizza orders. Customers pushed back hard. \"It was negative all around,\" Panagopoulos told WBZ NewsRadio 1030. Complaints and requests to speak to a human came in, and the restaurant saw a considerable decline in sales compared to the same period the year before. Panagopoulos shut the AI phone system off and posted an apology on Facebook saying the change had taken the shop away from the traditional mom-and-pop experience, personal connection and reliability that had defined Dedham House of Pizza for decades, assuring regulars that the front-of-house team would handle their orders. \"We have to kind of take a step back, and get to shaking hands, looking people in the eye, asking them how they're doing and sympathizing with them no matter how busy we get,\" he said. The report does not name the AI phone vendor or state what the system cost or how long setup took. Source: WBZ NewsRadio 1030 (December 18, 2026; independent local news).",
+    "results": [
+      "Received customer complaints and requests to speak with a human after launching AI phone ordering — \"It was negative all around,\" the owner told WBZ NewsRadio.",
+      "Experienced a considerable decline in sales compared to the same time the previous year while the AI phone system was running.",
+      "Shut off the AI phone system, apologized publicly on Facebook and moved phone orders back to the front-of-house team."
+    ],
+    "tools": [
+      "AI phone ordering system (vendor not named in source)"
+    ],
+    "cost": null,
+    "setupTime": null,
+    "start": [
+      "If your shop's draw is regulars and a neighborhood feel, test AI phone answering on overflow or after-hours calls first rather than replacing live staff on every call.",
+      "Track year-over-year phone sales and caller complaints closely during the first few weeks so you can roll back quickly if regulars hate it.",
+      "Always give callers an easy, immediate path to reach a real person."
+    ],
+    "sourceName": "WBZ NewsRadio 1030, Dedham Pizzeria Ditches AI Phone Order System (Suzanne Sausville, December 18, 2026; independent local news); checked December 19, 2026",
+    "sourceUrl": "https://wbznewsradio.iheart.com/content/dedham-pizzeria-ditches-ai-phone-order-system/"
+  },
+  {
+    "slug": "non-alcoholic-cocktail-maker-gemini-docs-campaigns-product-photos-suppliers-curious-elixirs",
+    "added": "2026-12-19",
+    "title": "A Hudson Valley non-alcoholic cocktail maker uses Gemini in Google Docs for brand-voice campaigns, styled product photos and sourcing ingredient suppliers",
+    "business": "Curious Elixirs (booze-free, adaptogen-infused cocktail maker; Hudson Valley, New York; founder JW Wiseman)",
+    "type": "makers",
+    "job": "Uses Gemini in Google Docs to brainstorm marketing campaigns in the company's signature brand voice, and relies on Gemini to generate styled product photos and source high-quality ingredient suppliers.",
+    "story": "Former bar owner JW Wiseman and his team at Curious Elixirs have spent 11 years crafting non-alcoholic, adaptogen-infused cocktails in New York's Hudson Valley. With team members constantly switching between the flavor lab, marketing and operations, they use Gemini inside Google Docs to brainstorm marketing campaigns in their signature brand voice, and use Gemini to create styled product photography and source high-quality ingredient suppliers to keep production moving. Note: this comes from Google's own blog post about small businesses using Google Workspace with Gemini (November 19, 2026); it is vendor-published and not independent. The post gives no hours saved, dollar figures, setup time or what the company pays.",
+    "results": [
+      "Brainstorms marketing campaigns in the brand's signature voice inside Google Docs (per Google).",
+      "Generates styled product photos and sources ingredient suppliers with Gemini to keep production running smoothly (per Google; no dollar or time figures stated)."
+    ],
+    "tools": [
+      "Gemini in Google Docs (Google Workspace)",
+      "Gemini (Google)"
+    ],
+    "cost": {
+      "value": "Google Workspace Business Starter lists at $7/user/month and Business Standard at $14/user/month (annual commitment), both with Gemini built into Workspace apps.",
+      "basis": "list-price",
+      "note": "Google Workspace public list prices checked December 19, 2026. Not what this business paid; the blog post does not state their plan or spend.",
+      "url": "https://workspace.google.com/pricing"
+    },
+    "setupTime": null,
+    "start": [
+      "Keep a short brand-voice brief and a few past emails or campaigns in Google Docs so Gemini drafts match how your company actually sounds.",
+      "Use AI image tools to test styled product photo concepts before paying for a full shoot, and check every label and bottle detail closely.",
+      "When asking AI to help source ingredient suppliers, verify food-safety certifications, minimums and lead times directly with each vendor."
+    ],
+    "sourceName": "Google blog (The Keyword), Small businesses, big results: How teams scale with AI (November 19, 2026; vendor-published, not independent); checked December 19, 2026",
+    "sourceUrl": "https://blog.google/products-and-platforms/products/workspace/google-workspace-gemini-small-business-stories/"
+  },
 ];

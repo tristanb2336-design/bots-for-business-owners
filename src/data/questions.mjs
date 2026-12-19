@@ -28,6 +28,7 @@ import { reportGroups, reportBusinesses } from './reports.mjs';
 import { customerGroups, customerBusinesses } from './customers.mjs';
 import { priceGroups, priceBusinesses } from './prices.mjs';
 import { bookkeepingGroups, bookkeepingBusinesses } from './bookkeeping.mjs';
+import { inventoryGroups, inventoryBusinesses } from './inventory.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -169,5 +170,10 @@ export function questions(){
   qs.push({ key: 'can-ai-help-with-bookkeeping-invoices-and-payroll', q: 'Can AI help me with bookkeeping, invoices and payroll?',
     a: `${plural(bb.length, 'entry says', 'entries say')} how the business uses AI on its books, bills or payroll. ${bN('invoices')} describe invoices and receipts (a family farm photographs receipts into a Claude assistant that logs GST and splits farm and household books; a contractor's Microsoft Copilot agent prefills GL codes for project-manager review in Teams); ${bN('bookkeeping')} describe bookkeeping, bank reconciliation and Xero or QuickBooks workflows; ${bN('payroll')} describe payroll and timecards (a pasta maker's Claude agent checks Square hours against the pay award and generates a payroll file); and ${bN('oversight')} note where a person, bookkeeper or CPA stays in the loop. ${plural(bbIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
     hub: ['/bookkeeping-and-payroll/', 'Bookkeeping and payroll, quoted'], extra: ['/prices-and-costs/', 'Prices and costs'], examples: (bbIndep.length ? bbIndep : bb).slice(0, 3) });
+  const ig = inventoryGroups(), ib = inventoryBusinesses(), ibIndep = newestFirst(ib.filter(u => isIndependent(u))), iN = k => ig.find(g => g.key === k).rows.length;
+  qs.push({ key: 'can-ai-help-with-inventory-reordering-and-suppliers', q: 'Can AI help me track inventory, reorder stock and deal with suppliers?',
+    a: `${plural(ib.length, 'entry says', 'entries say')} how the business uses AI on inventory, reordering and suppliers. ${iN('tracking')} describe tracking stock and par levels (a café custom GPT that reads a photo of a paper inventory sheet and returns a store-by-store shopping list; a Toast POS that auto-marks dishes out of stock when a shared ingredient runs out); ${iN('forecasting')} describe forecasting demand and reorder points (Square AI across 13,000 SKUs, Shopify AI plus Gemini in Sheets, Claude connected to Lightspeed Retail POS); ${iN('suppliers')} describe supplier emails, vendor price checks and sourcing; and ${iN('limits')} say where an inventory tool did not fit — including a hardware store owner who abandoned a $79/month AI inventory optimizer after two months because it wanted 14,000 SKUs scanned by two employees. ${plural(ibIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
+    hub: ['/inventory-and-suppliers/', 'Inventory and suppliers, quoted'], extra: ['/prices-and-costs/', 'Prices and costs, quoted'], examples: (ibIndep.length ? ibIndep : ib).slice(0, 3) });
+
   return qs;
 }
