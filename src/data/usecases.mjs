@@ -3705,4 +3705,96 @@ export const useCases = [
     "sourceName": "Google blog (The Keyword), Small businesses, big results: How teams scale with AI (November 19, 2026; vendor-published, not independent); checked December 19, 2026",
     "sourceUrl": "https://blog.google/products-and-platforms/products/workspace/google-workspace-gemini-small-business-stories/"
   },
+  {
+    "slug": "auto-body-shop-chatgpt-editable-quote-template-from-paper-pads-perfect-dash",
+    "added": "2026-12-20",
+    "title": "A five-person São Paulo auto body shop fed ten paper quote pads into ChatGPT so staff can write repair quotes",
+    "business": "Perfect Dash Funilaria e Pintura (auto body and paint shop; Itaquera, São Paulo, Brazil; owner Sandro dos Santos; 5 employees, 30–40 cars/month)",
+    "type": "trades",
+    "job": "Fed shop details and photos of ten past paper quotes into ChatGPT to build an editable repair-quote template that employees can fill out and send to customers, while the owner keeps final price review.",
+    "story": "Sandro dos Santos has worked in auto body repair for more than 30 years and runs Perfect Dash Funilaria e Pintura on the east side of São Paulo with five employees handling 30 to 40 vehicles a month. Because he had no dedicated estimator, every repair quote — weighing parts, materials and labor time — was written by hand on paper pads by Santos himself, creating a bottleneck. With guidance from an AI specialist, he explained how his shop works to ChatGPT and photographed ten old paper quote sheets so the tool could organize vehicle models, prices charged and repair types. From those examples, ChatGPT helped build an editable quote template. Employees can fill out the editable quote template and send proposals to customers while the owner still checks and adjusts the numbers before final confirmation. Days after the session, Santos told Globo's Pequenas Empresas & Grandes Negócios that quotes were higher quality and took less of his time: \"My routine became calmer after I learned about ChatGPT. I was able to make better-quality quotes and had more time to be in the shop.\" The report does not state which ChatGPT plan he uses or how many hours the initial setup took. Source: Pequenas Empresas & Grandes Negócios (Globo, December 11, 2026; independent Brazilian small-business news).",
+    "results": [
+      "Quotes improved in quality and the time spent preparing them dropped within days, freeing the owner to spend more time on the shop floor.",
+      "Delegated quote preparation across his five-person team using an editable template built from ten photographed paper quotes, while keeping final price review.",
+      "No exact hours saved, revenue change or subscription spend is stated in the report."
+    ],
+    "tools": [
+      "ChatGPT (OpenAI)"
+    ],
+    "cost": {
+      "value": "ChatGPT lists at $0/month (Free), $8/month (Go) and $20/month (Plus) for individual plans.",
+      "basis": "list-price",
+      "note": "OpenAI ChatGPT public list prices checked December 20, 2026. Not what this business paid; the report does not state which plan the shop uses.",
+      "url": "https://openai.com/chatgpt/pricing/"
+    },
+    "setupTime": null,
+    "start": [
+      "Photograph 5 to 10 of your own past paper quotes or invoices (with personal customer details cropped out) so the AI sees your real services and price ranges.",
+      "Ask it to turn those examples into a simple editable quote template your staff can fill out consistently.",
+      "Keep a final review step so you can check and adjust labor or parts pricing before the customer confirms."
+    ],
+    "sourceName": "Pequenas Empresas & Grandes Negócios (Globo), Dono de oficina mecânica usa IA para organizar orçamentos e ganhar tempo na gestão (December 11, 2026; independent Brazilian small-business news); checked December 20, 2026",
+    "sourceUrl": "https://revistapegn.globo.com/ideias-de-negocios/noticia/2026/12/dono-de-oficina-mecanica-usa-ia-para-organizar-orcamentos-e-ganhar-tempo-na-gestao.ghtml"
+  },
+  {
+    "slug": "solo-real-estate-broker-ai-receptionist-email-compliance-agents-jen-busch",
+    "added": "2026-12-20",
+    "title": "A solo Minnesota real estate broker runs three AI agents for calls, emails and compliance — and approves everything before it goes out",
+    "business": "Midwest Home & Farm Realty, United Country Real Estate (one-person real estate brokerage; Rochester, Minnesota; Broker Realtor Jen Busch)",
+    "type": "services",
+    "job": "Uses a trio of specialized AI task agents — an AI receptionist ('Taylor') that answers calls, books meetings and gives property listing details, an AI business manager ('Mr. Graham') that drafts emails and social posts, and an AI auditor ('The Terminator') that checks documents for compliance — with explicit owner approval before anything sends.",
+    "story": "Operating as a one-person brokerage in Rochester, Minnesota, Broker Realtor Jen Busch set up a team of AI task agents to act as round-the-clock support staff. Her first agent, 'Taylor,' answers client phone calls, schedules meetings, answers listing questions (addresses, prices, acreage) and sends recordings of every call to Busch. Two other agents — business manager 'Mr. Graham' and compliance auditor 'The Terminator' — draft email replies, prepare social media posts, collect data and double-check compliance checklists. \"Basically, the bottom line is that the bots act as a specialized support staff that never sleeps. They never forget a checklist item. They never send anything without my explicit approval,\" Busch told the Post Bulletin. She estimates hiring employees to cover the same work would have cost her $200,000 to $300,000 a year, and says the agents let her turn around client marketing faster and be present with her family instead of buried in admin. Listening to Taylor's call recordings also surprised her: \"The younger people are completely annoyed and hang up after leaving a message. People in their 50s and 60s are skeptical, but they talk to her. The very oldest of my clients — my main clientele is 70 and up — they'll have a full-on conversation with Taylor. They don't realize she's not real.\" The article does not name the AI vendor or state what Busch pays or how long setup took. Source: Post Bulletin (Rochester, Minnesota, December 19, 2026; independent local news).",
+    "results": [
+      "Owner estimates hiring employees to do the work handled by her AI task agents would have cost $200,000 to $300,000 per year (self-reported).",
+      "Shorter turnaround on client marketing materials, tighter compliance timelines and more time for client relationships and family, with nothing sent or posted without her explicit approval.",
+      "Unexpected caller split on AI phone receptionist recordings: younger callers got annoyed and hung up after leaving a message, 50s–60s callers were skeptical but engaged, and 70+ clients held full conversations."
+    ],
+    "tools": [
+      "AI task agents (AI receptionist, business manager and compliance auditor; vendor not named in source)"
+    ],
+    "cost": null,
+    "setupTime": null,
+    "start": [
+      "Split admin work into clear single-purpose checklists — phone intake, email/social drafts, and document compliance — rather than expecting one prompt to run everything.",
+      "Require your explicit approval before any email, post or client document goes out.",
+      "Listen to recordings of your first few dozen AI phone calls so you can hear how different segments of your customers actually react."
+    ],
+    "sourceName": "Post Bulletin (Rochester, Minnesota), In the shadow of the debates about the future, local small businesses are using AI to improve efficiency (Jeff Kiger, December 19, 2026; independent local news); checked December 20, 2026",
+    "sourceUrl": "https://www.postbulletin.com/business/in-the-shadow-of-the-debates-about-the-future-local-small-businesses-are-using-ai-to-improve-efficiency"
+  },
+  {
+    "slug": "trailer-manufacturer-claude-factory-reconciliation-live-dashboards-liberty-trailers",
+    "added": "2026-12-20",
+    "title": "A three-plant Indiana trailer manufacturer built a factory reconciliation tool in 15 minutes with Claude and replaced paper schedules with live dashboards",
+    "business": "Liberty Trailers (three-plant trailer manufacturer; Indiana; owner Mike Teso)",
+    "type": "makers",
+    "job": "Owner built a reconciliation tool for a newly acquired factory with Claude in about 15 minutes, and the company's IT director used Claude to replace paper production schedules with live dashboards in days rather than months.",
+    "story": "At Liberty Trailers, a three-plant trailer manufacturer in Indiana, owner Mike Teso used Claude to build a reconciliation tool for a newly acquired factory in about 15 minutes. Seeing the result also won over his IT director, who had spent years saying he did not need AI; the IT director went on to replace the manufacturer's paper production schedules with live dashboards in days instead of months. Note: this comes from Anthropic's own blog post recapping its 2026 Claude SMB Tour (by Lina Ochman, Head of U.S. SMB at Anthropic); it is vendor-published and not independent. The post does not state dollar savings, total hours saved or what Liberty Trailers pays for Claude.",
+    "results": [
+      "Owner built a reconciliation tool for a newly acquired factory in about 15 minutes (per Anthropic).",
+      "Previously skeptical IT director replaced paper production schedules with live dashboards in days rather than months (per Anthropic; no dollar figures stated)."
+    ],
+    "tools": [
+      "Claude (Anthropic)"
+    ],
+    "cost": {
+      "value": "Claude lists at $0/month (Free), $20/month billed monthly or $17/month billed annually ($200/year) for Pro, and $100/month for Max.",
+      "basis": "list-price",
+      "note": "Anthropic Claude public list prices checked December 20, 2026. Not what this business paid; the blog post does not state their plan or spend.",
+      "url": "https://claude.com/pricing"
+    },
+    "setupTime": {
+      "value": "About 15 minutes for the owner to build a reconciliation tool for a newly acquired factory; days rather than months for the IT director to replace paper production schedules with live dashboards (per Anthropic).",
+      "basis": "source",
+      "note": "As reported in Anthropic's SMB tour blog post; vendor-published, not independent.",
+      "url": null
+    },
+    "start": [
+      "Start with one concrete operational bottleneck — like reconciling a single spreadsheet or digitizing one paper schedule — where you can verify the numbers immediately.",
+      "Show a working prototype to skeptical technical or operations staff rather than pitching AI in the abstract.",
+      "Run any AI-built reconciliation or production dashboard side by side with your existing records before retiring paper schedules."
+    ],
+    "sourceName": "Anthropic blog (Claude), What 1,000 small business owners taught us about AI (Lina Ochman, Head of U.S. SMB; vendor-published, not independent); checked December 20, 2026",
+    "sourceUrl": "https://claude.com/blog/what-1-000-small-business-owners-taught-us-about-ai"
+  }
 ];

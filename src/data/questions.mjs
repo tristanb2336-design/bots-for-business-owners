@@ -29,6 +29,7 @@ import { customerGroups, customerBusinesses } from './customers.mjs';
 import { priceGroups, priceBusinesses } from './prices.mjs';
 import { bookkeepingGroups, bookkeepingBusinesses } from './bookkeeping.mjs';
 import { inventoryGroups, inventoryBusinesses } from './inventory.mjs';
+import { estimateGroups, estimateBusinesses } from './estimates.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -175,5 +176,9 @@ export function questions(){
     a: `${plural(ib.length, 'entry says', 'entries say')} how the business uses AI on inventory, reordering and suppliers. ${iN('tracking')} describe tracking stock and par levels (a café custom GPT that reads a photo of a paper inventory sheet and returns a store-by-store shopping list; a Toast POS that auto-marks dishes out of stock when a shared ingredient runs out); ${iN('forecasting')} describe forecasting demand and reorder points (Square AI across 13,000 SKUs, Shopify AI plus Gemini in Sheets, Claude connected to Lightspeed Retail POS); ${iN('suppliers')} describe supplier emails, vendor price checks and sourcing; and ${iN('limits')} say where an inventory tool did not fit — including a hardware store owner who abandoned a $79/month AI inventory optimizer after two months because it wanted 14,000 SKUs scanned by two employees. ${plural(ibIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
     hub: ['/inventory-and-suppliers/', 'Inventory and suppliers, quoted'], extra: ['/prices-and-costs/', 'Prices and costs, quoted'], examples: (ibIndep.length ? ibIndep : ib).slice(0, 3) });
 
+    const eg = estimateGroups(), eb = estimateBusinesses(), ebIndep = newestFirst(eb.filter(u => isIndependent(u))), eN = k => eg.find(g => g.key === k).rows.length;
+  qs.push({ key: 'can-ai-help-with-quotes-estimates-and-proposals', q: 'Can AI help me write quotes, estimates and proposals faster?',
+    a: `${plural(eb.length, 'entry says', 'entries say')} how the business uses AI on quotes, estimates or proposals. ${eN('drafting')} describe drafting quotes faster (an auto body shop turning ten photographed paper quote pads into an editable ChatGPT template for staff; a Vancouver electrician quoting six jobs a day from video calls; a roofer emailing three-tier photo estimates from the driveway); ${eN('instant')} describe instant WhatsApp, web or phone quoting and estimate booking; ${eN('proposals')} describe client proposals and comparing vendor quotes; and ${eN('checking')} highlight checking labor and material pricing and keeping final sign-off human. ${plural(ebIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
+    hub: ['/quotes-and-estimates/', 'Quotes and estimates, quoted'], extra: ['/prices-and-costs/', 'Prices and costs, quoted'], examples: (ebIndep.length ? ebIndep : eb).slice(0, 3) });
   return qs;
 }
