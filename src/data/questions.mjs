@@ -30,6 +30,7 @@ import { priceGroups, priceBusinesses } from './prices.mjs';
 import { bookkeepingGroups, bookkeepingBusinesses } from './bookkeeping.mjs';
 import { inventoryGroups, inventoryBusinesses } from './inventory.mjs';
 import { estimateGroups, estimateBusinesses } from './estimates.mjs';
+import { emailGroups, emailBusinesses } from './email.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -180,5 +181,10 @@ export function questions(){
   qs.push({ key: 'can-ai-help-with-quotes-estimates-and-proposals', q: 'Can AI help me write quotes, estimates and proposals faster?',
     a: `${plural(eb.length, 'entry says', 'entries say')} how the business uses AI on quotes, estimates or proposals. ${eN('drafting')} describe drafting quotes faster (an auto body shop turning ten photographed paper quote pads into an editable ChatGPT template for staff; a Vancouver electrician quoting six jobs a day from video calls; a roofer emailing three-tier photo estimates from the driveway); ${eN('instant')} describe instant WhatsApp, web or phone quoting and estimate booking; ${eN('proposals')} describe client proposals and comparing vendor quotes; and ${eN('checking')} highlight checking labor and material pricing and keeping final sign-off human. ${plural(ebIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
     hub: ['/quotes-and-estimates/', 'Quotes and estimates, quoted'], extra: ['/prices-and-costs/', 'Prices and costs, quoted'], examples: (ebIndep.length ? ebIndep : eb).slice(0, 3) });
+  const emg = emailGroups(), emb = emailBusinesses(), embIndep = emb.filter(u => isIndependent(u));
+  const emN = k => emg.find(g => g.key === k).rows.length;
+  qs.push({ key: 'can-ai-handle-my-business-email-and-inbox', q: 'Can AI handle my business email, inbox and customer replies?',
+    a: `${plural(emb.length, 'entry describes', 'entries describe')} how real small businesses use AI on email and their inbox: ${emN('drafting')} draft customer replies or turn voice notes into emails; ${emN('triage')} sort, summarize or pull invoices out of the inbox; ${emN('outreach')} speed up outreach, follow-up flows or newsletters; and ${emN('approval')} highlight keeping a person on the Send button before anything goes out. ${plural(embIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
+    hub: ['/email-and-inbox/', 'Email and inbox, quoted'], extra: ['/human-in-the-loop/', 'What owners still approve'], examples: (embIndep.length ? embIndep : emb).slice(0, 3) });
   return qs;
 }

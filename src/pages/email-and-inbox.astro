@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, NAME } from '../site.mjs';
+import { TYPES, useCases } from '../data/usecases.mjs';
+import { emailGroups, emailBusinesses } from '../data/email.mjs';
+import { isIndependent } from '../data/independent.mjs';
+
+const groups = emailGroups();
+const businesses = emailBusinesses();
+const indep = businesses.filter(u => isIndependent(u)).length;
+const title = `Email and inbox: how small businesses use AI to triage mail and draft replies — ${NAME}`;
+const desc = `${businesses.length} real small businesses that use AI to draft customer replies, sort and summarize their inbox, automate outreach and newsletters, and keep a person on the Send button. Every line quoted from its source.`;
+const q = l => (/^[a-z]/.test(l) ? '…' + l : l);
+const faqs = [
+  {
+    q: 'Can AI handle my business email, inbox and customer replies?',
+    a: `${businesses.length} entries in this directory describe how real small businesses use AI on email: drafting replies to customer inquiries and voice notes, pre-sorting spam and urgent messages into a morning briefing, saving supplier invoices from email, speeding up outreach and newsletters, and keeping a person in charge of clicking Send. ${indep} of these ${businesses.length} businesses come from a source independent of the AI vendor.`
+  },
+  {
+    q: 'Do small business owners let AI send emails automatically?',
+    a: 'Most of the owners quoted here do not. Even when AI drafts replies, updates outreach spreadsheets or prepares follow-ups after a call, they keep a human review step so nothing goes out in their name without explicit approval.'
+  }
+];
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': SITE + '/email-and-inbox/#page',
+    url: SITE + '/email-and-inbox/',
+    name: title,
+    description: desc,
+    isPartOf: { '@id': SITE + '/#website' },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: businesses.length,
+      itemListElement: businesses.map((u, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: u.title,
+        url: SITE + '/use-cases/' + u.slug + '/'
+      }))
+    }
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(f => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a }
+    }))
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Use cases', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Email and inbox', item: SITE + '/email-and-inbox/' }
+    ]
+  }
+];
+---
+<Base title={title} description={desc} path="/email-and-inbox/" markdown="/email-and-inbox.md" jsonld={jsonld}>
+  <p class="crumbs"><a href="/">Use cases</a> › Email and inbox</p>
+  <section class="page-head">
+    <h1>Email and inbox: how small businesses use AI to triage mail and draft replies</h1>
+    <p class="lead"><strong>{businesses.length} of {useCases.length}</strong> real small businesses in this directory describe how they use AI on their inbox and email: drafting customer replies, sorting spam and urgent messages, running outreach and newsletters, and keeping a person on the Send button. <strong>{indep} of the {businesses.length}</strong> come from a source independent of the AI vendor. Every line below is quoted word for word from its entry.</p>
+    <p class="sub">Jump to: {groups.map((g, i) => (<>{i > 0 && ' · '}<a href={'#' + g.key}>{g.name} ({g.rows.length})</a></>))} · <a href="/email-and-inbox.md">Markdown copy</a></p>
+  </section>
+
+  {groups.map(g => (
+    <section class="panel" id={g.key} style="margin-top:20px">
+      <h2>{g.name} ({g.rows.length})</h2>
+      <p style="color:var(--mut);margin-top:0">{g.intro}</p>
+      <div class="grid" style="margin-top:16px">
+        {g.rows.map(({ u, lines }) => (
+          <article class="card">
+            <p class="meta"><span>{TYPES[u.type]}</span> · <span>{isIndependent(u) ? 'Independent source' : 'Vendor or builder source'}</span></p>
+            <h3><a href={'/use-cases/' + u.slug + '/'}>{u.title}</a></h3>
+            <p class="biz">{u.business}</p>
+            <ul style="padding-left:1.15em;margin:10px 0">
+              {lines.map(l => <li style="margin:6px 0">{q(l)}</li>)}
+            </ul>
+            <p class="meta" style="margin-top:auto">Tools: {u.tools.join(', ')} · <a href={u.sourceUrl} rel="noopener noreferrer" target="_blank">Source</a></p>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="panel" style="margin-top:24px">
+    <h2>Related pages</h2>
+    <p><a href="/human-in-the-loop/">What owners still approve</a> · <a href="/after-hours/">After hours</a> · <a href="/voice-and-dictation/">Voice and dictation</a> · <a href="/finding-customers/">Finding customers</a> · <a href="/questions/">Questions owners ask</a></p>
+  </section>
+</Base>

@@ -3796,5 +3796,86 @@ export const useCases = [
     ],
     "sourceName": "Anthropic blog (Claude), What 1,000 small business owners taught us about AI (Lina Ochman, Head of U.S. SMB; vendor-published, not independent); checked December 20, 2026",
     "sourceUrl": "https://claude.com/blog/what-1-000-small-business-owners-taught-us-about-ai"
+  },
+  {
+    slug: 'hvac-plumbing-servicetitan-claude-agents-technician-coaching-airworks-solutions',
+    added: '2026-12-21',
+    title: 'A California HVAC and plumbing company uses ServiceTitan recordings and Claude agents to coach technicians the same day',
+    business: 'AirWorks Solutions (Ventura County, California)',
+    type: 'trades',
+    job: 'Downloads in-home technician visit recordings from ServiceTitan Field Pro (captured on technicians\' iPads and phones) and feeds them into Anthropic Claude agents to give technicians fast, same-day coaching feedback against visit standards, while also rebuilding its website for AI answer engines.',
+    story: 'Co-founded in 2010 by CEO Stephanie Allen and her husband Kevin, AirWorks Solutions is a family-run heating, air conditioning and plumbing company in Ventura County, Southern California that has run $80 million through QuickBooks and built a 20,000-customer database. After what Allen called its "worst year ever," she overhauled operations around data and AI rather than cutting headcount. Instead of waiting days for ride-along feedback, technicians record visits on their existing iPads and phones through ServiceTitan Field Pro; team member Bridget runs Claude agents that check which points a technician hit and send coaching notes back quickly. AirWorks also worked with CI Web Group (using its Hydra product) to make its website readable to AI assistants like ChatGPT, Claude and Google AI. "We cut out so much of the admin in our business so that we were able to focus on the humans," Allen said. "I haven\'t cut my overhead, I haven\'t cut my employee count, we just raised revenue and raised profits." The interview does not state what AirWorks pays for Claude, ServiceTitan Field Pro or CI Web Group, or how long setup took. Source: Remote Latinos interview with Stephanie Allen at Build It To Sell It 2026 (December 16, 2026; independent of Anthropic and ServiceTitan); figures are as reported by the owner.',
+    results: [
+      'Same-day technician coaching feedback from iPad/phone visit recordings instead of waiting for periodic ride-alongs (per CEO Stephanie Allen).',
+      'Expects to end the year at about 18.5% net revenue after rebounding from what Allen called the company\'s "worst year ever," without cutting overhead or employee count.',
+      'Reports new inbound leads coming from both the rebuilt website and AI assistants including ChatGPT, Claude and Google AI.'
+    ],
+    tools: ['Claude (Anthropic)', 'ServiceTitan Field Pro', 'CI Web Group Hydra'],
+    cost: {
+      value: 'Claude lists at $0/month (Free), $20/month billed monthly or $17/month billed annually ($200/year) for Pro, $100/month for Max, and $200/month for Ultra.',
+      basis: 'list-price',
+      note: 'Anthropic Claude public list prices checked December 21, 2026. ServiceTitan Field Pro and CI Web Group Hydra pricing are quote-based and not stated; the interview does not report what AirWorks pays.',
+      url: 'https://claude.com/pricing'
+    },
+    setupTime: null,
+    start: [
+      'Write down the specific checklist or visit standards you want technicians to hit before asking an AI agent to coach them.',
+      'Use recordings you already capture in your field-service app on existing phones or iPads instead of buying new hardware.',
+      'Put one internal champion in charge of refining the coaching prompts and reviewing feedback quality with the team.'
+    ],
+    sourceName: 'Remote Latinos, How Stephanie Allen Used AI to Turn AirWorks Solutions Around (December 16, 2026; independent of Anthropic and ServiceTitan); checked December 21, 2026',
+    sourceUrl: 'https://www.remotelatinos.com/post/stephanie-allen-airworks-ai'
+  },
+  {
+    slug: 'physical-therapy-clinics-ambient-ai-notes-drops-ai-receptionist-activept',
+    added: '2026-12-21',
+    title: 'A 17-location Minnesota physical therapy practice dropped AI receptionists as "not us" — but uses ambient AI for patient notes',
+    business: 'ActivePT (Rochester, Minnesota)',
+    type: 'services',
+    job: 'Uses ambient listening AI during patient visits to turn conversations into detailed clinical notes with suggestions for updating care plans and meeting Medicare guidelines, while rejecting AI receptionists in favor of live people on screen.',
+    story: 'Brian McQuilkin, an orthopedic clinical specialist and co-owner of Rochester-based ActivePT (17 physical therapy clinic locations), tested AI task agents across the practice and drew a clear line between front-desk hospitality and clinical paperwork. ActivePT tried AI receptionists and dropped them: "We tried them out, and we don\'t like them. … The interaction isn\'t us, so we decided not to do it," McQuilkin told the Post Bulletin, choosing Welcome Wear (a real person on a screen) instead because the AI receptionist "didn\'t feel real." Where AI stuck was in the treatment room: ambient listening turns patient conversations into detailed medical notes and flags care-plan updates and Medicare guideline checks so clinicians can face the patient instead of typing. ActivePT is also exploring AI for insurance verification, scheduling and records handling, but moving deliberately because of medical privacy rules — "we might have a Lamborghini of an AI tool, but we\'re driving it 5 mph down the road," he said — with the goal of efficiency rather than cutting staff. The article does not name the ambient AI vendor or state cost or setup time. Source: Post Bulletin (Rochester, Minnesota, December 19, 2026; independent local newspaper).',
+    results: [
+      'Clinicians can face and talk with patients instead of typing during visits while ambient listening drafts detailed medical notes and flags care-plan and Medicare-guideline updates (per co-owner Brian McQuilkin).',
+      'Dropped AI receptionists after testing because "it didn\'t feel real," keeping a live person on screen via Welcome Wear instead.',
+      'Intentionally pacing insurance verification, scheduling and records automation to respect medical privacy rules, without reducing headcount.'
+    ],
+    tools: ['Ambient listening clinical AI (unnamed)'],
+    cost: null,
+    setupTime: null,
+    start: [
+      'Test AI on behind-the-scenes documentation before putting it on customer-facing front-desk interactions if personal warmth is core to your brand.',
+      'If a customer-facing bot feels off during a trial, switch it off early rather than forcing it onto clients.',
+      'In regulated industries like healthcare, set privacy and compliance guardrails first and expand one workflow at a time.'
+    ],
+    sourceName: 'Post Bulletin (Rochester, Minnesota), In the shadow of the debates about the future, local small businesses are using AI to improve efficiency (December 19, 2026; independent local newspaper); checked December 21, 2026',
+    sourceUrl: 'https://www.postbulletin.com/business/in-the-shadow-of-the-debates-about-the-future-local-small-businesses-are-using-ai-to-improve-efficiency'
+  },
+  {
+    slug: 'design-build-company-microsoft-copilot-project-plans-quotes-seven-development',
+    added: '2026-12-21',
+    title: 'A design-build company uses Microsoft Copilot on project plans and lender-ready quotes, cutting quote turnaround 40%',
+    business: 'Seven Development (design-build company, US)',
+    type: 'trades',
+    job: 'Uses Microsoft Copilot to put project plans together and draft detailed customer quotes and project timelines from approved project documents, pricing templates and schedules, with the lead project manager reviewing and signing off on every number before it goes to the customer and lender.',
+    story: 'Seven Development is a small design-build company co-owned by Microsoft CVP Allison West Hughes and run by her husband. After using Microsoft Copilot to assemble project plans, the team piloted it on a weekly bottleneck: customer quotes and project timelines that clients take to lenders for approval. Before starting, they restricted AI access to approved project documents and pricing templates (leaving out customer payment details) and kept the lead project manager accountable for reviewing, correcting and standing behind every number before anything went out. On the first few quotes, total time from start to sign-off — including human review and corrections — dropped 40%, and customers noticed the faster turnaround for lender approvals. Note: this is a vendor-published Microsoft blog post written by a Microsoft executive who co-owns the business, not an independent report, and it does not state total spend or setup time. Source: The Microsoft Cloud Blog (December 15, 2026).',
+    results: [
+      'First few AI-assisted customer quotes and project timelines took 40% less time from start to sign-off, including review and corrections (per Microsoft Cloud Blog; vendor-published).',
+      'Customers received faster lender-ready quotes and timelines while the lead project manager continued to verify every number.'
+    ],
+    tools: ['Microsoft Copilot'],
+    cost: {
+      value: 'Microsoft 365 Business Premium with Copilot lists at $32.00/user/month billed yearly (usage-based billing applies to select advanced AI features).',
+      basis: 'list-price',
+      note: 'Microsoft Copilot for Business public list price checked December 21, 2026. Not what Seven Development paid; the blog post does not state their plan or spend.',
+      url: 'https://www.microsoft.com/en-us/microsoft-365/copilot/business'
+    },
+    setupTime: null,
+    start: [
+      'Pick one recurring weekly job your team already knows how to measure — like preparing a customer quote — so you can compare turnaround time and accuracy directly.',
+      'Limit the AI to approved project documents and pricing templates and leave out sensitive records it does not need, like customer payment details.',
+      'Name one person who reviews, corrects and owns every number before a quote goes out to a customer or lender.'
+    ],
+    sourceName: 'The Microsoft Cloud Blog, AI for small businesses: Start small, grow smart, stay secure (December 15, 2026; vendor-published by a Microsoft CVP who co-owns Seven Development, not independent); checked December 21, 2026',
+    sourceUrl: 'https://www.microsoft.com/en-us/microsoft-cloud/blog/general/2026/12/15/ai-for-small-businesses-start-small-grow-smart-stay-secure/'
   }
 ];
