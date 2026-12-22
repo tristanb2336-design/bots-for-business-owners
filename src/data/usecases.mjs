@@ -3877,5 +3877,92 @@ export const useCases = [
     ],
     sourceName: 'The Microsoft Cloud Blog, AI for small businesses: Start small, grow smart, stay secure (December 15, 2026; vendor-published by a Microsoft CVP who co-owns Seven Development, not independent); checked December 21, 2026',
     sourceUrl: 'https://www.microsoft.com/en-us/microsoft-cloud/blog/general/2026/12/15/ai-for-small-businesses-start-small-grow-smart-stay-secure/'
+  },
+  {
+    slug: 'sauce-starter-brand-chatgpt-claude-chrome-extension-pastacraft',
+    added: '2026-12-22',
+    title: 'A solo Virginia pasta-sauce-starter founder uses ChatGPT, Claude and Claude\u2019s Chrome extension to run her Shopify store and retail sales outreach',
+    business: 'Pastacraft (Sterling, Virginia)',
+    type: 'food',
+    job: 'Uses ChatGPT and Claude to think through business decisions, organize information, write content and build and manage her Shopify store, and uses Claude\u2019s Chrome extension to organize wholesale sales outreach and stay on top of follow-ups.',
+    story: 'Christine Messier, 39, of Sterling, Virginia, launched Pastacraft (organic pasta sauce starters) as a side hustle in January 2026 while working full-time as chief brand officer at MOM\u2019s Organic Market, going from concept to first sale in 32 days with about $1,600 in initial investment and selling out her first 100 limited-edition bundles in a week and a half. Eight months later, after the Summer Fancy Food Show helped spike sales more than 400% from July to August, she left her corporate job to run Pastacraft full-time. When she transitioned to running the business solo, she told Entrepreneur she invested in three "indispensable" tools — ChatGPT, Claude and Adobe Creative Cloud — using AI to think through challenges, organize information, develop content and tackle technical projects including building and managing her Shopify store. For efficiency, she highlighted Claude\u2019s Chrome extension, which helps her organize sales outreach and stay on top of follow-ups while wearing every hat. By November 2026, Pastacraft had grown from five retail locations in July to more than 100 (including a chainwide launch at MOM\u2019s Organic Market), with a reorder rate above 35% and more than $20,000 in revenue over the prior 30 days — results driven by product, local press, events and wholesale relationships alongside her tools, not attributed to AI alone. Source: Entrepreneur (November 30, 2026; independent business magazine).',
+    results: [
+      'Uses ChatGPT and Claude as a solo founder to organize information, develop content and build and manage her Shopify store without an outside agency (per her Entrepreneur Q&A).',
+      'Uses Claude\u2019s Chrome extension to organize wholesale and retail sales outreach and keep up with follow-ups without losing personal connection.',
+      'Grew from five retail locations in July 2026 to over 100 by November 2026 and topped $20,000 in 30-day revenue as of November 2026 (overall business growth alongside press, Startup CPG events and wholesale, not attributed to AI alone).'
+    ],
+    tools: ['ChatGPT', 'Claude (including Claude in Chrome extension)'],
+    cost: {
+      value: 'ChatGPT lists at $0/month (Free), $8/month (Go) and $20/month (Plus); Claude lists at $0/month (Free), $20/month billed monthly or $17/month billed annually ($200/year) for Pro (which includes Claude in Chrome), and $100/month for Max.',
+      basis: 'list-price',
+      note: 'OpenAI ChatGPT and Anthropic Claude public list prices checked December 22, 2026. Not what Pastacraft paid; the Entrepreneur Q&A does not state which plans she uses.',
+      url: 'https://claude.com/pricing'
+    },
+    setupTime: null,
+    start: [
+      'Use a general-purpose assistant alongside your storefront (such as Shopify) to handle technical setup and content edits without hiring an agency.',
+      'If you pitch wholesale buyers or local stores yourself, pair a browser extension with your inbox or CRM to track outreach and follow-ups.',
+      'Validate demand with a small test batch first before spending heavily on tools or marketing.'
+    ],
+    sourceName: 'Entrepreneur, She Started a Side Hustle to Save Time in the Kitchen. It Made Over $20K in 30 Days — With Help From Claude\u2019s Chrome Extension (November 30, 2026; independent business magazine); checked December 22, 2026',
+    sourceUrl: 'https://www.entrepreneur.com/side-hustle/she-started-a-side-hustle-to-save-time-in-the-kitchen-it-made-over-20k-in-30-days'
+  },
+  {
+    slug: 'cafes-square-managerbot-daily-reports-inventory-schedules-roddy-vending',
+    added: '2026-12-22',
+    title: 'A four-cafe Knoxville operator uses Square Managerbot for morning sales recaps, inventory alerts and staff schedule conflicts',
+    business: 'Roddy Vending Co (four cafes, Knoxville, Tennessee)',
+    type: 'food',
+    job: 'Uses Square Managerbot inside Square Dashboard to deliver a morning recap of the previous day across all four cafes, flag inventory risks before items run out, catch catalog issues before customers see them, and surface staff schedule conflicts — with owner approval required before any action executes.',
+    story: 'Donnie McClanahan, owner of Roddy Vending Co — which operates four cafes across the Knoxville, Tennessee area — began using Square Managerbot in February 2026 as part of Square\u2019s beta. Built directly into Square Dashboard, Managerbot monitors real-time POS, inventory and labor data and works on a propose-and-approve rule: every action (including draft staff schedules and inventory updates) requires the seller\u2019s approval before it executes. "As a multi-location operator, my mornings used to start with catch-up. Pulling reports, chasing down what went wrong yesterday, putting out fires before the doors opened. Now when I head in, Managerbot has already told me how the previous day went across all my cafes, so I know where I stand and what needs my attention," McClanahan said in Square\u2019s announcement. He added that the proactivity — flagging inventory risks before running out, catching catalog issues before a customer sees them, and showing schedule conflicts before they stress out the team — gives him time back for customers, staff and food. Note: this quote comes from a vendor-published Square press release, which does not give an exact hours-saved figure or setup time.',
+    results: [
+      'Replaced morning manual report-pulling across four cafes with an automatic prior-day performance recap before heading in (per owner Donnie McClanahan in Square\u2019s press release).',
+      'Proactively flags inventory risks before items run out, catches catalog errors before customers see them, and surfaces staff schedule conflicts.',
+      'Keeps the owner in control: every Managerbot action, including drafted staff schedules, requires seller approval before it executes. Note: vendor-published announcement; no hours-saved figure given.'
+    ],
+    tools: ['Square Managerbot'],
+    cost: {
+      value: 'Square Free lists at $0/month per location plus payment processing fees (2.6% + 15¢ in person, 3.3% + 30¢ online); Managerbot is built into Square Dashboard in open beta for eligible sellers with full access permissions.',
+      basis: 'list-price',
+      note: 'Square public list pricing checked December 22, 2026. Not what Roddy Vending Co pays; the press release does not state which Square plan he uses.',
+      url: 'https://squareup.com/us/en/pricing'
+    },
+    setupTime: null,
+    start: [
+      'If your POS already holds your sales, menu catalog, inventory and staff shifts, check its built-in AI agent before bolting on a separate analytics tool.',
+      'Start with a daily morning recap and exception alerts (low stock, catalog errors, schedule conflicts) rather than fully automated changes.',
+      'Keep owner approval turned on for every schedule draft or catalog change until you trust the suggestions.'
+    ],
+    sourceName: 'Square Newsroom, Square Brings Managerbot to More Sellers, Giving Main Street an Intelligent Business Agent (April 28, 2026; vendor-published press release); checked December 22, 2026',
+    sourceUrl: 'https://squareup.com/us/en/press/managerbot-open-beta'
+  },
+  {
+    slug: 'personal-organizer-gemini-google-business-profile-patricia-morais',
+    added: '2026-12-22',
+    title: 'A Brazilian personal organizer uses Google Gemini and Google Business Profile for customer service, content and local visibility',
+    business: 'Patricia Morais (Goiânia, Brazil)',
+    type: 'services',
+    job: 'Built local search visibility with Google Business Profile after relocating and uses Google Gemini to streamline customer service and content creation for her home-organization and digital-decluttering business.',
+    story: 'Patricia Morais runs a personal-organization service in Goiânia, Brazil, helping clients with full home organization and digital decluttering. After relocating to Goiânia, she rebuilt her local visibility through Google Business Profile and paired it with Google Gemini to streamline everyday customer service and content creation. According to Google\u2019s small-business feature, cutting down that routine admin freed up time for her to develop accessible offerings for clients, including clothing QR codes designed for people with visual impairments. Note: this story was published by Google (the vendor) and does not state exact hours saved, revenue impact or setup time.',
+    results: [
+      'Rebuilt local client visibility after relocating to Goiânia using Google Business Profile (per Google\u2019s blog post).',
+      'Streamlined everyday customer service and content creation with Google Gemini, freeing up time to develop accessible client solutions such as clothing QR codes for people with visual impairments.',
+      'Note: vendor-published story; no hours-saved or revenue figures stated.'
+    ],
+    tools: ['Google Gemini', 'Google Business Profile'],
+    cost: {
+      value: 'Google Gemini lists at $0/month (Free with a Google Account) and $4.99/month for Google AI Plus.',
+      basis: 'list-price',
+      note: 'Google Gemini public list prices checked December 22, 2026. Google Business Profile is free to list; the Google blog post does not state which Gemini plan she uses.',
+      url: 'https://gemini.google/subscriptions/'
+    },
+    setupTime: null,
+    start: [
+      'If you run a local service business — especially after moving to a new city — keep your Google Business Profile updated alongside your AI writing workflow.',
+      'Use a free-tier assistant to draft recurring customer-service replies and social or local-profile posts before paying for an upgrade.',
+      'Reinvest the admin time you save into higher-value client services that differentiate your business.'
+    ],
+    sourceName: 'Google Blog, New Gemini tools for small business owners (October 20, 2026; vendor-published blog post); checked December 22, 2026',
+    sourceUrl: 'https://blog.google/innovation-and-ai/products/gemini-app/new-tools-small-business-owners/'
   }
 ];

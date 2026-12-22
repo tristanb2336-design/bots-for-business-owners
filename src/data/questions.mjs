@@ -31,6 +31,7 @@ import { bookkeepingGroups, bookkeepingBusinesses } from './bookkeeping.mjs';
 import { inventoryGroups, inventoryBusinesses } from './inventory.mjs';
 import { estimateGroups, estimateBusinesses } from './estimates.mjs';
 import { emailGroups, emailBusinesses } from './email.mjs';
+import { schedulingGroups, schedulingBusinesses } from './scheduling.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -186,5 +187,11 @@ export function questions(){
   qs.push({ key: 'can-ai-handle-my-business-email-and-inbox', q: 'Can AI handle my business email, inbox and customer replies?',
     a: `${plural(emb.length, 'entry describes', 'entries describe')} how real small businesses use AI on email and their inbox: ${emN('drafting')} draft customer replies or turn voice notes into emails; ${emN('triage')} sort, summarize or pull invoices out of the inbox; ${emN('outreach')} speed up outreach, follow-up flows or newsletters; and ${emN('approval')} highlight keeping a person on the Send button before anything goes out. ${plural(embIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
     hub: ['/email-and-inbox/', 'Email and inbox, quoted'], extra: ['/human-in-the-loop/', 'What owners still approve'], examples: (embIndep.length ? embIndep : emb).slice(0, 3) });
+  const sb = schedulingBusinesses(), sbIndep = newestFirst(sb.filter(u => isIndependent(u)));
+  const sG = Object.fromEntries(schedulingGroups().map(g => [g.key, g.rows.length]));
+  const sN = k => plural(sG[k] || 0, 'entry', 'entries');
+  qs.push({ key: 'can-ai-handle-appointments-bookings-and-staff-schedules', q: 'Can AI handle my business appointments, bookings and staff schedules?',
+    a: `${plural(sb.length, 'entry says', 'entries say')} how the business uses AI on scheduling and bookings. ${sN('booking')} describe booking customer appointments, viewings or service jobs directly onto Google Calendar or field-service software; ${sN('rescheduling')} describe recovering abandoned online bookings, rescheduling and catching late-client calls; ${sN('staff')} describe drafting staff shifts, spotting schedule conflicts and building kitchen prep schedules; and ${sN('approval')} highlight keeping a manager approving job-board or roster changes. ${plural(sbIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
+    hub: ['/scheduling-and-bookings/', 'Scheduling and bookings, quoted'], extra: ['/jobs/booking-and-scheduling/', 'All booking and scheduling entries'], examples: (sbIndep.length ? sbIndep : sb).slice(0, 3) });
   return qs;
 }
