@@ -3964,5 +3964,91 @@ export const useCases = [
     ],
     sourceName: 'Google Blog, New Gemini tools for small business owners (October 20, 2026; vendor-published blog post); checked December 22, 2026',
     sourceUrl: 'https://blog.google/innovation-and-ai/products/gemini-app/new-tools-small-business-owners/'
+  },
+  {
+    slug: 'property-investor-ai-deal-checker-podcast-editor-uk-deal-exchange',
+    added: '2026-12-23',
+    title: 'A UK property entrepreneur uses an AI agent to screen investor deals every 15 minutes and a $100 AI editor to produce his daily podcast',
+    business: 'UK Deal Exchange (Alasdair Cunningham, United Kingdom)',
+    type: 'rentals',
+    job: 'An AI agent checks his UK Deal Exchange portal every 15 minutes, runs uploaded property deals through 28 AIs trained on over 625 past deals to stress-test numbers and assemble investor packages, then sends a summary for human approval before publishing; a separate AI podcast editor triggered by Google Drive edits and publishes his daily voice-note episodes.',
+    story: 'Property entrepreneur Alasdair Cunningham used to have staff spend three to four hours manually verifying each partner-submitted property deal, checking for fabricated numbers, building a branded package and emailing investors. He replaced the first pass with an AI agent that polls the UKDealExchange.com portal every 15 minutes, runs new uploads through 28 AIs trained on over 625 of his own deals, and prepares them for investors in about 30 minutes — while his team still reviews an easy-to-read summary and clicks approve or disapprove (doing about 10% of the work). On the marketing side, he records a 10-to-15-minute voice note on his phone and drops it into Google Drive, where an AI podcast editor built for under $100 runs it through 16 programs to edit, write descriptions and post daily episodes, replacing a £3,000-a-month role. The episode does not name the underlying AI models or automation platform.',
+    results: [
+      'Monthly payroll fell from about £20,000 to about £12,000, and staff headcount dropped from eight or nine people to four (self-reported on his podcast).',
+      'Property deal screening and investor packaging dropped from three to four hours of manual due diligence to about 30 minutes, at £3 to £5 per deal, with human approve/disapprove sign-off kept in place.',
+      'Daily podcast production runs for £2 to £3 an episode after a sub-$100 setup, replacing a £3,000-a-month role.'
+    ],
+    tools: ['Custom AI deal-screening agent (unnamed models)', 'Custom AI podcast editor via Google Drive (unnamed models)'],
+    cost: {
+      value: 'Under $100 to build the podcast editor; £2–£3/episode and £3–£5/property deal in run cost',
+      basis: 'source',
+      note: 'Stated by Alasdair Cunningham on The Property Entrepreneurs Podcast (December 21, 2026); he does not break out underlying software subscriptions.',
+      url: null
+    },
+    setupTime: null,
+    start: [
+      'Automate the first-pass checklist on incoming deals or submissions using examples from your own past work, rather than generic prompts.',
+      'Keep a clear human approve-or-reject gate before anything goes live to customers or investors.',
+      'Start a content workflow with a simple trigger like dropping a voice note into a shared folder so you do not have to touch editing tools yourself.'
+    ],
+    sourceName: 'The Property Entrepreneurs Podcast with Alasdair Cunningham, How AI Cut My Payroll From £20k to £12k a Month (December 21, 2026; owner podcast, independent of any AI vendor; transcript via Podscan); checked December 23, 2026',
+    sourceUrl: 'https://podscan.fm/podcasts/the-property-entrepreneurs-podcast-with-alasdair-cunningham/episodes/how-ai-cut-my-payroll-from-ps20k-to-ps12k-a-month'
+  },
+  {
+    slug: 'condiment-brand-claude-first-employee-operations-lohso',
+    added: '2026-12-23',
+    title: 'A solo New York food-brand founder calls Claude her "first employee" for systems and operations while scaling to $15,000 a month',
+    business: 'Lohso (Lauren Mahurin, New York City)',
+    type: 'makers',
+    job: 'Uses Claude as an unofficial COO to build operating systems, analyze operational information and streamline behind-the-scenes work for a physical consumer food brand alongside Shopify and Canva.',
+    story: 'Lauren Mahurin launched Lohso, an organic coconut-sap soy sauce alternative with 53% less sodium, as a side hustle in February 2026 while working full-time in corporate marketing. Unable to afford a team as a bootstrapped solo founder, she turned to Claude in her first week — joking that "Claude was my first employee. Except it didn’t need a salary, benefits or time off." She used Claude to build systems, analyze operational information and streamline behind-the-scenes physical-product operations, while keeping every decision and execution check in her own hands. Paired with Shopify for direct customer relationships and Canva for marketing materials, Lohso sold out its initial inventory in 60 days, reached about $15,000 in monthly revenue and landed in more than 50 retailers nationwide, allowing Mahurin to quit her corporate job six months after launch.',
+    results: [
+      'Sold out initial inventory in 60 days and reached about $15,000 in monthly revenue across direct sales and 50+ retailers nationwide (per Entrepreneur; results reflect the whole launch, including Shopify, Canva and founder-led marketing, not Claude alone).',
+      'Made operating a physical food brand as a team of one manageable while still working a full-time corporate job for the first six months.'
+    ],
+    tools: ['Claude', 'Shopify', 'Canva'],
+    cost: {
+      value: 'Claude Free ($0/mo), Pro ($20/mo monthly or $17/mo billed annually at $200/yr), Max ($100/mo) or Ultra ($200/mo) — public list prices',
+      basis: 'list-price',
+      note: 'Anthropic Claude public list prices checked December 23, 2026. Not what Lohso paid; the Entrepreneur interview does not state her Claude plan or spend.',
+      url: 'https://claude.com/pricing'
+    },
+    setupTime: null,
+    start: [
+      'Use a general AI assistant in week one to document repeatable operating checklists and organize vendor, packaging or inventory notes before you can afford to hire.',
+      'Keep final decisions and execution oversight with the founder while letting the assistant do the heavy lifting on structure and analysis.',
+      'Pair the assistant with the core tools you already rely on for storefront and design instead of trying to replace everything at once.'
+    ],
+    sourceName: 'Entrepreneur, "Claude Was My First Employee": Her Tasty Side Hustle Sold Out Fast and Makes $15,000 a Month (by Amanda Breen, November 25, 2026; independent business press); checked December 23, 2026',
+    sourceUrl: 'https://www.entrepreneur.com/side-hustle/claude-was-my-first-employee-her-tasty-side-hustle-sold-out-fast-and-makes-15000-a-month'
+  },
+  {
+    slug: 'live-tour-chatgpt-work-event-listings-merch-inventory-atv-big-air-tour',
+    added: '2026-12-23',
+    title: 'A two-person touring live-event company uses ChatGPT Work to audit 30 event listings daily and cut merch inventory from 3 days to 3 hours',
+    business: 'ATV Big Air Tour (Larissa and Derek Guetter, United States)',
+    type: 'services',
+    job: 'Runs a scheduled morning ChatGPT Work briefing that checks ~30 online publications for inaccurate event listings and drafts correction emails, turns photos of merchandise into an inventory spreadsheet and reorder plan in under 15 minutes, and runs daily website audits for AI-search discoverability.',
+    story: 'Co-founders Larissa and Derek Guetter run nearly 26 ATV Big Air Tour dates nationwide between May and November as a two-person leadership team. Because local media, chambers of commerce and ticketing partners frequently posted wrong event details, Larissa had been manually fact-checking about 30 publications a day — roughly eight hours a week. A scheduled morning ChatGPT Work report now checks her priority sources, flags inconsistencies, finds the right contacts and drafts correction emails she can review and send in minutes. For tour merchandise, she uploads photos of stock to ChatGPT Work, which builds an inventory spreadsheet, visual inventory page and reorder recommendations in under 15 minutes; she reviews and adjusts the numbers before sending the final order to her supplier. A separate daily ChatGPT Work audit checks whether event dates, locations and FAQs are structured so AI assistants can retrieve them (one audit caught that about 90% of the site’s FAQs were not being retrieved).',
+    results: [
+      'Event-listing review time dropped from around 8 hours to 1 hour per week — 7 hours saved per week (per OpenAI case study; vendor-published, not independent).',
+      'End-to-end merchandise inventorying and reordering dropped from two to three full days to two to three hours, with initial spreadsheet and reorder recommendations generated in under 15 minutes.',
+      'OpenAI reports a 1,223% increase in OpenAI search and user-bot hits after fixing FAQ and event-page structure surfaced by the daily audit (vendor figure, not independently verified).'
+    ],
+    tools: ['ChatGPT Work'],
+    cost: {
+      value: 'ChatGPT Business: $20/seat/mo billed annually ($25/mo monthly) for Standard, or $100/seat/mo annually ($125/mo monthly) for Premium — public list prices',
+      basis: 'list-price',
+      note: 'OpenAI Business public list prices for teams of 1–200 employees checked December 23, 2026. Not what ATV Big Air Tour paid; the OpenAI case study does not state their plan or spend.',
+      url: 'https://openai.com/business/chatgpt-pricing/'
+    },
+    setupTime: null,
+    start: [
+      'Turn a recurring daily web check — like verifying third-party listings of your hours, menu or event dates — into a scheduled morning briefing that drafts correction emails for you to approve.',
+      'Test photo-to-spreadsheet workflows on physical stock counts, then review and adjust the reorder quantities yourself before emailing suppliers.',
+      'Check whether key customer facts like dates, locations and FAQs are written in plain text on your site so both search engines and AI assistants can read them.'
+    ],
+    sourceName: 'OpenAI customer story, ATV Big Air Tour turned 3 days of work into 3 hours with ChatGPT (September 2, 2026; vendor-published, not independent); checked December 23, 2026',
+    sourceUrl: 'https://openai.com/index/atv-big-air-tour/'
   }
 ];

@@ -32,6 +32,7 @@ import { inventoryGroups, inventoryBusinesses } from './inventory.mjs';
 import { estimateGroups, estimateBusinesses } from './estimates.mjs';
 import { emailGroups, emailBusinesses } from './email.mjs';
 import { schedulingGroups, schedulingBusinesses } from './scheduling.mjs';
+import { phoneGroups, phoneBusinesses } from './phone.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -193,5 +194,10 @@ export function questions(){
   qs.push({ key: 'can-ai-handle-appointments-bookings-and-staff-schedules', q: 'Can AI handle my business appointments, bookings and staff schedules?',
     a: `${plural(sb.length, 'entry says', 'entries say')} how the business uses AI on scheduling and bookings. ${sN('booking')} describe booking customer appointments, viewings or service jobs directly onto Google Calendar or field-service software; ${sN('rescheduling')} describe recovering abandoned online bookings, rescheduling and catching late-client calls; ${sN('staff')} describe drafting staff shifts, spotting schedule conflicts and building kitchen prep schedules; and ${sN('approval')} highlight keeping a manager approving job-board or roster changes. ${plural(sbIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
     hub: ['/scheduling-and-bookings/', 'Scheduling and bookings, quoted'], extra: ['/jobs/booking-and-scheduling/', 'All booking and scheduling entries'], examples: (sbIndep.length ? sbIndep : sb).slice(0, 3) });
+  const ph = phoneBusinesses(), phIndep = ph.filter(u => isIndependent(u)), phG = phoneGroups();
+  const phN = k => phG.find(g => g.key === k)?.rows.length || 0;
+  qs.push({ id: 'phone-answering', q: 'Can AI answer my business phone and take calls or orders?',
+    a: `${ph.length} entries here describe how small businesses use AI on the phone: ${phN('orders-and-bookings')} show taking takeout orders or booking jobs directly; ${phN('missed-and-overflow')} show catching missed, rush or after-hours calls; ${phN('human-handoff')} show keeping a person on handoffs and sensitive calls; and ${phN('setbacks-and-pushback')} document where owners turned an AI phone agent off or changed policy after customer pushback. ${plural(phIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
+    hub: ['/phone-answering/', 'Phone answering, quoted'], extra: ['/jobs/phone-answering/', 'All phone answering entries'], examples: (phIndep.length ? phIndep : ph).slice(0, 3) });
   return qs;
 }

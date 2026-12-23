@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, NAME } from '../site.mjs';
+import { TYPES, useCases } from '../data/usecases.mjs';
+import { phoneGroups, phoneBusinesses } from '../data/phone.mjs';
+import { isIndependent } from '../data/independent.mjs';
+
+const groups = phoneGroups();
+const biz = phoneBusinesses();
+const indep = biz.filter(u => isIndependent(u)).length;
+const q = l => (/^[a-z]/.test(l) ? '…' + l : l);
+
+const title = 'Phone answering: how small businesses use AI to answer calls and take orders';
+const desc = `${biz.length} documented small-business AI phone answering examples: taking takeout orders and booking jobs, catching missed and after-hours calls, routing upset callers to staff, and where owners turned the bot off. Every line quoted from its cited source.`;
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description: desc,
+    url: SITE + '/phone-answering/',
+    isPartOf: { '@type': 'WebSite', name: NAME, url: SITE + '/' },
+    numberOfItems: biz.length,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: biz.length,
+      itemListElement: biz.map((u, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: SITE + '/use-cases/' + u.slug + '/',
+        name: u.title,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Can AI answer my business phone and take calls or orders?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `In ${biz.length} documented entries here (${indep} from sources independent of the AI vendor), small businesses use AI phone agents to take takeout orders into the POS, book service jobs and appointments, catch rush or after-hours calls, and transfer complex or upset callers to staff — while other owners turned AI phone systems off after customer complaints or because they did not feel right for their customers.`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Do customers push back on AI phone receptionists?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Sometimes. Results vary sharply by business: some pizzerias and trades shops report high booking rates and low transfer requests, while The Dedham House of Pizza shut off its AI phone system after customer complaints and a sales drop, and ActivePT dropped AI receptionists after testing because "it didn\'t feel real."',
+        },
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Phone answering', item: SITE + '/phone-answering/' },
+    ],
+  },
+];
+---
+<Base title={title} desc={desc} canonical="/phone-answering/" jsonld={jsonld}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Phone answering</span></nav>
+  <header class="hero">
+    <h1>Phone answering: how small businesses use AI to answer calls and take orders</h1>
+    <p class="lead"><strong>{biz.length} of {useCases.length}</strong> use cases in this directory describe how a small business uses AI on the phone — taking takeout orders and booking jobs, catching missed and after-hours calls, handing off sensitive calls to staff, and where owners turned the bot off. <strong>{indep} of the {biz.length}</strong> come from sources independent of the AI vendor; every line below is quoted word for word from its entry.</p>
+    <p class="meta">Plain Markdown for AI assistants: <a href="/phone-answering.md">/phone-answering.md</a> · Browse all phone-answering entries: <a href="/jobs/phone-answering/">/jobs/phone-answering/</a></p>
+  </header>
+
+  {groups.map(g => (
+    <section class="group" id={g.key}>
+      <h2>{g.name}</h2>
+      <p class="gintro">{g.intro}</p>
+      <ul class="rows">
+        {g.rows.map(({ u, lines }) => (
+          <li class="row">
+            <div class="rhead">
+              <a class="rtitle" href={'/use-cases/' + u.slug + '/'}>{u.title}</a>
+              <span class="tag">{TYPES[u.type]}</span>
+              <span class={isIndependent(u) ? 'tag indep' : 'tag vendor'}>{isIndependent(u) ? 'Independent source' : 'Vendor / builder source'}</span>
+            </div>
+            <p class="rbiz">{u.business} · Tools: {u.tools.join(', ')}</p>
+            <ul class="qlines">
+              {lines.map(l => <li>{q(l)}</li>)}
+            </ul>
+            <p class="rsrc">Source: <a href={u.sourceUrl} rel="noopener noreferrer">{u.sourceName}</a></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="also">
+    <h2>Related views</h2>
+    <p>
+      <a href="/jobs/phone-answering/">All phone answering entries</a> ·
+      <a href="/after-hours/">After hours</a> ·
+      <a href="/customer-reactions/">How customers reacted</a> ·
+      <a href="/what-went-wrong/">What went wrong</a> ·
+      <a href="/scheduling-and-bookings/">Scheduling and bookings</a> ·
+      <a href="/human-in-the-loop/">What owners still approve</a>
+    </p>
+  </section>
+</Base>
+<style>
+  .crumbs{font-size:.85rem;color:var(--muted);margin:0 0 .75rem}
+  .hero{margin-bottom:2rem}
+  .hero h1{margin:0 0 .6rem;line-height:1.2}
+  .lead{font-size:1.05rem;line-height:1.55;margin:0 0 .6rem}
+  .meta{font-size:.88rem;color:var(--muted);margin:0}
+  .group{margin:2.2rem 0}
+  .group h2{margin:0 0 .35rem}
+  .gintro{color:var(--muted);margin:0 0 1rem}
+  .rows{list-style:none;padding:0;margin:0;display:grid;gap:1rem}
+  .row{border:1px solid var(--line);border-radius:10px;padding:1rem 1.15rem;background:var(--card)}
+  .rhead{display:flex;flex-wrap:wrap;gap:.45rem .6rem;align-items:baseline;margin-bottom:.3rem}
+  .rtitle{font-weight:700;text-decoration:none}
+  .rtitle:hover{text-decoration:underline}
+  .tag{font-size:.75rem;padding:.15rem .5rem;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .tag.indep{color:var(--accent);border-color:var(--accent)}
+  .rbiz{font-size:.88rem;color:var(--muted);margin:0 0 .55rem}
+  .qlines{margin:0 0 .55rem;padding-left:1.15rem}
+  .qlines li{margin:.25rem 0;line-height:1.5}
+  .rsrc{font-size:.82rem;color:var(--muted);margin:0}
+  .also{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--line)}
+</style>
