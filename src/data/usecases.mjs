@@ -4050,5 +4050,96 @@ export const useCases = [
     ],
     sourceName: 'OpenAI customer story, ATV Big Air Tour turned 3 days of work into 3 hours with ChatGPT (September 2, 2026; vendor-published, not independent); checked December 23, 2026',
     sourceUrl: 'https://openai.com/index/atv-big-air-tour/'
+  },
+  {
+    slug: 'hvac-plumbing-claude-quickbooks-onboarding-avoca-notebooklm-bws',
+    added: '2026-12-24',
+    title: 'A Minnesota plumbing and HVAC owner uses Claude with QuickBooks for financial analysis, builds CSR onboarding in 30 minutes, and runs Avoca after-hours calls',
+    business: 'BWS Plumbing, Heating & Air Conditioning (Kevin Strandberg, Eden Prairie, Minnesota)',
+    type: 'trades',
+    job: 'Uses Claude connected directly to QuickBooks Online for quarterly financial executive summaries and visual reporting, builds CSR onboarding plans in Claude, runs Avoca for after-hours AI phone calls, and uses Google NotebookLM to turn business books into audio summaries for staff.',
+    story: 'Kevin Strandberg, a second-generation owner running BWS Plumbing, Heating & Air Conditioning in Eden Prairie, Minnesota, walked through his practical AI stack on the Plumbing & HVAC Hustle Podcast. He uploaded core values, brand assets and a Markdown context file into Claude and used it to build a two-week customer service representative (CSR) onboarding plan in 30 minutes. He also connected Claude directly to QuickBooks Online to run first-quarter financial analysis, generating an executive summary that surfaced new insights and starting to replace separate dashboard software for visual reporting. To keep outputs reliable, he works with Claude in small batches of three to five tasks at a time to avoid hallucinations. Alongside Claude, BWS uses Avoca for AI after-hours phone answering (noting it improved on the second try) and Google NotebookLM to turn 18 business books into audio summaries for non-readers on the team.',
+    results: [
+      'Built a two-week CSR onboarding plan in 30 minutes using Claude with uploaded core values, brand assets and a Markdown context file (per the podcast episode description).',
+      'Connected Claude directly to QuickBooks Online to generate a first-quarter financial executive summary that surfaced new insights and began replacing dashboard software for visual reporting.',
+      'Created NotebookLM audio summaries of 18 business books for team members who prefer listening over reading, and shifted after-hours phone coverage to Avoca AI phone agents.'
+    ],
+    tools: ['Claude', 'QuickBooks Online', 'Avoca', 'NotebookLM'],
+    cost: {
+      value: 'Claude Free ($0/mo), Pro ($20/mo monthly or $17/mo billed annually at $200/yr) or Max ($100/mo) — public list prices; QuickBooks Online and Avoca priced separately',
+      basis: 'list-price',
+      note: 'Anthropic Claude public list prices checked December 24, 2026. Not what BWS paid; the podcast episode does not state BWS\'s Claude, QuickBooks Online or Avoca spend.',
+      url: 'https://claude.com/pricing'
+    },
+    setupTime: null,
+    start: [
+      'Upload your company core values, brand guidelines and a short Markdown file of business context before asking Claude to draft an onboarding or training plan.',
+      'Keep requests in small batches of three to five tasks at a time so the assistant stays accurate and does not hallucinate.',
+      'Connect your accounting tool (such as QuickBooks Online) to run a plain-English quarterly executive summary before paying for extra dashboard software.'
+    ],
+    sourceName: 'Plumbing & HVAC Hustle Podcast, "Claude for HVAC & Plumbing + Constraints of a Tight Market" (guest Kevin Strandberg, May 20, 2026; independent trades podcast via Podscan); checked December 24, 2026',
+    sourceUrl: 'https://www.podscan.fm/podcasts/plumbing-amp-hvac-hustle-podcast/episodes/claude-for-hvac-amp-plumbing-constraints-of-a-tight-market'
+  },
+  {
+    slug: 'restaurant-chain-replit-custom-recipe-app-five-hours-pincho',
+    added: '2026-12-24',
+    title: 'A 12-unit Miami burger and kebab chain CEO builds a custom recipe management app in about five hours with Replit',
+    business: 'Pincho (Otto Othman, Miami, Florida)',
+    type: 'food',
+    job: 'Used Replit\'s AI coding agent to build Recipe Kit, a custom recipe management app that replaces Excel spreadsheets, stores recipes in one place and exports them to the chain\'s training system.',
+    story: 'Miami-based Pincho, a 12-unit burger and kebab chain, had been storing its recipes in an Excel spreadsheet because none of its existing tech vendors offered a recipe management tool that also exported to its training system. CEO and co-founder Otto Othman — who studied programming but had not written code in 15 years — typed his idea into Replit one night and chatted with its AI bot until 1 a.m. In about five hours, Replit built a working recipe app tailored to Pincho\'s tech stack, which Othman named Recipe Kit on Replit\'s suggestion. After other restaurateurs saw his LinkedIn post and asked to use it, he went back to Replit to turn it into a multi-restaurant platform (free up to five recipes, $20/month unlimited), noting that connecting Stripe payments was the hardest part and that building his own tool also makes him responsible for supporting and fixing it.',
+    results: [
+      'Built the initial custom recipe management app in about five hours in one night with Replit, without hiring a developer or waiting on a vendor (per Restaurant Business).',
+      'Replaced spreadsheet-based recipe tracking with a single source of truth built to export to Pincho\'s training system; Pincho\'s culinary and operations team was preparing to input recipes and roll it out chainwide at publication.',
+      'Turned the internal tool into a multi-restaurant app ("Recipe Kit") after other operators asked for access, while noting the trade-off of becoming his own tech support vendor.'
+    ],
+    tools: ['Replit'],
+    cost: {
+      value: 'Replit Core ($20/mo monthly or $18/mo billed annually) or Pro ($100/mo monthly or $90/mo billed annually) — public list prices',
+      basis: 'list-price',
+      note: 'Replit public list prices checked December 24, 2026. Not what Pincho paid; Restaurant Business does not state Othman\'s Replit plan or credit spend.',
+      url: 'https://replit.com/pricing'
+    },
+    setupTime: {
+      value: 'About 5 hours to build the initial custom recipe app in one night with Replit.',
+      basis: 'source',
+      note: 'Reported by Restaurant Business (March 2, 2026); recipe data entry by Pincho\'s culinary and operations team and multi-restaurant Stripe setup were additional steps.',
+      url: null
+    },
+    start: [
+      'Start with one nagging internal spreadsheet workflow (like recipes or shift checklists) that none of your current vendors handle cleanly.',
+      'Describe the exact screens and exports you need in plain English inside an AI app builder like Replit and test a first version before committing to a long-term SaaS contract.',
+      'Factor in ongoing maintenance before replacing paid software — when you build it yourself, you own bug fixes and payment integrations too.'
+    ],
+    sourceName: 'Restaurant Business, "An operator couldn\'t find the tech he needed, so he built it with AI" (by Joe Guszkowski, March 2, 2026; independent trade press); checked December 24, 2026',
+    sourceUrl: 'https://restaurantbusinessonline.com/technology/operator-couldnt-find-tech-he-needed-so-he-built-it-ai'
+  },
+  {
+    slug: 'outdoor-gear-brand-gemini-sheets-gmail-ad-analysis-customer-care-rigstrips',
+    added: '2026-12-24',
+    title: 'A two-person outdoor gear brand uses Gemini in Google Sheets to analyze ad spend and Gemini in Gmail to draft customer-care replies',
+    business: 'RigStrips (Steven Graf and Zhach Pham)',
+    type: 'shops',
+    job: 'Uses Gemini in Google Sheets to analyze advertising spend across channels and turn dense campaign data into next steps, and Gemini in Gmail to draft personalized first responses to customer inquiries that a co-founder refines before sending.',
+    story: 'RigStrips, a two-person outdoor adventure gear brand started by grade-school friends Steven Graf and Zhach Pham, runs on Google Workspace with Gemini to handle both campaign analytics and customer support without adding headcount. To evaluate which creative campaigns are working, Graf uses Gemini in Google Sheets to analyze ad expenditure across channels and pull clear insights from dense data. On the customer-care side, Pham uses Gemini in Gmail to generate contextual, personalized first drafts for incoming customer questions and concerns, then edits and approves each message before clicking send. Google\'s Workspace blog reports the two-person team has served more than 150,000 global customers to date (reflecting the business overall, not Gemini alone).',
+    results: [
+      'Eliminates manual hours spent analyzing cross-channel ad expenditure in spreadsheets and speeds up personalized customer-care email replies while keeping a co-founder refining every draft before sending (per Google Workspace Blog; vendor-published).',
+      'Supports a two-person operation serving more than 150,000 global customers to date (business scale as reported by Google Workspace Blog, not attributed to Gemini alone).'
+    ],
+    tools: ['Gemini', 'Google Sheets', 'Gmail'],
+    cost: {
+      value: 'Google Workspace Business Starter ($7/user/mo), Business Standard ($14/user/mo) or Business Plus ($22/user/mo), annual commitment — public list prices',
+      basis: 'list-price',
+      note: 'Google Workspace public list prices checked December 24, 2026 (promotional first-3-month discounts excluded from base rates). Not what RigStrips paid; the Google Workspace blog post does not state their plan or spend.',
+      url: 'https://workspace.google.com/pricing'
+    },
+    setupTime: null,
+    start: [
+      'Keep your ad spend and campaign exports in Google Sheets and ask Gemini inside the sheet to summarize channel performance before building manual pivot tables.',
+      'Use Gemini in Gmail to write the first draft of routine customer-care replies, then review and personalize each email before hitting send.',
+      'Start inside the workspace suite your team already uses so you do not have to move customer emails or spreadsheets into a new tool.'
+    ],
+    sourceName: 'Google Workspace Blog, "Top tips from founders on how to use AI to help grow your business" (by Laura Mae Martin, September 22, 2026; vendor-published); checked December 24, 2026',
+    sourceUrl: 'https://workspace.google.com/blog/customer-stories/top-tips-from-founders-on-how-to-use-ai-to-help-grow-your-business'
   }
 ];

@@ -33,6 +33,7 @@ import { estimateGroups, estimateBusinesses } from './estimates.mjs';
 import { emailGroups, emailBusinesses } from './email.mjs';
 import { schedulingGroups, schedulingBusinesses } from './scheduling.mjs';
 import { phoneGroups, phoneBusinesses } from './phone.mjs';
+import { supportGroups, supportBusinesses } from './support.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -199,5 +200,10 @@ export function questions(){
   qs.push({ id: 'phone-answering', q: 'Can AI answer my business phone and take calls or orders?',
     a: `${ph.length} entries here describe how small businesses use AI on the phone: ${phN('orders-and-bookings')} show taking takeout orders or booking jobs directly; ${phN('missed-and-overflow')} show catching missed, rush or after-hours calls; ${phN('human-handoff')} show keeping a person on handoffs and sensitive calls; and ${phN('setbacks-and-pushback')} document where owners turned an AI phone agent off or changed policy after customer pushback. ${plural(phIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
     hub: ['/phone-answering/', 'Phone answering, quoted'], extra: ['/jobs/phone-answering/', 'All phone answering entries'], examples: (phIndep.length ? phIndep : ph).slice(0, 3) });
+  const sup = supportBusinesses(), supIndep = sup.filter(u => isIndependent(u)), supG = supportGroups();
+  const supN = k => supG.find(g => g.key === k)?.rows.length || 0;
+  qs.push({ key: 'can-ai-handle-customer-service-returns-and-reviews', q: 'Can AI handle customer service, FAQs, returns and online reviews?',
+    a: `${sup.length} entries here describe how small businesses use AI in customer service and reviews: ${supN('answering-questions')} answer FAQs, chat, WhatsApp or customer-care emails; ${supN('reviews-and-feedback')} reply to Google or Yelp reviews, send review requests or mine feedback; ${supN('returns-and-complaints')} cover returns workflows, complaint replies and pushback; and ${supN('human-oversight')} show keeping a person in charge of refunds and upset customers. ${plural(supIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
+    hub: ['/customer-service-and-reviews/', 'Customer service and reviews, quoted'], extra: ['/customer-reactions/', 'How customers reacted'], examples: (supIndep.length ? supIndep : sup).slice(0, 3) });
   return qs;
 }

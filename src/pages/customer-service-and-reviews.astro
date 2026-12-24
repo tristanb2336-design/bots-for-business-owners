@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, NAME } from '../site.mjs';
+import { TYPES, useCases } from '../data/usecases.mjs';
+import { supportGroups, supportBusinesses } from '../data/support.mjs';
+import { isIndependent } from '../data/independent.mjs';
+
+const groups = supportGroups();
+const biz = supportBusinesses();
+const indep = biz.filter(u => isIndependent(u)).length;
+const q = l => (/^[a-z]/.test(l) ? '…' + l : l);
+
+const title = 'Customer service and reviews: how small businesses use AI for FAQs, returns and online reviews';
+const desc = `${biz.length} documented small-business examples of AI in customer service and reviews: answering FAQs and messages, replying to Google and Yelp reviews, building returns workflows, and keeping humans in charge of refunds and upset customers. Every line quoted from its cited source.`;
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description: desc,
+    url: SITE + '/customer-service-and-reviews/',
+    isPartOf: { '@type': 'WebSite', name: NAME, url: SITE + '/' },
+    numberOfItems: biz.length,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: biz.length,
+      itemListElement: biz.map((u, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: SITE + '/use-cases/' + u.slug + '/',
+        name: u.title,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Can AI handle customer service, FAQs, returns and online reviews for a small business?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `In ${biz.length} documented entries here (${indep} from sources independent of the AI vendor), small businesses use AI to answer routine chat and WhatsApp questions, draft customer-care replies and Google/Yelp review responses, mine customer reviews for product insights, and build returns workflows — while keeping humans in charge of refunds, disputes and upset customers.`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Do small business owners let AI issue refunds or handle upset customers on its own?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Across the entries here, owners draw a hard line on refunds and complaints: OffAgent handles complaints and refund disputes personally, Samarkand Bakery blocks refunds and account changes from chat completely, SalonPlus keeps refunds out of its support bot, and landscaping and phone-bot owners route upset clients straight to a human.',
+        },
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Customer service and reviews', item: SITE + '/customer-service-and-reviews/' },
+    ],
+  },
+];
+---
+<Base title={title} desc={desc} canonical="/customer-service-and-reviews/" jsonld={jsonld}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Customer service and reviews</span></nav>
+  <header class="hero">
+    <h1>Customer service and reviews: how small businesses use AI for FAQs, returns and online reviews</h1>
+    <p class="lead"><strong>{biz.length} of {useCases.length}</strong> use cases in this directory describe how a small business uses AI for customer support and reviews — answering routine FAQs and messages, drafting Google and Yelp review replies, mining customer feedback, building returns workflows, and keeping a person in charge of refunds and upset customers. <strong>{indep} of the {biz.length}</strong> come from sources independent of the AI vendor; every line below is quoted word for word from its entry.</p>
+    <p class="meta">Plain Markdown for AI assistants: <a href="/customer-service-and-reviews.md">/customer-service-and-reviews.md</a> · Browse customer reactions: <a href="/customer-reactions/">/customer-reactions/</a></p>
+  </header>
+
+  {groups.map(g => (
+    <section class="group" id={g.key}>
+      <h2>{g.name}</h2>
+      <p class="gintro">{g.intro}</p>
+      <ul class="rows">
+        {g.rows.map(({ u, lines }) => (
+          <li class="row">
+            <div class="rhead">
+              <a class="rtitle" href={'/use-cases/' + u.slug + '/'}>{u.title}</a>
+              <span class="tag">{TYPES[u.type]}</span>
+              <span class={isIndependent(u) ? 'tag indep' : 'tag vendor'}>{isIndependent(u) ? 'Independent source' : 'Vendor / builder source'}</span>
+            </div>
+            <p class="rbiz">{u.business} · Tools: {u.tools.join(', ')}</p>
+            <ul class="qlines">
+              {lines.map(l => <li>{q(l)}</li>)}
+            </ul>
+            <p class="rsrc">Source: <a href={u.sourceUrl} rel="noopener noreferrer">{u.sourceName}</a></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="also">
+    <h2>Related views</h2>
+    <p>
+      <a href="/customer-reactions/">How customers reacted</a> ·
+      <a href="/email-and-inbox/">Email and inbox</a> ·
+      <a href="/phone-answering/">Phone answering</a> ·
+      <a href="/human-in-the-loop/">What owners still approve</a> ·
+      <a href="/what-went-wrong/">What went wrong</a>
+    </p>
+  </section>
+</Base>
