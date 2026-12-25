@@ -12,7 +12,7 @@ export const config = {
   ],
 };
 
-const HUB = /^\/(archive|compare|costs|glossary|jobs|places|questions|recent|sources|tools|what-went-wrong|human-in-the-loop|independent|time-saved|money-results|built-their-own|solo-owners|voice-and-dictation|after-hours|staff-and-hiring|rolling-it-out|languages|access-and-data|customer-reactions|skeptical-at-first|what-ai-replaced|checking-the-ai|getting-help|reports-and-dashboards|finding-customers|prices-and-costs|bookkeeping-and-payroll|inventory-and-suppliers|quotes-and-estimates|email-and-inbox|scheduling-and-bookings|phone-answering|customer-service-and-reviews|in-their-own-words)\/$/;
+const HUB = /^\/(archive|compare|costs|glossary|jobs|places|questions|recent|sources|tools|what-went-wrong|human-in-the-loop|independent|time-saved|money-results|built-their-own|solo-owners|voice-and-dictation|after-hours|staff-and-hiring|rolling-it-out|languages|access-and-data|customer-reactions|skeptical-at-first|what-ai-replaced|checking-the-ai|getting-help|reports-and-dashboards|finding-customers|prices-and-costs|bookkeeping-and-payroll|inventory-and-suppliers|quotes-and-estimates|email-and-inbox|scheduling-and-bookings|phone-answering|customer-service-and-reviews|training-and-sops|in-their-own-words)\/$/;
 const DETAIL = /^\/(use-cases|type|tools|jobs|places|sources|archive|compare)\/[a-z0-9-]+\/$/;
 const COMBO = /^\/(type|tools)\/[a-z0-9-]+\/[a-z0-9-]+\/$/;
 
@@ -29,3 +29,4 @@ export default function middleware(request) {
     headers: { 'x-middleware-rewrite': new URL(dest, url).toString(), Vary: 'Accept' },
   });
 }
+
