@@ -4141,5 +4141,102 @@ export const useCases = [
     ],
     sourceName: 'Google Workspace Blog, "Top tips from founders on how to use AI to help grow your business" (by Laura Mae Martin, September 22, 2026; vendor-published); checked December 24, 2026',
     sourceUrl: 'https://workspace.google.com/blog/customer-stories/top-tips-from-founders-on-how-to-use-ai-to-help-grow-your-business'
+  },
+  {
+    slug: 'arcade-lovable-back-office-command-center-membership-retro-knights',
+    added: '2026-12-25',
+    title: 'A 10-employee Massachusetts retro arcade owner builds his back-office command center, membership system and onboarding tools in Lovable while working a day job',
+    business: 'Retro Knights Arcade (John Shea, Leominster, Massachusetts)',
+    type: 'services',
+    job: 'Used Lovable (no-code AI app builder) to build a central back-office "command center" connecting customer check-in tablets to a database, running a membership program, tracking arcade machine maintenance and inventory shortages, drafting corporate marketing emails, reminding about tax deadlines, managing employee to-do lists, onboarding new employees and running a customer review incentive program.',
+    story: 'John Shea, who has a background in online marketing and website building but says he is "not a coder at all," opened Retro Knights Arcade inside an old church in Leominster, Massachusetts, renting vintage arcade games from Hartford\'s Retro World Expo and employing 10 people. Working on the side while still holding a 40-hour-a-week day job, Shea used Lovable to vibe-code the arcade\'s back-office operations instead of hiring freelance developers. He says he has sent over 5,300 prompts and spent "probably over 500 hours of time back and forth with prompts" on the project without coding anything himself — and built a task-management tool in two prompts after a past agency job spent six months trying to get a working prototype from freelancers. The central command center links check-in tablets to a database, powers a membership program (about $6,000 in monthly recurring revenue, including $500 annual family passes), tracks machine maintenance and inventory shortages, handles employee to-do lists and onboarding, and runs a customer review incentive program that helped the arcade reach double the online reviews of a nearby trampoline park. Shea told Inc. the business made over $268,000 in net sales across its first 11 months of 2026 (reflecting the business overall, not Lovable alone).',
+    results: [
+      'Built a central back-office command center, membership program (~$6,000/month recurring revenue), machine maintenance tracker, inventory alerts, employee to-do lists, onboarding workflows and a review incentive program in Lovable without writing code himself (per Inc.).',
+      'Built a task-management tool in two prompts, compared with six months trying to get a working prototype from freelance developers at a previous agency job (per Shea in Inc.).',
+      'Arcade reached over $268,000 in net sales over the first 11 months of 2026 and double the online reviews of a nearby trampoline park (business performance as reported by Inc., not attributed to Lovable alone).'
+    ],
+    tools: ['Lovable'],
+    cost: {
+      value: 'Lovable Free ($0/mo), Pro ($25/mo for 100 monthly credits) or Business ($50/mo) — public list prices',
+      basis: 'list-price',
+      note: 'Lovable public list prices checked December 25, 2026. Not what Retro Knights Arcade paid; Inc. does not state Shea\'s Lovable plan or credit spend.',
+      url: 'https://lovable.dev/pricing'
+    },
+    setupTime: {
+      value: 'Over 5,300 prompts and "probably over 500 hours of time back and forth with prompts" built on the side while working a 40-hour-a-week day job; a task-management tool took two prompts.',
+      basis: 'source',
+      note: 'Owner estimates reported by Inc. (December 23, 2026) across the full back-office command center build.',
+      url: null
+    },
+    start: [
+      'Describe the exact workflow you want in detailed plain English — Shea says elaborating on the nitty-gritty details is where AI app builders shine.',
+      'Start with one high-friction back-office job (such as customer check-in, recurring memberships, or an employee checklist) before expanding into a full command center.',
+      'Budget real iteration time: building without writing code still took hundreds of hours of back-and-forth prompting to fit every corner of the business.'
+    ],
+    sourceName: 'Inc., "An Arcade Side Hustle Made Nearly $300,000 in Its First Year. Behind the Scenes, AI Kept Things Running" (by Brian Contreras, December 23, 2026; independent business journalism); checked December 25, 2026',
+    sourceUrl: 'https://www.inc.com/brian-contreras/video-game-arcade-side-hustle-revenue-first-year-ai-infrastructure/91458561'
+  },
+  {
+    slug: 'property-management-claude-chatgpt-gemini-rent-reviews-complaints-ray-white-ferntree-gully',
+    added: '2026-12-25',
+    title: 'A Melbourne real estate and property management agency automates 160 monthly rent reviews and complaint research with Claude, ChatGPT and Gemini',
+    business: 'Ray White Ferntree Gully (Patrick McConnachie, Ferntree Gully, Victoria, Australia)',
+    type: 'rentals',
+    job: 'Runs Claude agents that call ChatGPT and Gemini to prepare 160 monthly rent reviews across Ignite and PropertyMe, investigate tenant complaints by emailing staff and collating answers, flag missed calls and maintenance leakage from RingCentral call logs, and compile one-on-one staff coaching briefs.',
+    story: 'Patrick McConnachie, managing director of Ray White Ferntree Gully in Melbourne\'s outer east, trained AI agents in Claude that use ChatGPT and Gemini as assistants to cut routine property-management and sales admin. Previously, a staff member built 160 rent reviews a month by hand in realestate.com.au\'s Ignite platform, uploaded templates to PropertyMe and notified property managers; now the AI checks dates in Ignite, compiles rental history and recent local leases, suggests a rent change, uploads the review and alerts the property manager to check and send it. When a tenant complains about poor communication, the agent emails the relevant staff for details, collates their replies and highlights where the process broke down so McConnachie can write the response himself. Connected to RingCentral call logs and AI reception notes, the agent also spots missed unreturned calls and compiles one-on-one coaching documents from sales activity data. McConnachie draws two firm lines: he will not give AI access to bank details and will not let it replace client relationships, and he holds staff planning days so upskilling comes from the team\'s own ideas.',
+    results: [
+      'Automates preparation of 160 monthly rent reviews across Ignite and PropertyMe, leaving the property manager to check and send each review (per realestate.com.au Customer Marketing Centre).',
+      'Collates internal facts on tenant complaints and surfaces missed unreturned calls from RingCentral logs so managers can respond faster and coach staff from one combined brief.',
+      'Keeps bank details completely off-limits to AI and reserves client responses and relationships for human staff.'
+    ],
+    tools: ['Claude', 'ChatGPT', 'Gemini', 'PropertyMe', 'RingCentral'],
+    cost: {
+      value: 'Claude Free ($0/mo), Pro ($20/mo monthly or $17/mo billed annually at $200/yr) or Max ($100/mo) — public list prices; ChatGPT, Gemini, PropertyMe and RingCentral priced separately',
+      basis: 'list-price',
+      note: 'Anthropic Claude public list prices checked December 25, 2026. Not what Ray White Ferntree Gully paid; the article does not state the agency\'s software or AI spend.',
+      url: 'https://claude.com/pricing'
+    },
+    setupTime: null,
+    start: [
+      'Pick one high-volume recurring report (such as monthly rent reviews) where staff copy the same data between two platforms, and have the AI prepare the draft for a human to review and send.',
+      'Connect call logs or reception notes only after setting clear privacy boundaries — Ray White Ferntree Gully keeps bank details completely off-limits.',
+      'Run a team planning day so staff help pick the workflows to automate instead of feeling monitored from the top down.'
+    ],
+    sourceName: 'realestate.com.au Customer Marketing Centre, "How AI is slashing hours of admin for this Ray White team" (by Caroline Riches, December 2026; independent property journalism); checked December 25, 2026',
+    sourceUrl: 'https://customer.realestate.com.au/news-insights/how-ai-is-slashing-hours-of-admin-for-this-ray-white-team/'
+  },
+  {
+    slug: 'property-management-custom-ai-email-whatsapp-sops-daryl-aspire',
+    added: '2026-12-25',
+    title: 'A 1,100-property New Zealand management firm embeds an AI drafting assistant grounded in its SOPs and tenancy law inside its own portal for about $10 a day',
+    business: 'Aspire Property Management (Mike Atkinson, New Zealand; 1,100+ residential properties across three cities)',
+    type: 'rentals',
+    job: 'Built an AI assistant ("Daryl") inside Aspire\'s custom Supabase and React portal grounded in company SOPs, New Zealand\'s Residential Tenancies Act and six insurance policies to triage inbound email and WhatsApp messages, draft replies in Aspire\'s voice and link straight to Tapi maintenance jobs and Renti listings.',
+    story: 'Aspire Property Management oversees more than 1,100 residential properties across three New Zealand cities with roughly 15 property managers and already ran its own Supabase and React portal pulling in Tapi (maintenance), Renti (tenancy and financials) and per-property Google Drive folders. Between July and September 2026, Aspire worked with AI New Zealand on a 12-week, four-phase build to unify its SOPs, standard replies, the Residential Tenancies Act and six insurance policies into one knowledge layer inside the portal. On top sits Daryl, an email and WhatsApp Business assistant that filters inbound messages, identifies the sender, retrieves the right policy or SOP and prepares a draft reply with direct links into Tapi or Renti. In the builder-published case story, Daryl had generated more than 8,000 drafts against real inbound email since August 2026 for around $10 a day in running cost, with property managers reviewing drafts ahead of rollout. Aspire enforced a non-negotiable human-in-the-loop rule: a person approves every client-facing message, edits are captured as training signal, and any reply type must clear a 0.95 precision bar before unattended sending is even considered.',
+    results: [
+      'Generated 8,000+ email drafts against real inbound mail since August 2026 for around $10/day in running cost, under property-manager review ahead of full rollout (reported from production as of September 17, 2026, per AI New Zealand; builder-published case study, not an independent source).',
+      'Projected ~3,749 hours/year of property manager time released across four workflows (builder estimate, not yet realized in full rollout; includes maintenance triage being built in-house by Aspire).',
+      'Enforces human approval on every client-facing email and WhatsApp reply, with a 0.95 precision bar required before any reply type could ever send unattended.'
+    ],
+    tools: ['Custom AI assistant (Daryl) on Supabase + React', 'WhatsApp Business', 'Tapi', 'Renti', 'Google Drive'],
+    cost: {
+      value: 'Around $10/day in running cost for Daryl (email assistant); 12-week custom build fee not stated',
+      basis: 'source',
+      note: 'Running cost reported in the builder-published case story (AI New Zealand, October 2026; not an independent source). Build/consulting fee is not stated.',
+      url: 'https://www.newzealand.ai/aspire-property-management-case-story/'
+    },
+    setupTime: {
+      value: '12-week build in four phases (July to September 2026), following a discovery roadmap in April 2026.',
+      basis: 'source',
+      note: 'Reported in the AI New Zealand builder-published case story (October 2026); testing and draft review were continuing ahead of full rollout.',
+      url: 'https://www.newzealand.ai/aspire-property-management-case-story/'
+    },
+    start: [
+      'Gather your SOPs, standard replies, local regulations and insurance policies into one clean, editable knowledge base before wiring up an AI drafter.',
+      'Start in draft-only mode so staff approve every customer message and their edits improve the system before you ever consider unattended replies.',
+      'Link straight into your existing maintenance and tenancy tools instead of rebuilding their audit trails.'
+    ],
+    sourceName: 'AI New Zealand, "Aspire Property Management: an AI case story" (by Justin Flitter, October 2026; builder-published case study, not an independent source); checked December 25, 2026',
+    sourceUrl: 'https://www.newzealand.ai/aspire-property-management-case-story/'
   }
 ];

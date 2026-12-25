@@ -34,6 +34,7 @@ import { emailGroups, emailBusinesses } from './email.mjs';
 import { schedulingGroups, schedulingBusinesses } from './scheduling.mjs';
 import { phoneGroups, phoneBusinesses } from './phone.mjs';
 import { supportGroups, supportBusinesses } from './support.mjs';
+import { sopsGroups, sopsBusinesses } from './sops.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -205,5 +206,10 @@ export function questions(){
   qs.push({ key: 'can-ai-handle-customer-service-returns-and-reviews', q: 'Can AI handle customer service, FAQs, returns and online reviews?',
     a: `${sup.length} entries here describe how small businesses use AI in customer service and reviews: ${supN('answering-questions')} answer FAQs, chat, WhatsApp or customer-care emails; ${supN('reviews-and-feedback')} reply to Google or Yelp reviews, send review requests or mine feedback; ${supN('returns-and-complaints')} cover returns workflows, complaint replies and pushback; and ${supN('human-oversight')} show keeping a person in charge of refunds and upset customers. ${plural(supIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
     hub: ['/customer-service-and-reviews/', 'Customer service and reviews, quoted'], extra: ['/customer-reactions/', 'How customers reacted'], examples: (supIndep.length ? supIndep : sup).slice(0, 3) });
+  const sop = sopsBusinesses(), sopIndep = sop.filter(u => isIndependent(u)), sopG = sopsGroups();
+  const sopN = k => sopG.find(g => g.key === k)?.rows.length || 0;
+  qs.push({ key: 'can-ai-write-sops-checklists-and-staff-training', q: 'Can AI write SOPs, checklists and staff training materials for a small business?',
+    a: `${sop.length} entries here describe how small businesses use AI for SOPs, checklists and staff training: ${sopN('handbooks-and-checklists')} draft employee handbooks, checklists, HR policies or unified SOP knowledge bases; ${sopN('onboarding-new-hires')} build new-hire onboarding plans, handbook Q&A bots or step-by-step trackers; ${sopN('coaching-and-learning')} turn call logs, activity data or business books into team coaching and audio summaries; and ${sopN('human-review-and-standards')} keep HR reviewers, owners and staff in charge of policies and rollout. ${plural(sopIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
+    hub: ['/training-and-sops/', 'Training and SOPs, quoted'], extra: ['/rolling-it-out/', 'Rolling it out to staff'], examples: (sopIndep.length ? sopIndep : sop).slice(0, 3) });
   return qs;
 }
