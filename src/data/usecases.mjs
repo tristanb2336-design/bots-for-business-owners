@@ -4238,5 +4238,87 @@ export const useCases = [
     ],
     sourceName: 'AI New Zealand, "Aspire Property Management: an AI case story" (by Justin Flitter, October 2026; builder-published case study, not an independent source); checked December 25, 2026',
     sourceUrl: 'https://www.newzealand.ai/aspire-property-management-case-story/'
+  },
+  {
+    slug: 'pet-boutique-ai-bots-invoices-loyalty-regulations-reorders-fifi-and-fidos',
+    added: '2026-12-26',
+    title: 'A San Antonio pet boutique runs five AI bots for invoices, Astro Loyalty, local regulations and distributor reorders',
+    business: 'Fifi & Fidos Pet Boutique (Diana Farrar, San Antonio, Texas)',
+    type: 'shops',
+    job: 'Runs separate AI bots to scan supplier invoices into POS inventory and margin-based pricing, bridge Square with Astro Loyalty, help with social media, check local government for new regulations, and suggest reorders across three distributors from sales velocity and stock levels.',
+    story: 'After firing her store manager, Fifi & Fidos Pet Boutique owner Diana Farrar told PETS+ Magazine\'s Brain Squad Inbox that AI had become "a game changer" for running her San Antonio shop. In one example she described, she scanned and uploaded a supplier invoice to her POS bot, which checked for price increases, updated inventory and added several new products with suggested prices based on her margins in about 18 minutes. Alongside the POS bot, she runs separate bots for social media, for Astro Loyalty (because Square does not integrate with it), for checking the local government for any new regulations or rules she needs to know about, and for watching sales velocity and inventory levels to suggest reorders across three distributors. The letter does not name the AI vendors, subscription cost or setup time.',
+    results: [
+      'Scanning and uploading a supplier invoice to the POS bot checked price increases, updated inventory and added several new products with margin-based suggested prices in about 18 minutes (owner\'s account in PETS+ Magazine).',
+      'Bridges Astro Loyalty with Square where no native integration exists, watches local government for new regulations and suggests reorders for three distributors based on sales velocity and stock levels.',
+      'No dollar cost or setup time stated in the source.'
+    ],
+    tools: ['AI bots (vendor not named)', 'Square POS', 'Astro Loyalty'],
+    cost: null,
+    setupTime: null,
+    start: [
+      'Start with one repetitive back-office bottleneck — like checking supplier invoices for price increases and updating POS inventory — before adding bots for other jobs.',
+      'Use small single-purpose bots to bridge gaps between tools that do not natively integrate, such as a POS and a loyalty program.',
+      'Keep reorder and pricing bots in suggestion mode so you review margin changes and distributor purchase orders before committing.'
+    ],
+    sourceName: 'PETS+ Magazine, "Retailer Says: AI Is a \'Game Changer\' for Her Store" (PETS+ Brain Squad Inbox, December 17, 2026); checked December 26, 2026',
+    sourceUrl: 'https://petsplusmag.com/retailer-says-ai-is-a-game-changer-for-her-store/'
+  },
+  {
+    slug: 'auto-repair-shop-tekmetric-ai-receptionist-missed-after-hours-calls-jossys-auto',
+    added: '2026-12-26',
+    title: 'An auto repair shop uses Tekmetric\'s AI receptionist to catch busy-hour, after-hours and weekend calls with callback summaries',
+    business: "Jossy's Auto (Chris Hiday, General Manager)",
+    type: 'trades',
+    job: 'Uses Tekmetric Receptionist to answer calls the shop\'s service advisors cannot reach during busy hours, after hours and on weekends, book appointments onto the live Tekmetric schedule, answer routine questions, deflect spam, and queue callback summaries with suggested next steps.',
+    story: 'In Tekmetric\'s SEMA 2026 product announcement, Jossy\'s Auto general manager Chris Hiday said Tekmetric Receptionist catches calls when staff are busy with another customer as well as after-hours and weekend calls. The AI receptionist recognizes returning customers by name and vehicle, books directly onto the shop\'s live Tekmetric schedule, answers routine questions about hours, location and services, and puts requests for a person or a vehicle update into a callback queue with a summary and suggested next steps. Hiday said seeing missed calls alongside a summary of what the customer needs lets the team do the legwork before calling back so advisors are better prepared. Setup uses call forwarding from the shop\'s existing phone number; Tekmetric announced early access on November 3, 2026 for shops connected to RingCentral through Tekmetric Phones and using Tekmetric Online Booking with a free 30-day trial.',
+    results: [
+      'Catches busy-hour, after-hours and weekend calls and gives service advisors a summary of what each caller needs so they can do legwork before calling back (GM quote in Tekmetric announcement; vendor-published, not an independent source).',
+      'Books routine appointments directly onto the shop\'s live Tekmetric schedule and deflects spam while keeping the shop\'s main phone number.',
+      'No dollar or hour savings stated for Jossy\'s Auto.'
+    ],
+    tools: ['Tekmetric Receptionist', 'Tekmetric', 'RingCentral'],
+    cost: {
+      value: 'Tekmetric list prices: Start $199/month ($179/mo billed annually), Grow $349/month ($309/mo annually), Scale $439/month ($409/mo annually), Enterprise custom. Tekmetric Receptionist opened with a free 30-day trial; add-on price after trial is not stated.',
+      basis: 'list-price',
+      note: 'Public Tekmetric list prices checked December 26, 2026. The November 3, 2026 announcement states a free 30-day trial for early-access shops on RingCentral + Tekmetric Online Booking, without stating post-trial pricing or which Tekmetric plan Jossy\'s Auto uses.',
+      url: 'https://www.tekmetric.com/pricing'
+    },
+    setupTime: null,
+    start: [
+      'Use call forwarding on your existing shop phone number so the AI receptionist catches overflow, after-hours and weekend calls without changing the number customers know.',
+      'Connect it to your live booking calendar for routine appointments, and route vehicle-status updates and requests for a specific person to a callback queue with summaries.',
+      'Have service advisors review the call summary before dialing back so they already have the vehicle history or parts status pulled up.'
+    ],
+    sourceName: 'Tekmetric, "New Tekmetric Tools Help Shops Fix More Vehicles, Finish Inspections Faster and Answer More Calls" (November 3, 2026; vendor-published announcement, not an independent source); checked December 26, 2026',
+    sourceUrl: 'https://www.tekmetric.com/post/new-tekmetric-tools-help-shops-fix-more-vehicles-finish-inspections-faster-and-answer-more-calls'
+  },
+  {
+    slug: 'bakery-toast-iq-ai-reports-menu-margins-barista-speed-le-petit-four',
+    added: '2026-12-26',
+    title: 'A Massachusetts bakery uses Toast IQ to pull POS reports in five seconds, check seasonal drink margins and spot a top barista',
+    business: 'Le Petit Four Bakery (Romain Bernus, Co-Owner, Wellesley, Massachusetts)',
+    type: 'food',
+    job: 'Uses Toast IQ, Toast\'s conversational AI assistant built into the POS, to pull complex sales and labor reports in seconds, model margins on new seasonal drinks before launch, and track barista drink-making speed from daily POS data.',
+    story: 'Romain Bernus, co-owner and head of operations and growth at Le Petit Four Bakery in Wellesley, Massachusetts, told Toast that pulling reports used to mean late-night research scrolling through tabs and filters when the bakery was busy. With Toast IQ, he says complex reports take about five seconds. Before launching a seasonal Pumpkin Spice Latte, he plugged in costs and expected daily volume so Toast IQ could show the margins ahead of launch. When he asked about daily drink sales, Toast IQ surfaced a two-week average increase on barista drinks and showed that one barista was averaging 76 drinks per 60 minutes (about 50 seconds per drink), prompting the bakery to give that employee a bonus.',
+    results: [
+      'Replaced late-night manual tab-and-filter reporting with complex POS reports pulled in about five seconds (co-owner quote in Toast Newsroom; vendor-published announcement, not an independent source).',
+      'Modeled ingredient costs, daily volume and margins for a seasonal Pumpkin Spice Latte before launch.',
+      'Spotted a barista averaging 76 drinks per 60 minutes (~50 seconds per drink) during a two-week drink-sales lift and rewarded him with a bonus.'
+    ],
+    tools: ['Toast IQ', 'Toast POS'],
+    cost: {
+      value: 'Toast POS list prices: Starter Kit from $0/month (Pay-As-You-Go hardware kit), Point of Sale from $69/month, Build Your Own custom pricing — all list Toast IQ as included.',
+      basis: 'list-price',
+      note: 'Public Toast POS list prices checked December 26, 2026 (additional add-ons and processing fees may apply). The source does not state which Toast plan Le Petit Four Bakery uses.',
+      url: 'https://pos.toasttab.com/pricing'
+    },
+    setupTime: null,
+    start: [
+      'If your POS already includes a built-in AI assistant, start by asking plain-language questions about daily sales, labor and menu mix instead of exporting spreadsheets at night.',
+      'Before adding a seasonal menu item, plug in recipe costs and realistic daily volume to check margins ahead of launch.',
+      'Use shift-level output numbers to recognize and reward high-performing staff, not just to flag problems.'
+    ],
+    sourceName: 'Toast Newsroom, "Toast Expands Toast IQ from Smart Features to Smart AI Assistant" (October 29, 2025; vendor-published announcement, not an independent source); checked December 26, 2026',
+    sourceUrl: 'https://pos.toasttab.com/news/toast-expands-toast-iq-smart-ai-assistant'
   }
 ];

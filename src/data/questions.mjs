@@ -35,6 +35,7 @@ import { schedulingGroups, schedulingBusinesses } from './scheduling.mjs';
 import { phoneGroups, phoneBusinesses } from './phone.mjs';
 import { supportGroups, supportBusinesses } from './support.mjs';
 import { sopsGroups, sopsBusinesses } from './sops.mjs';
+import { complianceGroups, complianceBusinesses } from './compliance.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -211,5 +212,10 @@ export function questions(){
   qs.push({ key: 'can-ai-write-sops-checklists-and-staff-training', q: 'Can AI write SOPs, checklists and staff training materials for a small business?',
     a: `${sop.length} entries here describe how small businesses use AI for SOPs, checklists and staff training: ${sopN('handbooks-and-checklists')} draft employee handbooks, checklists, HR policies or unified SOP knowledge bases; ${sopN('onboarding-new-hires')} build new-hire onboarding plans, handbook Q&A bots or step-by-step trackers; ${sopN('coaching-and-learning')} turn call logs, activity data or business books into team coaching and audio summaries; and ${sopN('human-review-and-standards')} keep HR reviewers, owners and staff in charge of policies and rollout. ${plural(sopIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
     hub: ['/training-and-sops/', 'Training and SOPs, quoted'], extra: ['/rolling-it-out/', 'Rolling it out to staff'], examples: (sopIndep.length ? sopIndep : sop).slice(0, 3) });
+  const cmp = complianceBusinesses(), cmpIndep = cmp.filter(u => isIndependent(u)), cmpG = complianceGroups();
+  const cmpN = k => cmpG.find(g => g.key === k)?.rows.length || 0;
+  qs.push({ key: 'can-ai-help-with-contracts-permits-and-compliance', q: 'Can AI help a small business with contracts, permits, licenses and compliance paperwork?',
+    a: `${cmp.length} entries here describe how small businesses use AI on contracts, permits and compliance paperwork: ${cmpN('permits-licenses-and-grants')} navigate permits, licenses or grant applications; ${cmpN('contracts-and-invoice-audits')} flag red flags in legal docs, check legal rules or audit carrier bills against signed contracts; ${cmpN('regulations-and-retailer-compliance')} read retailer delivery PDFs, complete organic paperwork, draft state-required procedures or watch local rules; and ${cmpN('human-review-and-sign-off')} keep owners and outside reviewers on final sign-off. ${plural(cmpIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
+    hub: ['/contracts-and-compliance/', 'Contracts and compliance, quoted'], extra: ['/human-in-the-loop/', 'What owners still approve'], examples: (cmpIndep.length ? cmpIndep : cmp).slice(0, 3) });
   return qs;
 }

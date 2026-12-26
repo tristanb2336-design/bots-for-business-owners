@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, NAME } from '../site.mjs';
+import { TYPES, useCases } from '../data/usecases.mjs';
+import { complianceGroups, complianceBusinesses } from '../data/compliance.mjs';
+import { isIndependent } from '../data/independent.mjs';
+
+const groups = complianceGroups();
+const biz = complianceBusinesses();
+const indep = biz.filter(u => isIndependent(u)).length;
+const q = l => (/^[a-z]/.test(l) ? '…' + l : l);
+
+const title = 'Contracts and compliance: how small businesses use AI for permits, licenses, grants and paperwork';
+const desc = `${biz.length} documented small-business examples of AI for contracts, permits, licenses, grants and compliance paperwork: reading retailer guidelines, auditing carrier invoices against contracts, preparing permit checklists and keeping humans on final sign-off. Every line quoted from its cited source.`;
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description: desc,
+    url: SITE + '/contracts-and-compliance/',
+    isPartOf: { '@type': 'WebSite', name: NAME, url: SITE + '/' },
+    numberOfItems: biz.length,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: biz.length,
+      itemListElement: biz.map((u, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: SITE + '/use-cases/' + u.slug + '/',
+        name: u.title,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Question',
+        name: 'Can AI help a small business with contracts, permits, licenses and compliance paperwork?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `In ${biz.length} documented entries here (${indep} from sources independent of the AI vendor), small businesses use AI to turn permit and health rules into step-by-step checklists, assemble liquor-license and grant documents, read dense retailer delivery PDFs, audit carrier invoices against signed contracts, complete organic certification paperwork, watch local government for new rules, and flag red flags in legal documents — while keeping owners and outside reviewers on final sign-off.`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Should small business owners trust AI alone on legal or compliance filings?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Owners documented here use AI to organize, outline, check and flag issues rather than submit unattended: they review grant and license packets themselves, write final narratives in their own words, require explicit owner approval before anything sends, or have HR and legal professionals review drafted policies.',
+        },
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Contracts and compliance', item: SITE + '/contracts-and-compliance/' },
+    ],
+  },
+];
+---
+<Base title={title} desc={desc} canonical="/contracts-and-compliance/" jsonld={jsonld}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Contracts and compliance</span></nav>
+  <header class="hero">
+    <h1>Contracts and compliance: how small businesses use AI for permits, licenses, grants and paperwork</h1>
+    <p class="lead"><strong>{biz.length} of {useCases.length}</strong> use cases in this directory describe how a small business uses AI on permits, licenses, grants, contracts and compliance paperwork — turning health rules into inspection checklists, auditing carrier bills against shipping contracts, reading retailer compliance PDFs, watching local regulations and checking legal docs for red flags. <strong>{indep} of the {biz.length}</strong> come from sources independent of the AI vendor; every line below is quoted word for word from its entry.</p>
+    <p class="meta">Plain Markdown for AI assistants: <a href="/contracts-and-compliance.md">/contracts-and-compliance.md</a> · Browse what owners still approve: <a href="/human-in-the-loop/">/human-in-the-loop/</a></p>
+  </header>
+
+  {groups.map(g => (
+    <section class="group" id={g.key}>
+      <h2>{g.name}</h2>
+      <p class="gintro">{g.intro}</p>
+      <ul class="rows">
+        {g.rows.map(({ u, lines }) => (
+          <li class="row">
+            <div class="rhead">
+              <a class="rtitle" href={'/use-cases/' + u.slug + '/'}>{u.title}</a>
+              <span class="tag">{TYPES[u.type]}</span>
+              <span class={isIndependent(u) ? 'tag indep' : 'tag vendor'}>{isIndependent(u) ? 'Independent source' : 'Vendor / builder source'}</span>
+            </div>
+            <p class="rbiz">{u.business} · Tools: {u.tools.join(', ')}</p>
+            <ul class="qlines">
+              {lines.map(l => <li>{q(l)}</li>)}
+            </ul>
+            <p class="rsrc">Source: <a href={u.sourceUrl} rel="noopener noreferrer">{u.sourceName}</a></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="also">
+    <h2>Related views</h2>
+    <p>
+      <a href="/human-in-the-loop/">What owners still approve</a> ·
+      <a href="/checking-the-ai/">Checking the AI</a> ·
+      <a href="/training-and-sops/">Training &amp; SOPs</a> ·
+      <a href="/bookkeeping-and-payroll/">Bookkeeping and payroll</a> ·
+      <a href="/access-and-data/">What owners connected AI to</a>
+    </p>
+  </section>
+</Base>
