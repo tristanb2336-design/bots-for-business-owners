@@ -4320,5 +4320,98 @@ export const useCases = [
     ],
     sourceName: 'Toast Newsroom, "Toast Expands Toast IQ from Smart Features to Smart AI Assistant" (October 29, 2025; vendor-published announcement, not an independent source); checked December 26, 2026',
     sourceUrl: 'https://pos.toasttab.com/news/toast-expands-toast-iq-smart-ai-assistant'
-  }
+  },
+  {
+    slug: 'teen-skincare-brand-chatgpt-explains-analytics-dashboards-platform-onboarding-noori',
+    added: '2026-12-27',
+    title: 'A solo teen skincare founder uploads screenshots of analytics dashboards and platform onboarding questions so ChatGPT can explain them',
+    business: 'Noori (teen skincare brand; solo founder Amber Chaudhry; location not stated in the source)',
+    type: 'shops',
+    job: 'Uploads screenshots of analytics dashboards or tech platform onboarding questions and asks ChatGPT to explain what she is looking at, which she says is quicker than researching it on her own while learning Shopify, Amazon\'s seller platform, Meta ads, Google ads and analytics dashboards as a solopreneur.',
+    story: 'Amber Chaudhry, founder of teen skincare brand Noori, is a pharmacist by training and deeply familiar with product formulation, but running a consumer brand solo meant she also had to learn Shopify, Amazon\'s seller platform, Meta ads, Google ads, complex analytics dashboards and more. "It was a lot of learning curves over and over — and AI guided me," Chaudhry said. She\'ll upload screenshots of analytics dashboards or tech platform onboarding questions and ask ChatGPT to explain what she\'s looking at. It\'s quicker than trying to research it on her own. "As a solopreneur, it\'s very fulfilling — I almost feel like I can do anything," she added. The article gives no cost, setup time or sales figures for Noori. Source: Business Insider (independent of the AI vendors).',
+    results: [
+      'Uses ChatGPT to explain screenshots of analytics dashboards and tech platform onboarding questions, which she says is quicker than trying to research it on her own (per Business Insider).',
+      'Learned Shopify, Amazon\'s seller platform, Meta ads, Google ads and complex analytics dashboards as a solopreneur, and she says "It was a lot of learning curves over and over — and AI guided me,"',
+      'The article gives no cost, setup time or sales figures for Noori.'
+    ],
+    tools: ['ChatGPT (OpenAI)'],
+    cost: {
+      value: 'ChatGPT lists at $0/month (Free), $8/month (Go), $20/month (Plus) and from $100/month (Pro) — public list prices.',
+      basis: 'list-price',
+      note: 'OpenAI ChatGPT public list prices checked December 27, 2026. Not what Noori paid; the Business Insider article does not state which plan Chaudhry uses.',
+      url: 'https://chatgpt.com/pricing/'
+    },
+    setupTime: null,
+    start: [
+      'When a dashboard or a new platform\'s onboarding screen confuses you, take a screenshot and ask an AI assistant to explain what you are looking at before spending hours researching it.',
+      'Ask follow-up questions about the specific numbers on your own analytics screen rather than generic how-to questions.',
+      'Treat the explanation as a guide and check important settings (ads, listings, payments) in the platform itself before changing them.'
+    ],
+    sourceName: 'Business Insider, "AI Gives These Small Business Owners an Edge in the CPG Industry" (by Erin Greenawald, February 3, 2026; part of BI\'s The AI-Powered Solopreneur series, independent of the AI vendors); checked December 27, 2026',
+    sourceUrl: 'https://www.businessinsider.com/ai-gives-small-business-owners-edge-cpg-industry-2026-2'
+  },
+  {
+    slug: 'plumbing-company-broccoli-ai-appointment-reminders-inbound-calls-answering-service-armstrong-plumbing',
+    added: '2026-12-27',
+    title: 'A Sacramento plumbing company replaced a $5,000-a-month answering service with Broccoli AI, which had inbound calls running in 10 days',
+    business: 'Armstrong Plumbing (Marcelle Flowers, Sacramento, California)',
+    type: 'trades',
+    job: 'Uses Broccoli AI agents, which answer inbound calls and book jobs into the scheduling software the contractor already uses, follow up on open estimates and renew service memberships; Armstrong first used an automated appointment-reminder call, then moved inbound calls to the AI instead of a paid answering service.',
+    story: 'In June 2024, Marcelle Flowers, then CEO of Armstrong Plumbing in Sacramento, gave five minutes to AJ Jain and Aditya Ketkar, two engineers whose energy startup had just fizzled and who had spent that spring walking into about 140 contractors\' shops across Northern California. She was "really opposed to AI," she told Fortune, fearing it would take her people and "take all the jobs." They played her a recording of their one product, an automated call reminding customers of upcoming appointments; Flowers had just lost the employee who made those calls for her shop and hadn\'t replaced her. "That hooks me," she said. Within two days, Flowers recalled, Jain and Ketkar had loaded the reminder bot with her scripts. But her real pain was the answering service: she was paying $5,000 a month for one that booked jobs into her software 33% of the time, and asked whether the founders could do for inbound calls what they\'d done for outbound. "We had that in 10 days," she said. For about three months, Jain said, the founders stopped writing code in San Francisco and began doing it from Flowers\' shop in Sacramento while she explained how a contracting business worked. She became their first customer, then an adviser, then COO (Broccoli\'s site now lists her as Chief Industry Officer). Fortune describes Broccoli\'s AI agents as answering inbound calls, booking jobs directly into the scheduling software the contractor already uses, following up on open estimates and renewing service memberships. Jain acknowledged limits: the AI is "maybe good at like 80% of the tasks," with the other 20% needing human judgment, and emergencies such as a flooding basement or a fire go to people in the contractor\'s office. Source: Fortune (independent of the AI vendor).',
+    results: [
+      'Replaced an answering service that cost $5,000 a month and booked jobs into her software 33% of the time (Flowers, per Fortune).',
+      'The founders loaded the appointment-reminder bot with her scripts within two days, and had the inbound-call AI running in 10 days (Flowers, per Fortune).',
+      'Broccoli cofounder AJ Jain says the AI is "maybe good at like 80% of the tasks," with emergencies such as a flooding basement or a fire going to people in the contractor\'s office.'
+    ],
+    tools: ['Broccoli AI (inbound call agents and automated appointment-reminder calls)'],
+    cost: null,
+    setupTime: {
+      value: 'Appointment-reminder bot loaded with her scripts within two days; inbound-call AI running in 10 days.',
+      basis: 'source',
+      note: 'As recalled by Marcelle Flowers in Fortune (October 28, 2026).',
+      url: null
+    },
+    start: [
+      'Start with one repetitive phone task, such as appointment-reminder calls, before moving inbound calls to an AI agent.',
+      'Compare any AI phone agent against what your current answering service costs and how often it actually books jobs into your software.',
+      'Give the AI your own scripts and explain how your trade works, and keep emergencies such as flooding routed to a person.'
+    ],
+    sourceName: 'Fortune, "Meet the Baby Boomer whose life changed when 2 Gen Z AI founders walked into her plumbing business. She became their first COO" (by Nick Lichtenberg, October 28, 2026; independent business journalism); checked December 27, 2026',
+    sourceUrl: 'https://fortune.com/2026/10/28/broccoli-ai-funding-khosla-ventures-marcelle-flowers-plumbing-gen-z-founders/'
+  },
+  {
+    slug: 'portable-sink-manufacturer-claude-contracts-health-codes-rental-website-monsam',
+    added: '2026-12-27',
+    title: 'A family portable-sink manufacturer in Antioch, California uses Claude as "joint general counsel" on contracts, to check health codes and to prototype a rental website',
+    business: 'Monsam (Ray and Dana Chery, co-CEOs, Antioch, California)',
+    type: 'makers',
+    job: 'Uses Claude to pull relevant information from 26 years of inherited business records, to digest contracts with large food-service and hospitality companies and draft responses to particular clauses, to work through municipal health-code rules for customers, to map specifications for code-compliant custom designs, and to prototype a new rental website.',
+    story: 'In 2024, Ray and Dana Chery left their corporate careers to acquire Monsam, an Antioch, California company that had spent 26 years designing and building customizable portable sinks that deliver running water in spaces without plumbing; two years later they run it as co-CEOs, with customers including school districts, stadiums, childcare centers and hospitals. Claude has become part of nearly every job they do, from negotiating contracts with national companies to confirming local health codes for customers. The founders handed down 26 years of records spread across different computers and cloud systems, and Dana uses Claude to pull what\'s relevant from an archive organized by year and inform decision making. Ray calls Claude his "joint general counsel": this year Monsam has executed agreements with some of the largest food-service and hospitality companies in the country, and Ray uses Claude to help digest the documents and draft responses to particular clauses. Every municipality writes its own health codes, often running 30 to 50 pages; when a customer opening a childcare center in California asked about an installation, Dana used Claude to work through the state\'s rules, which require at least one sink for every 15 children. Last year Monsam built custom units for an outdoor space at a Southern California museum, and Ray says Claude helped with designs that mapped where every specification sat so the units would be up to code; the project was approved. The company\'s old rental website meant answering the same questions by email over and over, so Dana used Claude to design and build a working prototype of a new site in an afternoon or two, complete with a contact form she can click through. "Something like that would have cost thousands of dollars," she says. The Cherys kept a phone that is always answered by a person: "You\'re going to get a human every time you call our company," Dana says.',
+    results: [
+      'Ray uses Claude to help digest contract paperwork with some of the largest food-service and hospitality companies in the country and draft responses to particular clauses (per Anthropic\'s customer story; vendor-published, not an independent source).',
+      'Used Claude to work through California childcare health-code rules (at least one sink for every 15 children) and to map specifications so custom museum units would be up to code; the museum project was approved.',
+      'Dana built a working prototype of a new rental website, with a clickable contact form, in an afternoon or two; "Something like that would have cost thousands of dollars," she says.'
+    ],
+    tools: ['Claude (Anthropic)'],
+    cost: {
+      value: 'Claude lists at $0 (Free), $20/month billed monthly or $17/month billed annually ($200/year) for Pro, and $100/month for Max — public list prices.',
+      basis: 'list-price',
+      note: 'Anthropic Claude public list prices checked December 27, 2026. Not what Monsam paid; the customer story does not state which Claude plan Monsam uses.',
+      url: 'https://claude.com/pricing'
+    },
+    setupTime: {
+      value: 'Working prototype of a new rental website, with a contact form, designed and built in an afternoon or two.',
+      basis: 'source',
+      note: 'As stated by Dana Chery in Anthropic\'s customer story; applies to the website prototype only.',
+      url: null
+    },
+    start: [
+      'If you inherited old records, organize them (for example by year) and ask an AI assistant to pull out what matters for a specific decision.',
+      'Use an AI assistant to summarize long contracts and draft questions or responses to particular clauses, then have a lawyer or you review the final wording.',
+      'When customers ask about local rules, use AI to work through the relevant code, and confirm requirements with the local inspector before shipping.',
+      'Prototype a simple website or contact form with AI before paying for a full build.'
+    ],
+    sourceName: 'Claude by Anthropic customer story, "How a family shop builds portable sinks by hand and its business with Claude" (Monsam, November 20, 2026; vendor-published customer story, not an independent source); checked December 27, 2026',
+    sourceUrl: 'https://claude.com/customers/monsam'
+  },
 ];

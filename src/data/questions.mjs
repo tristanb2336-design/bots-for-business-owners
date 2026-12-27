@@ -36,6 +36,7 @@ import { phoneGroups, phoneBusinesses } from './phone.mjs';
 import { supportGroups, supportBusinesses } from './support.mjs';
 import { sopsGroups, sopsBusinesses } from './sops.mjs';
 import { complianceGroups, complianceBusinesses } from './compliance.mjs';
+import { websiteGroups, websiteBusinesses } from './websites.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -217,5 +218,10 @@ export function questions(){
   qs.push({ key: 'can-ai-help-with-contracts-permits-and-compliance', q: 'Can AI help a small business with contracts, permits, licenses and compliance paperwork?',
     a: `${cmp.length} entries here describe how small businesses use AI on contracts, permits and compliance paperwork: ${cmpN('permits-licenses-and-grants')} navigate permits, licenses or grant applications; ${cmpN('contracts-and-invoice-audits')} flag red flags in legal docs, check legal rules or audit carrier bills against signed contracts; ${cmpN('regulations-and-retailer-compliance')} read retailer delivery PDFs, complete organic paperwork, draft state-required procedures or watch local rules; and ${cmpN('human-review-and-sign-off')} keep owners and outside reviewers on final sign-off. ${plural(cmpIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
     hub: ['/contracts-and-compliance/', 'Contracts and compliance, quoted'], extra: ['/human-in-the-loop/', 'What owners still approve'], examples: (cmpIndep.length ? cmpIndep : cmp).slice(0, 3) });
+  const web = websiteBusinesses(), webIndep = web.filter(u => isIndependent(u)), webG = websiteGroups();
+  const webN = k => webG.find(g => g.key === k)?.rows.length || 0;
+  qs.push({ key: 'can-ai-build-or-update-my-website-or-online-store', q: 'Can AI build or update my small business website or online store?',
+    a: `${web.length} entries here describe how small businesses use AI on their websites and online stores: ${webN('building-and-rebuilding-websites')} built, rebuilt or redesigned their business website; ${webN('online-stores-and-store-fixes')} built, rebuilt or fixed an online store or its pages; ${webN('prototypes-site-features-and-ai-search')} prototyped a new site, added site features or made a site readable to AI assistants; and ${webN('checking-and-finishing-with-people')} had a developer, staff or the owner check or finish the AI's website work. ${plural(webIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
+    hub: ['/websites-and-online-stores/', 'Websites and online stores, quoted'], extra: ['/built-their-own/', 'Built their own tools'], examples: (webIndep.length ? webIndep : web).slice(0, 3) });
   return qs;
 }

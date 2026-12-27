@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, NAME } from '../site.mjs';
+import { TYPES, useCases } from '../data/usecases.mjs';
+import { websiteGroups, websiteBusinesses } from '../data/websites.mjs';
+import { isIndependent } from '../data/independent.mjs';
+
+const groups = websiteGroups();
+const biz = websiteBusinesses();
+const indep = biz.filter(u => isIndependent(u)).length;
+const q = l => (/^[a-z]/.test(l) ? '…' + l : l);
+
+const title = 'Websites and online stores: how small businesses use AI to build, rebuild and fix their websites';
+const desc = `${biz.length} documented small-business examples of AI for business websites and online stores: building or rebuilding a website, building and fixing a Shopify store, prototyping a new site, adding site features and keeping people checking changes before they go live. Every line quoted from its cited source.`;
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description: desc,
+    url: SITE + '/websites-and-online-stores/',
+    isPartOf: { '@type': 'WebSite', name: NAME, url: SITE + '/' },
+    numberOfItems: biz.length,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: biz.length,
+      itemListElement: biz.map((u, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: SITE + '/use-cases/' + u.slug + '/',
+        name: u.title,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Question',
+        name: 'Can AI build or update my small business website or online store?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `In ${biz.length} documented entries here (${indep} from sources independent of the AI vendor), small businesses use AI to build, rebuild or redesign their business website, build and manage a Shopify store, rebuild a neglected online store, fix store code and product pages, prototype a new site, add features such as booking quizzes and trackers, and make a site readable to AI assistants — while developers, staff and owners still check changes before they go live.`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Should a small business put an AI-built website live without checking it?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Not without a check. Entries here describe a website first built in Claude and then recreated by a developer, a connector tested on a copy of the site and then checked again by staff on the live site, a team member who checks before anything new goes on the site, and an owner who reviews and adjusts the AI agent\'s work and approves changes.',
+        },
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Websites and online stores', item: SITE + '/websites-and-online-stores/' },
+    ],
+  },
+];
+---
+<Base title={title} desc={desc} canonical="/websites-and-online-stores/" jsonld={jsonld}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Websites and online stores</span></nav>
+  <header class="hero">
+    <h1>Websites and online stores: how small businesses use AI to build, rebuild and fix their websites</h1>
+    <p class="lead"><strong>{biz.length} of {useCases.length}</strong> use cases in this directory describe how a small business uses AI on its website or online store — building or rebuilding the site, building and fixing a Shopify store, prototyping a new site, adding pages and features, and making the site readable to AI assistants. <strong>{indep} of the {biz.length}</strong> come from sources independent of the AI vendor; every line below is quoted word for word from its entry.</p>
+    <p class="meta">Plain Markdown for AI assistants: <a href="/websites-and-online-stores.md">/websites-and-online-stores.md</a> · Browse owners who built their own tools: <a href="/built-their-own/">/built-their-own/</a></p>
+  </header>
+
+  {groups.map(g => (
+    <section class="group" id={g.key}>
+      <h2>{g.name}</h2>
+      <p class="gintro">{g.intro}</p>
+      <ul class="rows">
+        {g.rows.map(({ u, lines }) => (
+          <li class="row">
+            <div class="rhead">
+              <a class="rtitle" href={'/use-cases/' + u.slug + '/'}>{u.title}</a>
+              <span class="tag">{TYPES[u.type]}</span>
+              <span class={isIndependent(u) ? 'tag indep' : 'tag vendor'}>{isIndependent(u) ? 'Independent source' : 'Vendor / builder source'}</span>
+            </div>
+            <p class="rbiz">{u.business} · Tools: {u.tools.join(', ')}</p>
+            <ul class="qlines">
+              {lines.map(l => <li>{q(l)}</li>)}
+            </ul>
+            <p class="rsrc">Source: <a href={u.sourceUrl} rel="noopener noreferrer">{u.sourceName}</a></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="also">
+    <h2>Related views</h2>
+    <p>
+      <a href="/built-their-own/">Built their own tools</a> ·
+      <a href="/checking-the-ai/">Checking the AI</a> ·
+      <a href="/finding-customers/">Finding customers</a> ·
+      <a href="/contracts-and-compliance/">Contracts &amp; compliance</a> ·
+      <a href="/access-and-data/">What owners connected AI to</a>
+    </p>
+  </section>
+</Base>
