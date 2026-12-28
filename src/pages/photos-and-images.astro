@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, NAME } from '../site.mjs';
+import { TYPES, useCases } from '../data/usecases.mjs';
+import { photoGroups, photoBusinesses } from '../data/photos.mjs';
+import { isIndependent } from '../data/independent.mjs';
+
+const groups = photoGroups();
+const biz = photoBusinesses();
+const indep = biz.filter(u => isIndependent(u)).length;
+const q = l => (/^[a-z]/.test(l) ? '…' + l : l);
+
+const title = 'Photos and images: how small businesses use AI to read photos, make product images and stage listings';
+const desc = `${biz.length} documented small-business examples of AI for photos and images: reading photos to diagnose problems, estimate jobs and count stock, turning photos of paperwork and receipts into lists and records, making product photos, posters, mock-ups and staged listing photos, and where AI photos failed or drew backlash. Every line quoted from its cited source.`;
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description: desc,
+    url: SITE + '/photos-and-images/',
+    isPartOf: { '@type': 'WebSite', name: NAME, url: SITE + '/' },
+    numberOfItems: biz.length,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: biz.length,
+      itemListElement: biz.map((u, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: SITE + '/use-cases/' + u.slug + '/',
+        name: u.title,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Question',
+        name: 'Can AI help my small business with photos and images?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `In ${biz.length} documented entries here (${indep} from sources independent of the AI vendor), small businesses use AI to read photos of crops, equipment, kitchens, roofs and stock to diagnose problems, estimate jobs and count inventory, turn photos of paper inventory sheets, receipts, timecards and old quotes into lists and records, make or clean up product photos, posters, event images and mock-ups, and stage rental listing photos — while some owners report AI photos that failed or drew customer backlash.`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Do customers mind AI-generated photos of a small business\'s food or products?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Some do. Entries here describe AI product photos that failed because multi-pack layouts did not stay the same across flavors, local customers objecting to ChatGPT-made food images in a grocery store\'s Facebook ads (one regular said she hasn\'t been back), a food truck owner who keeps AI out of creative work after backlash to an AI-made photo, a chef who has a friend photograph every dish, and a donut shop whose graphics are built from photos of the real food to avoid misleading customers.',
+        },
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Photos and images', item: SITE + '/photos-and-images/' },
+    ],
+  },
+];
+---
+<Base title={title} desc={desc} canonical="/photos-and-images/" jsonld={jsonld}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Photos and images</span></nav>
+  <header class="hero">
+    <h1>Photos and images: how small businesses use AI to read photos, make product images and stage listings</h1>
+    <p class="lead"><strong>{biz.length} of {useCases.length}</strong> use cases in this directory describe how a small business uses AI with photos and images — reading photos to diagnose problems, estimate jobs and count stock, turning photos of paperwork, receipts and merchandise into lists and records, making or cleaning up product photos, posters, event images and mock-ups, and staging listing photos. <strong>{indep} of the {biz.length}</strong> come from sources independent of the AI vendor; every line below is quoted word for word from its entry.</p>
+    <p class="meta">Plain Markdown for AI assistants: <a href="/photos-and-images.md">/photos-and-images.md</a> · Browse marketing uses: <a href="/finding-customers/">/finding-customers/</a></p>
+  </header>
+
+  {groups.map(g => (
+    <section class="group" id={g.key}>
+      <h2>{g.name}</h2>
+      <p class="gintro">{g.intro}</p>
+      <ul class="rows">
+        {g.rows.map(({ u, lines }) => (
+          <li class="row">
+            <div class="rhead">
+              <a class="rtitle" href={'/use-cases/' + u.slug + '/'}>{u.title}</a>
+              <span class="tag">{TYPES[u.type]}</span>
+              <span class={isIndependent(u) ? 'tag indep' : 'tag vendor'}>{isIndependent(u) ? 'Independent source' : 'Vendor / builder source'}</span>
+            </div>
+            <p class="rbiz">{u.business} · Tools: {u.tools.join(', ')}</p>
+            <ul class="qlines">
+              {lines.map(l => <li>{q(l)}</li>)}
+            </ul>
+            <p class="rsrc">Source: <a href={u.sourceUrl} rel="noopener noreferrer">{u.sourceName}</a></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="also">
+    <h2>Related views</h2>
+    <p>
+      <a href="/finding-customers/">Finding customers</a> ·
+      <a href="/inventory-and-suppliers/">Inventory &amp; suppliers</a> ·
+      <a href="/quotes-and-estimates/">Quotes &amp; estimates</a> ·
+      <a href="/customer-reactions/">How customers reacted</a> ·
+      <a href="/websites-and-online-stores/">Websites &amp; online stores</a>
+    </p>
+  </section>
+</Base>

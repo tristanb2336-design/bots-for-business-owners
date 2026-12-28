@@ -4414,4 +4414,96 @@ export const useCases = [
     sourceName: 'Claude by Anthropic customer story, "How a family shop builds portable sinks by hand and its business with Claude" (Monsam, November 20, 2026; vendor-published customer story, not an independent source); checked December 27, 2026',
     sourceUrl: 'https://claude.com/customers/monsam'
   },
+  {
+    slug: 'drive-thru-coffee-shop-chatgpt-promotional-flyers-30-seconds-brew-crew',
+    added: '2026-12-28',
+    title: 'A drive-thru coffee shop owner in Riverside, Wyoming has ChatGPT make promotional flyers in 30 seconds so the time goes back to her family',
+    business: 'Brew Crew (Stacey Lee Barkhurst and husband Byron, Riverside, Wyoming)',
+    type: 'food',
+    job: 'Uses ChatGPT to make promotional flyers, posters and social media posts for the coffee shop, which she says takes 30 seconds instead of agonizing over fonts and graphic design.',
+    story: 'Stacey Lee Barkhurst and her husband Byron own and operate Brew Crew, the only drive-thru coffee shop in Riverside, Wyoming. At 3 a.m., before the morning rush hits, the last thing on her checklist is spending an hour agonizing over fonts and graphic design. Barkhurst runs three businesses while raising a family and says she lets ChatGPT\'s artificial intelligence whip up promotional flyers for her in 30 seconds flat. "I\'d rather spend 30 seconds and make some poster with AI and give back that time to my family, because otherwise you\'re bringing work home," she told Cowboy State Daily. "I won\'t be apologetic for it." The article reports that using AI for ads has become a flashpoint over "AI slop," with some customers even threatening boycotts of places that use it. Barkhurst answered: "If you don\'t like it, you don\'t have to use my coffee shop," and "I would rather use AI and give more time back to either the coffee shop, my skincare business or, most importantly, my family." The article gives no cost or sales figures for Brew Crew. Source: Cowboy State Daily (independent of the AI vendors).',
+    results: [
+      'Has ChatGPT make promotional flyers in 30 seconds flat, instead of spending an hour agonizing over fonts and graphic design (per Cowboy State Daily).',
+      '"I\'d rather spend 30 seconds and make some poster with AI and give back that time to my family, because otherwise you\'re bringing work home," Barkhurst said.',
+      'The article reports customer backlash over AI-made ads, including boycott threats; Barkhurst said "If you don\'t like it, you don\'t have to use my coffee shop,"',
+    ],
+    tools: ['ChatGPT (OpenAI)'],
+    cost: {
+      value: 'ChatGPT lists at $0/month (Free), $8/month (Go), $20/month (Plus) and from $100/month (Pro) — public list prices.',
+      basis: 'list-price',
+      note: 'OpenAI ChatGPT public list prices checked December 28, 2026. Not what Brew Crew paid; the Cowboy State Daily article does not state which plan Barkhurst uses.',
+      url: 'https://chatgpt.com/pricing/'
+    },
+    setupTime: null,
+    start: [
+      'If flyers and posters eat into your evenings, try having an AI assistant draft a promotional flyer and time how long it takes.',
+      'Check every AI-made flyer for clutter, typos and details that do not match your real product before posting it.',
+      'Expect some customers to object to AI-made ads, and decide in advance how you will respond.'
+    ],
+    sourceName: 'Cowboy State Daily, "Wyoming Small Business Owners Defend Using AI To Make Ads After Catching Grief" (by Renée Jean, December 23, 2026; independent local news); checked December 28, 2026',
+    sourceUrl: 'https://cowboystatedaily.com/2026/12/23/wyoming-small-business-owners-defend-using-ai-to-make-ads-after-catching-grief/'
+  },
+  {
+    slug: 'rotisserie-cafe-claude-brunch-kitchen-layout-manager-coaching-translation-shy-bird',
+    added: '2026-12-28',
+    title: 'A three-location Boston rotisserie cafe owner used Claude to find why Sunday brunch was slow, and built manager coaching and shift-log tools with it',
+    business: 'Shy Bird (owner Eli Feldman, three locations around Boston, Massachusetts)',
+    type: 'food',
+    job: 'Uses Claude to analyze kitchen photos, sales data and staff notes to find why brunch service was slow, gives every manager access to Claude with coaching tools grounded in the company\'s values, has staff translate between English, Spanish and Portuguese, and built tools including Colette, which keeps shift logs, messages and daily decisions in one place.',
+    story: 'Eli Feldman opened Shy Bird, a rotisserie cafe with three locations around Boston, five months before the pandemic. He had never written code, but with Claude he has built several tools to help run the business, including one that lets new managers practice the hardest calls before they have to make them for real. The first problem he took to Claude was brunch: on Sunday mornings at the Fenway location, food was slow to leave the kitchen, and on a bad day a family could wait upwards of 30 minutes for their breakfast. He photographed the kitchen, pulled sales data, and wrote notes on where the cooks stood during a rush and what they reached for, then gave it all to Claude, along with feedback from his team, and asked why brunch was slow. Claude came back with a list: the avocado puree that nearly every order needed sat out of the line cooks\' reach, while overnight oats, ordered far less often, sat right in front of them; two parts of the most common orders were plated at opposite ends of the kitchen; and a station one cook was using had room for two. "It\'s common sense in a lot of ways, but synthesizing all of that in the pressure of a restaurant environment in a pregame before a Red Sox series is just not possible," Eli says. He started moving things that same week, working through each change with his team. Food came off the line faster, servers turned more tables, and tips went up. Eli created an internal philosophy around Claude he calls BITE: Bring It To Everything. Every manager at Shy Bird has access to Claude and the freedom to experiment. He built coaching tools grounded in the company\'s own values, so a manager handling a hard conversation at 9pm has somewhere to turn. Staff use Claude to translate between English, Spanish and Portuguese, so a schedule change reaches everyone in the language they\'re most at home in. He also used Claude to build Colette, a tool that keeps a restaurant\'s shift logs, messages, and daily decisions in one place. The story gives no cost or setup time for Shy Bird.',
+    results: [
+      'Gave Claude kitchen photos, sales data, notes on where cooks stood and what they reached for, and team feedback; Claude listed layout problems such as the avocado puree sitting out of the line cooks\' reach (per Anthropic\'s customer story; vendor-published, not an independent source).',
+      'After he started moving things that same week with his team, food came off the line faster, servers turned more tables, and tips went up.',
+      'Every manager has access to Claude; staff use it to translate between English, Spanish and Portuguese, and Eli built Colette, a tool that keeps shift logs, messages and daily decisions in one place.'
+    ],
+    tools: ['Claude (Anthropic)'],
+    cost: {
+      value: 'Claude lists at $0 (Free), $20/month billed monthly or $17/month billed annually ($200/year) for Pro, $100/month for Max and $200/month for Ultra — public list prices.',
+      basis: 'list-price',
+      note: 'Anthropic Claude public list prices checked December 28, 2026. Not what Shy Bird paid; the customer story does not state which Claude plan Shy Bird uses.',
+      url: 'https://claude.com/pricing'
+    },
+    setupTime: null,
+    start: [
+      'If service is slow at a busy time, photograph the kitchen or workspace, pull sales data and note where staff stand and what they reach for, then ask an AI assistant to look for bottlenecks.',
+      'Work through suggested changes with your team rather than rearranging everything at once.',
+      'If staff speak different languages, use AI to translate schedule changes and notices into the language each person is most at home in.'
+    ],
+    sourceName: 'Claude by Anthropic customer story, "How Shy Bird uses Claude to pay people what they deserve" (November 20, 2026; vendor-published customer story, not an independent source); checked December 28, 2026',
+    sourceUrl: 'https://claude.com/customers/shy-bird'
+  },
+  {
+    slug: 'family-seafood-processor-claude-food-safety-data-brand-voice-file-bama-sea-products',
+    added: '2026-12-28',
+    title: 'A family seafood processor in St. Petersburg, Florida used Claude to analyze twenty years of food-safety data and built a company reference file for customer reports',
+    business: 'Bama Sea Products (CEO Michael Stephens, St. Petersburg, Florida; about a hundred employees)',
+    type: 'makers',
+    job: 'Uses Claude to analyze twenty years of batch-level food-safety and quality data by supplier, product and time of year, to build its own programs and rebuild operations software without developers on the team, and to draft customer reports and presentations guided by a team-wide file of the company\'s history and values.',
+    story: 'Bama Sea Products started in 1977, when John Stephens took two of his father\'s shrimp boats and built a business around them in Bayou La Batre, Alabama. Today it operates with about a hundred employees out of St. Petersburg, Florida, supplying fish to grocery retailers, home-delivery services, and some of the largest food distributors in the country. Since April, Bama\'s leadership team has been using Claude to build its own programs, from a tool that analyzes food-safety data to a team-wide reference file that guides the company\'s sales, marketing, and communications. Unlike the software suites he\'d previously passed on, it didn\'t require a big investment or steep learning curve before it was useful. By the end of that first weekend, the team was already building with Claude. For two decades the company has recorded food-safety and quality data on every batch it processes, down to how each load of seafood tastes and smells, and most of it had only ever been pulled out for audits. Bama\'s team gave Claude twenty years of data at once and asked where problems had come from, sorted by supplier, product, and time of year. The job took Claude eighteen hours. What came back was a plan for each supplier, showing where Bama could raise quality and lower the risk of a recall. According to Michael, only five companies in the United States and twenty in the world do exactly what Bama does, so there isn\'t demand for software companies to build programs tailored to its work; instead, Bama is writing its own tools and rebuilding the software that runs its operations, despite no one on the team being a developer. Bama\'s team used to spend their days building spreadsheets and checking them for a mistyped cell or a formula dragged wrong across tabs; now they spend that time reading the numbers and deciding what to do about them. Michael spent several hours dictating the company\'s history and values and worked it all into a single file that everyone at Bama draws from when they use Claude. Now when anyone on the team asks Claude to draft a report or presentation for a customer, that file shapes what comes back. The story gives no cost figures for Bama.',
+    results: [
+      'Gave Claude twenty years of batch food-safety and quality data; the job took Claude eighteen hours and returned a plan for each supplier showing where Bama could raise quality and lower the risk of a recall (per Anthropic\'s customer story; vendor-published, not an independent source).',
+      'By the end of the first weekend the leadership team sat down with Claude, the team was already building with it.',
+      'Michael dictated the company\'s history and values into a single file that shapes customer reports and presentations drafted with Claude.'
+    ],
+    tools: ['Claude (Anthropic)'],
+    cost: {
+      value: 'Claude lists at $0 (Free), $20/month billed monthly or $17/month billed annually ($200/year) for Pro, $100/month for Max and $200/month for Ultra — public list prices.',
+      basis: 'list-price',
+      note: 'Anthropic Claude public list prices checked December 28, 2026. Not what Bama Sea Products paid; the customer story does not state which Claude plan Bama uses.',
+      url: 'https://claude.com/pricing'
+    },
+    setupTime: {
+      value: 'By the end of that first weekend, the team was already building with Claude.',
+      basis: 'source',
+      note: 'As stated in Anthropic\'s customer story (November 20, 2026).',
+      url: null
+    },
+    start: [
+      'Gather records you already keep, such as quality checks or batch logs, and ask an AI assistant to look for patterns by supplier, product and time of year.',
+      'Write down your company\'s history, values and voice in one file and give it to the AI so drafts of customer reports sound like your business.',
+      'Check AI-built spreadsheets and analyses yourself before acting on them.'
+    ],
+    sourceName: 'Claude by Anthropic customer story, "Bama Sea Products: How a family seafood business uses Claude" (November 20, 2026; vendor-published customer story, not an independent source); checked December 28, 2026',
+    sourceUrl: 'https://claude.com/customers/bama'
+  },
 ];
