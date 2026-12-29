@@ -4506,4 +4506,93 @@ export const useCases = [
     sourceName: 'Claude by Anthropic customer story, "Bama Sea Products: How a family seafood business uses Claude" (November 20, 2026; vendor-published customer story, not an independent source); checked December 28, 2026',
     sourceUrl: 'https://claude.com/customers/bama'
   },
+  {
+    "slug": "solo-cooking-class-chatgpt-menus-ingredient-swaps-meenu-bhasin",
+    "added": "2026-12-29",
+    "title": "A solo cooking-class chef in the Bay Area uses ChatGPT to plan menus around dietary needs and find ingredient swaps",
+    "business": "Meenu Bhasin's cooking company (solo chef, Bay Area, California)",
+    "type": "food",
+    "job": "Uses ChatGPT to build cooking-class menus for groups with different dietary restrictions, preferences and kitchen constraints, to research ingredient swaps, and to draft client emails.",
+    "story": "An hour before a private cooking class, chef and solopreneur Meenu Bhasin got a message: one of the children attending had a severe egg allergy, and two of her planned recipes required eggs. \"They said, if you want to cancel, we understand,\" Bhasin told Business Insider. \"But I'm not going to do that.\" With no staff to help her, she opened ChatGPT, typed in every ingredient she had on hand, and asked it to come up with two simple, egg-free recipes for young children. \"It delivered,\" she said. \"Before ChatGPT, that would have been a lot of stress.\" Bhasin has run her Bay Area cooking company for more than 15 years. Much of her time preparing for classes is spent building menus for a unique combination of dietary restrictions, preferences and kitchen constraints, and she says the process has become more streamlined since she started using ChatGPT about a year and a half earlier. A group might include pescatarians and people who eat gluten free; she also uses ChatGPT to research ingredient swaps, such as alternatives to sesame seeds and soy sauce that keep the salty, spicy and sweet notes essential to an Asian cooking class. The final call is always hers: \"It gives me the legwork, and then I have to go in, use those ingredients, and make sure it actually tastes good.\" She also uses AI to work through client requests and draft difficult messages in a diplomatic tone. When five parents asked her to change an already-advertised summer camp menu, ChatGPT asked her about her goal, and she revisited her reasons for the planned theme and decided not to alter the menu. \"AI enhances what I do; it can never replace chefs,\" she said. The article gives no cost or setup time for Bhasin. Source: Business Insider (independent of the AI vendors).",
+    "results": [
+      "Got two simple, egg-free recipes for young children from the ingredients she had on hand, an hour before a private cooking class (per Business Insider).",
+      "Planning menus for groups with different dietary restrictions, preferences and kitchen constraints has become more streamlined, she says.",
+      "Cooks and tastes the suggested dishes herself before using them; when parents asked to change a summer camp menu, she used ChatGPT to think it through and decided to keep the menu."
+    ],
+    "tools": [
+      "ChatGPT (OpenAI)"
+    ],
+    "cost": {
+      "value": "ChatGPT lists at $0/month (Free), $8/month (Go), $20/month (Plus) and from $100/month (Pro) — public list prices.",
+      "basis": "list-price",
+      "note": "OpenAI ChatGPT public list prices checked December 29, 2026. Not what Meenu Bhasin paid; the Business Insider article does not state which plan she uses.",
+      "url": "https://chatgpt.com/pricing/"
+    },
+    "setupTime": null,
+    "start": [
+      "List the ingredients you have on hand along with the dietary restrictions and who you are cooking for, and ask an AI assistant for a few dish ideas.",
+      "Ask for ingredient swaps by describing the flavor you need to keep.",
+      "Check every ingredient yourself for allergens, then cook and taste the dish before serving or teaching it."
+    ],
+    "sourceName": "Business Insider, \"2 chefs share how generative AI helps them manage menu changes and event logistics on their own\" (by Erin Greenawald, April 29, 2026; independent news); checked December 29, 2026",
+    "sourceUrl": "https://www.businessinsider.com/two-chefs-running-solo-companies-tap-ai-for-operational-help-2026-4"
+  },
+  {
+    "slug": "culinary-educator-claude-scale-workshop-recipes-equipment-lists-nourish-and-gather",
+    "added": "2026-12-29",
+    "title": "A solo culinary educator in Westchester uploads recipes to Claude to scale them for cooking workshops and list the equipment to bring",
+    "business": "Nourish & Gather (Melanie Underwood, culinary educator and chef, Westchester, New York)",
+    "type": "food",
+    "job": "Uploads recipes to Claude with the number of workshop participants, and has it multiply the ingredients and list the equipment she needs to bring; also uses Claude to adapt nutrition program materials for different audiences.",
+    "story": "Melanie Underwood is a Westchester-based culinary educator and chef who runs Nourish & Gather. Business Insider reports that generative AI has been especially useful to her for planning cooking workshops. She'll upload her recipes to Claude, tell it the number of participants, then prompt it to multiply the recipe ingredients and list out which equipment she needs to bring. \"That is so helpful for scalability, because then I'm actually not having to sit and write out all of those things,\" Underwood said, adding that this allows her to focus more on the creative side of her work. She also adapts her standard program materials for different audiences. When she ran her nutrition program for a group of eight men in a corporate setting, she asked Claude to help her reframe the content with a more data-driven lens. Underwood said she always double checks the studies that Claude cites before using them. When an Instagram Reel generated 30 direct messages in a single day, AI helped her plan the framework for the Family Table Reset, a six-month virtual program for parents that has since become a core part of her business. Both she and the other chef interviewed said there are tasks AI cannot do: developing, tasting and teaching delicious recipes. The article gives no cost or setup time for Nourish & Gather. Source: Business Insider (independent of the AI vendors).",
+    "results": [
+      "Claude multiplies her recipe ingredients for the number of workshop participants and lists the equipment she needs to bring (per Business Insider).",
+      "\"That is so helpful for scalability, because then I'm actually not having to sit and write out all of those things,\" Underwood said.",
+      "Always double checks the studies that Claude cites before using them in her nutrition programs."
+    ],
+    "tools": [
+      "Claude (Anthropic)"
+    ],
+    "cost": {
+      "value": "Claude lists at $0 (Free), $20/month billed monthly or $17/month billed annually ($200/year) for Pro, $100/month for Max and $200/month for Ultra — public list prices.",
+      "basis": "list-price",
+      "note": "Anthropic Claude public list prices checked December 29, 2026. Not what Nourish & Gather paid; the Business Insider article does not state which Claude plan Underwood uses.",
+      "url": "https://claude.com/pricing"
+    },
+    "setupTime": null,
+    "start": [
+      "Upload the recipes for your next class or event, give the number of participants, and ask for scaled ingredients and a packing list of equipment.",
+      "Check the scaled quantities yourself before shopping or cooking.",
+      "Verify any studies or facts the AI cites before passing them on to customers or students."
+    ],
+    "sourceName": "Business Insider, \"2 chefs share how generative AI helps them manage menu changes and event logistics on their own\" (by Erin Greenawald, April 29, 2026; independent news); checked December 29, 2026",
+    "sourceUrl": "https://www.businessinsider.com/two-chefs-running-solo-companies-tap-ai-for-operational-help-2026-4"
+  },
+  {
+    "slug": "sandwich-shop-square-ai-sales-repeat-customers-merchandise-salt-hanks",
+    "added": "2026-12-29",
+    "title": "A New York sandwich shop owner asks Square AI which days sell best, who his repeat customers are and which merchandise sells",
+    "business": "Salt Hank's (Henry Laporte, West Village, New York City)",
+    "type": "food",
+    "job": "Types questions about sales, repeat customers, top spenders and merchandise into the Square Dashboard, and asks Square AI how to do tasks in Square, such as deactivating an employee.",
+    "story": "In June 2025, Henry Laporte, the social media star known as Salt Hank, opened his first sandwich shop, Salt Hank's, in the West Village neighborhood of New York City. Its limited menu features a French dip sandwich, fries and a few canned sodas, alongside his cookbook and merchandise. As a new restaurant owner, he often wondered which were his best sales days, and now he can type the question into his dashboard and get an answer. He said Square AI's ability to understand him despite typos is crucial. Laporte had theorized that Thursdays were among his best days because of office lunch orders. Square AI looked at every Thursday since the shop opened and found a positive trend of transactions during Thursday lunch, but to his surprise Fridays were often better sales days than Thursdays. Square AI also listed customers who had made more than three visits and showed his top spenders by transaction amount, making it easy for him to thank them. When he asked which merchandise sold best, hoping it was the cookbook, the answer was the hat, which supported his recent switch to a new hat design. With staff sometimes not showing up or quitting mid-shift, he asked how to deactivate an employee and got the answer right away. \"Look how easy this was. I spent like three hours Googling this. Genuinely, I think this is going to change everything for us,\" Laporte said. Square notes that Salt Hank's was compensated for its time and participation by Square. The case study gives no cost or setup time. Source: Square (vendor-published, not independent).",
+    "results": [
+      "Found that Fridays were often better sales days than Thursdays, contrary to what he had theorized (per Square's case study; vendor-published, not an independent source).",
+      "Listed customers with more than three visits and his top spenders, and showed that hats were his best-selling merchandise.",
+      "Got an immediate answer on how to deactivate an employee after having spent about three hours searching for it."
+    ],
+    "tools": [
+      "Square AI",
+      "Square POS"
+    ],
+    "cost": null,
+    "setupTime": null,
+    "start": [
+      "Write down one question you have about your sales, such as which day of the week sells best, and ask the AI in your point-of-sale system.",
+      "Compare the answer with your own assumptions before changing staffing, prep or stock.",
+      "When you cannot find a setting in your point-of-sale system, ask its built-in assistant how to do that task."
+    ],
+    "sourceName": "Square, \"How Salt Hank's Is Leveraging Square AI To Decode Sales and Customer Trends\" (by Kira Deutch and Deborah Findling, October 8, 2025; vendor-published case study, not an independent source; business compensated by Square); checked December 29, 2026",
+    "sourceUrl": "https://squareup.com/us/en/the-bottom-line/case-studies/salt-hanks"
+  },
 ];

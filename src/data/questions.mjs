@@ -38,6 +38,7 @@ import { sopsGroups, sopsBusinesses } from './sops.mjs';
 import { complianceGroups, complianceBusinesses } from './compliance.mjs';
 import { websiteGroups, websiteBusinesses } from './websites.mjs';
 import { photoGroups, photoBusinesses } from './photos.mjs';
+import { menuGroups, menuBusinesses } from './menus.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -229,5 +230,10 @@ export function questions(){
   qs.push({ key: 'can-ai-help-with-photos-and-images', q: 'Can AI help my small business with photos and images?',
     a: `${pho.length} entries here describe how small businesses use AI with photos and images: ${phoN('reading-photos-to-diagnose-estimate-and-count')} send AI a photo to diagnose a problem, estimate a job or count stock; ${phoN('photos-of-paperwork-receipts-and-stock')} turn photos of paperwork, receipts or merchandise into lists and records; ${phoN('product-photos-posters-mockups-and-staging')} make or clean up product photos, posters, event images and mock-ups or stage listing photos; and ${phoN('where-ai-photos-failed-or-drew-backlash')} report AI photos that failed or drew customer backlash, or keep real photos. ${plural(phoIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
     hub: ['/photos-and-images/', 'Photos and images, quoted'], extra: ['/finding-customers/', 'Finding customers'], examples: (phoIndep.length ? phoIndep : pho).slice(0, 3) });
+  const men = menuBusinesses(), menIndep = men.filter(u => isIndependent(u)), menG = menuGroups();
+  const menN = k => menG.find(g => g.key === k)?.rows.length || 0;
+  qs.push({ key: 'can-ai-help-with-menus-and-recipes', q: 'Can AI help my small food business with menus and recipes?',
+    a: `${men.length} entries here describe how small businesses approach AI for menus and recipes: ${menN('developing-recipes-and-adapting-menus')} develop recipes or adapt them to dietary needs; ${menN('scaling-recipes-for-catering-and-classes')} scale recipes for catering, events or classes; ${menN('menu-prices-costs-and-recipe-records')} use AI for menu prices, dish costs or recipe records; and ${menN('writing-designing-and-updating-menus')} use it to write, design, update or answer questions about menus. ${plural(menIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
+    hub: ['/menus-and-recipes/', 'Menus and recipes, quoted'], extra: ['/inventory-and-suppliers/', 'Inventory and suppliers'], examples: (menIndep.length ? menIndep : men).slice(0, 3) });
 return qs;
 }
