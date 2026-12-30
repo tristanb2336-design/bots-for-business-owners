@@ -4595,4 +4595,61 @@ export const useCases = [
     "sourceName": "Square, \"How Salt Hank's Is Leveraging Square AI To Decode Sales and Customer Trends\" (by Kira Deutch and Deborah Findling, October 8, 2025; vendor-published case study, not an independent source; business compensated by Square); checked December 29, 2026",
     "sourceUrl": "https://squareup.com/us/en/the-bottom-line/case-studies/salt-hanks"
   },
+  {
+    "slug": "sheep-crop-farm-claude-dashboard-power-bill-chemical-inventory-will-bignell",
+    "added": "2026-12-30",
+    "title": "A Tasmanian sheep and crop farmer asks Claude why his power bill is so high, and talks it through a shed of chemical drums to build an inventory",
+    "business": "Will Bignell's sheep and crop farm (3,000 hectares; Bothwell, Central Highlands, Tasmania, Australia)",
+    "type": "makers",
+    "job": "Brainstorms with Claude on his daily commute about farm tasks and what his staff are doing, built a single dashboard combining all his farm data, has Claude read his power bills against his benchmarking data, tracks fertiliser and herbicide by speaking instead of typing, and turns back-of-the-napkin notes into purchase orders.",
+    "story": "Will Bignell farms 3,000 hectares of sheep and crops in Bothwell, in Tasmania's Central Highlands. ABC News reports he began experimenting with chatbots in September 2026 and is on the 171st iteration of a custom dashboard for his business, which he built with \"vibe-coding\" and his PhD to combine all his farm data. Every day when he commutes, he brainstorms with AI instead of listening to music, asking Claude what is on his list, his farm tasks and what his staff are doing. He estimates he has AI models running 18 hours a day in the background and directly with him, and calls the technology \"a tool or consultant\". When he plugged Claude into his benchmarking dataset and asked why a bill was so high, it told him he was probably on the wrong tariff. To sort his chemical stock, he walked from one end of his shed to the other talking about each drum, what he believed was in it and whether that was an estimate, then asked for an Excel spreadsheet. He said it took setting rules to make it reliable: at first it was feeding him what it thought he wanted to hear and making assumptions, and once he built in parameters, it really changed. The article gives no cost or setup time. Source: ABC News (independent of the AI vendors).",
+    "results": [
+      "\"I've put 16 grand back into my farm in power bill savings by coding,\" he said, after Claude read a bill against his farm numbers and suggested he was on the wrong tariff (his figure, per ABC News).",
+      "\"Within 30 minutes I had $24,000 worth of chemical inventory identified, rectified, validated, against my data set.\"",
+      "Early on, \"It was feeding me what it thought I might want to hear, making assumptions and all sorts of things. That really drove me wild,\" he said; setting rules and a framework for how it should work changed that."
+    ],
+    "tools": [
+      "Claude (Anthropic)",
+      "Custom farm dashboard he built himself with AI"
+    ],
+    "cost": {
+      "value": "Claude lists at $0 (Free), $20/month billed monthly or $17/month billed annually ($200/year) for Pro, $100/month for Max and $200/month for Ultra — public list prices.",
+      "basis": "list-price",
+      "note": "Anthropic Claude public list prices checked December 30, 2026. Not what the farm paid; the ABC article does not state which Claude plan Bignell uses or what he spends.",
+      "url": "https://claude.com/pricing"
+    },
+    "setupTime": null,
+    "start": [
+      "Pick one bill you think is too high, give an AI chat app the bill and your own usage or benchmark numbers, and ask why it is so high.",
+      "For a stock count, walk the shelves and dictate each item, saying when a quantity is an estimate, then ask for a spreadsheet and check it against your records.",
+      "Write down rules for how you want it to work and tell it not to make assumptions; check its answers before acting on them."
+    ],
+    "sourceName": "ABC News, \"Tasmanian farmers are using AI to make smarter decisions and save money\" (by Toby McGee, published December 30, 2026 Australian time; independent news); checked December 30, 2026",
+    "sourceUrl": "https://www.abc.net.au/news/2026-12-30/tasmanian-farmers-using-ai-to-save-money-time/107543648"
+  },
+  {
+    "slug": "berry-farm-barbara-ai-camera-fruit-count-picker-planning-richard-winspear",
+    "added": "2026-12-30",
+    "title": "A Tasmanian berry grower drives a camera through his rows so an AI platform can count flowers and fruit and plan packaging and pickers",
+    "business": "Richard Winspear's berry farm (Carrick, northern Tasmania, Australia)",
+    "type": "makers",
+    "job": "Drives a camera through the farm that counts flowers and fruit at each stage of ripening and how quickly they'll be ready to pick; the AI platform, named Barbara, pulls from his own data and files to help him order packaging and plan pickers and labour hours.",
+    "story": "For berry grower Richard Winspear, ABC News reports, the support he gets from AI starts with driving a camera through his farm at Carrick, in northern Tasmania. \"It counts how many flowers are on there, how many small green fruits, how many white fruits, how many semi-red fruits\" and how quickly they will be ready to pick, he said. The platform he uses, named Barbara, pulls from his own data and files. \"Everything we do out here sort of revolves around how many berries we're going to be picking and selling,\" he said. Privacy and his intellectual property are not a concern to him because the data is optimised for his own operation. The article does not name the company behind Barbara and gives no cost or setup time. Source: ABC News (independent of the AI vendors).",
+    "results": [
+      "\"Having some real, live, reliable data around that allows us to hopefully make some smart decisions on ordering our packaging, sorting out how many pickers and the labour hours we're going to need for the following day.\"",
+      "The camera counts flowers, small green, white and semi-red fruit and estimates how quickly they'll be ready to pick (per ABC News)."
+    ],
+    "tools": [
+      "Barbara (AI farm platform with crop camera; maker not named in the source)"
+    ],
+    "cost": null,
+    "setupTime": null,
+    "start": [
+      "Write down the daily decisions that depend on a crop or stock count, such as packaging orders and how many staff to roster.",
+      "Ask any crop-monitoring vendor to show those counts and forecasts on your own farm before you commit.",
+      "Check what happens to your farm data and who can see it."
+    ],
+    "sourceName": "ABC News, \"Tasmanian farmers are using AI to make smarter decisions and save money\" (by Toby McGee, published December 30, 2026 Australian time; independent news); checked December 30, 2026",
+    "sourceUrl": "https://www.abc.net.au/news/2026-12-30/tasmanian-farmers-using-ai-to-save-money-time/107543648"
+  },
 ];

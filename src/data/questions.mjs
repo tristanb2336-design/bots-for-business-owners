@@ -39,6 +39,7 @@ import { complianceGroups, complianceBusinesses } from './compliance.mjs';
 import { websiteGroups, websiteBusinesses } from './websites.mjs';
 import { photoGroups, photoBusinesses } from './photos.mjs';
 import { menuGroups, menuBusinesses } from './menus.mjs';
+import { farmGroups, farmBusinesses } from './farms.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -235,5 +236,10 @@ export function questions(){
   qs.push({ key: 'can-ai-help-with-menus-and-recipes', q: 'Can AI help my small food business with menus and recipes?',
     a: `${men.length} entries here describe how small businesses approach AI for menus and recipes: ${menN('developing-recipes-and-adapting-menus')} develop recipes or adapt them to dietary needs; ${menN('scaling-recipes-for-catering-and-classes')} scale recipes for catering, events or classes; ${menN('menu-prices-costs-and-recipe-records')} use AI for menu prices, dish costs or recipe records; and ${menN('writing-designing-and-updating-menus')} use it to write, design, update or answer questions about menus. ${plural(menIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
     hub: ['/menus-and-recipes/', 'Menus and recipes, quoted'], extra: ['/inventory-and-suppliers/', 'Inventory and suppliers'], examples: (menIndep.length ? menIndep : men).slice(0, 3) });
+  const fa = farmBusinesses(), faIndep = fa.filter(u => isIndependent(u)), faG = farmGroups();
+  const faN = k => faG.find(g => g.key === k)?.rows.length || 0;
+  qs.push({ key: 'how-are-small-farms-using-ai', q: 'How are small farms using AI?',
+    a: `${fa.length} entries here come from farms, orchards, vineyards, dairies and growers: ${faN('crop-records-field-data-and-forecasts')} use AI for crop records, field data or harvest forecasts; ${faN('farm-books-bills-and-margins')} use it for farm books, bills, stock counts or margins; and ${faN('selling-what-the-farm-produces')} use it to find buyers, price or promote what they produce. ${plural(faIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
+    hub: ['/farms-and-growers/', 'Farms and growers, quoted'], extra: ['/type/makers/', 'Makers and producers'], examples: (faIndep.length ? faIndep : fa).slice(0, 3) });
 return qs;
 }

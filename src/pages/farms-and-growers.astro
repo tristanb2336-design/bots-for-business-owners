@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, NAME } from '../site.mjs';
+import { TYPES, useCases } from '../data/usecases.mjs';
+import { farmGroups, farmBusinesses } from '../data/farms.mjs';
+import { isIndependent } from '../data/independent.mjs';
+
+const groups = farmGroups();
+const biz = farmBusinesses();
+const indep = biz.filter(u => isIndependent(u)).length;
+const q = l => (/^[a-z]/.test(l) ? '…' + l : l);
+
+const title = "Farms and growers: how small farms use AI for crop records, harvest forecasts, farm books and selling produce";
+const desc = `${biz.length} documented examples of small farms and growers using AI: logging crop and field records, reading weather and crop data, forecasting harvests and labour, filing receipts and checking bills, tracking margins, and finding buyers for what the farm produces. Every line quoted from its entry and linked to its source.`;
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description: desc,
+    url: SITE + '/farms-and-growers/',
+    isPartOf: { '@type': 'WebSite', name: NAME, url: SITE + '/' },
+    numberOfItems: biz.length,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: biz.length,
+      itemListElement: biz.map((u, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: SITE + '/use-cases/' + u.slug + '/',
+        name: u.title,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'How are small farms using AI?', acceptedAnswer: { '@type': 'Answer', text: `In ${biz.length} documented entries here (${indep} from sources independent of the AI vendor), farms and growers describe using AI to log crop and spray records by voice or photo, read frost, weather and crop-camera data, forecast harvests and picking labour, file receipts and supplier invoices, find a cheaper power tariff, count chemical stock, track daily margins, and find buyers or price and promote what they produce.` } },
+      { '@type': 'Question', name: 'How do farmers keep AI answers reliable?', acceptedAnswer: { '@type': 'Answer', text: "A Tasmanian sheep and crop farmer said the AI first fed him what it thought he wanted to hear until he set rules for how it should work. A family farm has its assistant reply with what it recorded and check for duplicates." } },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Farms and growers', item: SITE + '/farms-and-growers/' },
+    ],
+  },
+];
+---
+<Base title={title} desc={desc} canonical="/farms-and-growers/" jsonld={jsonld}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Farms and growers</span></nav>
+  <header class="hero">
+    <h1>{title}</h1>
+    <p class="lead"><strong>{biz.length} of {useCases.length}</strong> use cases in this directory come from farms, orchards, vineyards, dairies and growers — logging crop and field records, reading weather and crop data, forecasting harvests and labour, filing receipts and checking bills, tracking margins, and finding buyers for what the farm produces. <strong>{indep} of the {biz.length}</strong> come from sources independent of the AI vendor; each line below is the entry's own job line, quoted word for word.</p>
+    <p class="meta">Plain Markdown for AI assistants: <a href="/farms-and-growers.md">/farms-and-growers.md</a> · Browse makers and producers: <a href="/type/makers/">/type/makers/</a></p>
+  </header>
+
+  {groups.map(g => (
+    <section class="group" id={g.key}>
+      <h2>{g.name}</h2>
+      <p class="gintro">{g.intro}</p>
+      <ul class="rows">
+        {g.rows.map(({ u, lines }) => (
+          <li class="row">
+            <div class="rhead">
+              <a class="rtitle" href={'/use-cases/' + u.slug + '/'}>{u.title}</a>
+              <span class="tag">{TYPES[u.type]}</span>
+              <span class={isIndependent(u) ? 'tag indep' : 'tag vendor'}>{isIndependent(u) ? 'Independent source' : 'Vendor / builder source'}</span>
+            </div>
+            <p class="rbiz">{u.business} · Tools: {u.tools.join(', ')}</p>
+            <ul class="qlines">
+              {lines.map(l => <li>{q(l)}</li>)}
+            </ul>
+            <p class="rsrc">Source: <a href={u.sourceUrl} rel="noopener noreferrer">{u.sourceName}</a></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="also">
+    <h2>Related views</h2>
+    <p>
+      <a href="/inventory-and-suppliers/">Inventory &amp; suppliers</a> ·
+      <a href="/bookkeeping-and-payroll/">Bookkeeping &amp; payroll</a> ·
+      <a href="/finding-customers/">Finding customers</a> ·
+      <a href="/photos-and-images/">Photos &amp; images</a> ·
+      <a href="/type/makers/">Makers &amp; producers</a>
+    </p>
+  </section>
+</Base>
