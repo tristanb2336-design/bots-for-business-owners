@@ -4652,4 +4652,71 @@ export const useCases = [
     "sourceName": "ABC News, \"Tasmanian farmers are using AI to make smarter decisions and save money\" (by Toby McGee, published December 30, 2026 Australian time; independent news); checked December 30, 2026",
     "sourceUrl": "https://www.abc.net.au/news/2026-12-30/tasmanian-farmers-using-ai-to-save-money-time/107543648"
   },
+  {
+    "slug": "landlord-five-units-claude-assistant-bills-escrow-owner-report-jeremy-belcher",
+    "added": "2026-12-31",
+    "title": "A five-unit landlord with no property manager built a Claude assistant that reads his bills and statements, and it found about $3,100 he would have missed",
+    "business": "Jeremy Belcher's rentals (five units, Hudson Valley, New York)",
+    "type": "rentals",
+    "job": "A property management assistant he built in Claude reads the paperwork routed to a dedicated inbox (utility bills, invoices, escrow statements and notices from his property-management software), checks that inbox daily, reconciles against the bank twice a month, and sends him and his wife a monthly owner report with rent collected, bills paid, open maintenance and the decisions they need to make. It drafts and he approves; it never contacts a tenant, vendor or owner on its own.",
+    "story": "Jeremy Belcher owns five rental units in New York's Hudson Valley, spends most of his time in New York City and has no property manager, because the portfolio doesn't earn enough to pay one without cutting into what it makes, property manager Peter Lohmann writes, adapting a guest article Belcher wrote for Lohmann's newsletter. A local broker still handles leasing and Belcher makes every decision; the assistant covers bills, renewals and the rest of the paperwork. His setup has seven parts: a dedicated inbox, read-only access to his property-management software, a Claude project per property loaded with leases, mortgage and escrow statements, tax bills and insurance, written instructions like a job description, hard rules (it drafts, a person approves), a schedule, and a running list of what it doesn't know, which he says is what made him trust the numbers. Where it falls short: early on it treated everything as urgent, it only knows what it is given, and it loudly flagged uncollected late fees he had skipped on purpose because he knew the tenants — judgment he calls \"the part owners are actually paying a PM for.\" Belcher runs Robot Heart, a custom software and automation consultancy, so he had a head start. No cost or setup time is stated. Source: Peter Lohmann's blog (a property manager, not an AI vendor).",
+    "results": [
+      "Found a $1,782.94 property tax refund the City had mailed to an old address, worked out why it never arrived and drafted the email to the right person at the City; the check arrived a few weeks later.",
+      "Read his escrow statement and pointed out he was still paying private mortgage insurance ($1,330 a year) at about 70% loan-to-value, then found the number to call and wrote his talking points.",
+      "Caught a tenant renewal whose TurboTenant form had gone out blank, with no end date and no rent amount, and drafted a corrected version for him to send.",
+      "Worked out that one vacant unit was costing $71 a day, more than $2,100 for every 30 days, which changed how fast he was willing to drop the price.",
+      "Jeremy says he understands his own portfolio better now than when he ran it himself."
+    ],
+    "tools": [
+      "Claude (projects with written instructions)",
+      "Dedicated email inbox",
+      "Read-only access to property-management software"
+    ],
+    "cost": {
+      "value": "Claude lists at $0 (Free), $20/month billed monthly or $17/month billed annually ($200/year) for Pro, $100/month for Max and $200/month for Ultra — public list prices.",
+      "basis": "list-price",
+      "note": "Anthropic Claude public list prices checked December 31, 2026. Not what he pays; the source does not state which plan he uses or what he spends.",
+      "url": "https://claude.com/pricing"
+    },
+    "setupTime": null,
+    "start": [
+      "Set up one email address just for rental paperwork and route bills, invoices, escrow statements and software notices to it.",
+      "Make one AI project per property and load it with the lease, mortgage and escrow statements, tax bills and insurance.",
+      "Write instructions like a job description: what counts as urgent (a shutoff notice, late rent, an emergency repair) and what waits for a monthly report.",
+      "Add a hard rule that it only drafts and you approve; it never contacts a tenant or vendor itself. Have it keep a list of missing bills and statements."
+    ],
+    "sourceName": "Peter Lohmann, \"How a Small Landlord Built an AI Property Management Assistant in Claude\" (December 29, 2026; adapted from Jeremy Belcher's guest article in Lohmann's newsletter; property manager's blog, independent of the AI vendor); checked December 31, 2026",
+    "sourceUrl": "https://www.peterlohmann.com/blog/ai-property-management-assistant-claude"
+  },
+  {
+    "slug": "restaurant-group-receipt-photos-google-drive-ai-inventory-pars-abney-harper-james-vitrano",
+    "added": "2026-12-31",
+    "title": "A chef couple with five restaurants built their own inventory system from receipt photos, Google Drive and a consumer AI tool",
+    "business": "Chef Abney Harper and James Vitrano's restaurants (five units across three concepts)",
+    "type": "food",
+    "job": "Vendor receipts get photographed into Google Drive, and a consumer-grade AI system reads those receipts and builds out an inventory across locations, so the owners can check inventory counts and par order levels on a phone.",
+    "story": "Chef Abney Harper and her husband and business partner, James Vitrano, run five units across three concepts, Franchise Times reports from the Restaurant Finance & Development Conference. They aren't big enough for enterprise inventory systems, so they built their own. The article does not name the AI tool or give a cost. Source: Franchise Times (independent trade publication).",
+    "results": [
+      "\"I know on my phone, what my inventory count is, what my par [order] levels are,\" said Vitrano.",
+      "\"And it was something we created just sitting on our iPad and Mac Sunday afternoon.\""
+    ],
+    "tools": [
+      "Consumer-grade AI system (not named in the source)",
+      "Google Drive"
+    ],
+    "cost": null,
+    "setupTime": {
+      "value": "Built in a Sunday afternoon on an iPad and a Mac, per the owners.",
+      "basis": "source",
+      "note": "James Vitrano quoted in Franchise Times; no cost stated.",
+      "url": null
+    },
+    "start": [
+      "Have whoever receives deliveries photograph every vendor receipt into one shared folder.",
+      "Ask an AI tool to read the receipts into a running inventory list per location, then spot-check it against a physical count.",
+      "Add your par levels so the list shows what to reorder, and check it on your phone before placing orders."
+    ],
+    "sourceName": "Franchise Times, \"In the Big Buy-Versus-Build Debate, More Operators Look Inward With AI\" (by Nicholas Upton, December 30, 2026; independent trade publication); checked December 31, 2026",
+    "sourceUrl": "https://www.franchisetimes.com/franchise_insights/in-the-big-buy-versus-build-debate-more-operators-look-inward-with-ai/article_c3ef136d-5c1f-4f20-ad54-b1949cc4f21e.html"
+  },
 ];

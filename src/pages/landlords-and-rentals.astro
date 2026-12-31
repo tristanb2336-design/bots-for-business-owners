@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, NAME } from '../site.mjs';
+import { TYPES, useCases } from '../data/usecases.mjs';
+import { rentalGroups, rentalBusinesses } from '../data/rentals.mjs';
+import { isIndependent } from '../data/independent.mjs';
+
+const groups = rentalGroups();
+const biz = rentalBusinesses();
+const indep = biz.filter(u => isIndependent(u)).length;
+const q = l => (/^[a-z]/.test(l) ? '…' + l : l);
+
+const title = "Landlords and rentals: how small landlords and property managers use AI for enquiries, tenant repairs, rent, bills and guest bookings";
+const desc = `${biz.length} documented examples of small landlords, letting agents, property managers and holiday-rental owners using AI: answering rental enquiries and booking viewings, taking tenant repair requests, chasing late rent, reading bills and escrow statements, writing owner reports, and handling guest messages and bookings. Every line quoted from its entry and linked to its source.`;
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description: desc,
+    url: SITE + '/landlords-and-rentals/',
+    isPartOf: { '@type': 'WebSite', name: NAME, url: SITE + '/' },
+    numberOfItems: biz.length,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: biz.length,
+      itemListElement: biz.map((u, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: SITE + '/use-cases/' + u.slug + '/',
+        name: u.title,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'How do small landlords use AI?', acceptedAnswer: { '@type': 'Answer', text: `In ${biz.length} documented entries here (${indep} from sources independent of the AI vendor), landlords, letting agents, property managers and holiday-rental owners describe using AI to answer rental enquiries and book viewings, ask tenants diagnostic questions about repairs, leave late-rent reminders, read bills, invoices and escrow statements, prepare rent reviews and monthly owner reports, and reply to guests and manage bookings across platforms.` } },
+      { '@type': 'Question', name: 'Do landlords let AI contact tenants on its own?', acceptedAnswer: { '@type': 'Answer', text: "Some do and some don't. A five-unit landlord's Claude assistant only drafts; he approves everything and it never contacts a tenant, vendor or owner itself. He still decides on judgment calls such as skipping late fees for tenants he knows." } },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Landlords and rentals', item: SITE + '/landlords-and-rentals/' },
+    ],
+  },
+];
+---
+<Base title={title} desc={desc} canonical="/landlords-and-rentals/" jsonld={jsonld}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Landlords and rentals</span></nav>
+  <header class="hero">
+    <h1>{title}</h1>
+    <p class="lead"><strong>{biz.length} of {useCases.length}</strong> use cases in this directory come from landlords, letting agents, property managers and holiday-rental owners — answering enquiries and booking viewings, handling tenant messages and repairs, collecting rent, reading bills and statements, writing owner reports and running short-term-rental bookings. <strong>{indep} of the {biz.length}</strong> come from sources independent of the AI vendor; each line below is the entry's own job line, quoted word for word.</p>
+    <p class="meta">Plain Markdown for AI assistants: <a href="/landlords-and-rentals.md">/landlords-and-rentals.md</a> · Browse landlords and rentals: <a href="/type/rentals/">/type/rentals/</a></p>
+  </header>
+
+  {groups.map(g => (
+    <section class="group" id={g.key}>
+      <h2>{g.name}</h2>
+      <p class="gintro">{g.intro}</p>
+      <ul class="rows">
+        {g.rows.map(({ u, lines }) => (
+          <li class="row">
+            <div class="rhead">
+              <a class="rtitle" href={'/use-cases/' + u.slug + '/'}>{u.title}</a>
+              <span class="tag">{TYPES[u.type]}</span>
+              <span class={isIndependent(u) ? 'tag indep' : 'tag vendor'}>{isIndependent(u) ? 'Independent source' : 'Vendor / builder source'}</span>
+            </div>
+            <p class="rbiz">{u.business} · Tools: {u.tools.join(', ')}</p>
+            <ul class="qlines">
+              {lines.map(l => <li>{q(l)}</li>)}
+            </ul>
+            <p class="rsrc">Source: <a href={u.sourceUrl} rel="noopener noreferrer">{u.sourceName}</a></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="also">
+    <h2>Related views</h2>
+    <p>
+      <a href="/phone-answering/">Phone answering</a> ·
+      <a href="/scheduling-and-bookings/">Scheduling &amp; bookings</a> ·
+      <a href="/bookkeeping-and-payroll/">Bookkeeping &amp; payroll</a> ·
+      <a href="/after-hours/">After hours</a> ·
+      <a href="/type/rentals/">Landlords &amp; rentals</a>
+    </p>
+  </section>
+</Base>

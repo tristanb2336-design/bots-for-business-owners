@@ -6,7 +6,7 @@ export const config = {
   matcher: [
     '/',
     '/(use-cases|type|tools|jobs|places|sources|archive|compare)/:key/',
-    '/(archive|compare|costs|glossary|jobs|places|questions|recent|sources|tools|what-went-wrong|human-in-the-loop|independent|time-saved|money-results|built-their-own|solo-owners|voice-and-dictation|after-hours|staff-and-hiring|rolling-it-out|languages|access-and-data|customer-reactions|skeptical-at-first|what-ai-replaced|checking-the-ai|getting-help|reports-and-dashboards|finding-customers|prices-and-costs|bookkeeping-and-payroll|inventory-and-suppliers|quotes-and-estimates|email-and-inbox|scheduling-and-bookings|phone-answering|customer-service-and-reviews|training-and-sops|contracts-and-compliance|websites-and-online-stores|photos-and-images|menus-and-recipes|farms-and-growers|in-their-own-words)/',
+    '/(archive|compare|costs|glossary|jobs|places|questions|recent|sources|tools|what-went-wrong|human-in-the-loop|independent|time-saved|money-results|built-their-own|solo-owners|voice-and-dictation|after-hours|staff-and-hiring|rolling-it-out|languages|access-and-data|customer-reactions|skeptical-at-first|what-ai-replaced|checking-the-ai|getting-help|reports-and-dashboards|finding-customers|prices-and-costs|bookkeeping-and-payroll|inventory-and-suppliers|quotes-and-estimates|email-and-inbox|scheduling-and-bookings|phone-answering|customer-service-and-reviews|training-and-sops|contracts-and-compliance|websites-and-online-stores|photos-and-images|menus-and-recipes|farms-and-growers|landlords-and-rentals|in-their-own-words)/',
     '/type/:key/:job/',
     '/tools/:key/:type/',
   ],
