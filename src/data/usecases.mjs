@@ -4719,4 +4719,101 @@ export const useCases = [
     "sourceName": "Franchise Times, \"In the Big Buy-Versus-Build Debate, More Operators Look Inward With AI\" (by Nicholas Upton, December 30, 2026; independent trade publication); checked December 31, 2026",
     "sourceUrl": "https://www.franchisetimes.com/franchise_insights/in-the-big-buy-versus-build-debate-more-operators-look-inward-with-ai/article_c3ef136d-5c1f-4f20-ad54-b1949cc4f21e.html"
   },
+  {
+    "slug": "pool-demolition-contractor-grok-bot-chatgpt-five-minute-estimates-quickbooks-frisch-and-sons",
+    "added": "2027-01-01",
+    "title": "A pool demolition contractor has a formal estimate in the homeowner's inbox before he leaves the backyard, using a bot he set up in Grok with ChatGPT's help",
+    "business": "Frisch & Sons Construction (pool removal, grading, concrete and flatwork for homeowners, Southern California)",
+    "type": "trades",
+    "job": "On the walk-through he types the customer info, project details, scope and his pricing into the bot from his phone; it creates the customer in QuickBooks, turns his notes into a clean scope of work, drafts an itemized estimate, links it to the CRM and sends it to the homeowner after he reviews and approves it. Other bots draft invoices and change orders for his review, prepare contracts and schedule signed jobs, start an 811 DigAlert ticket for every project and track permits once a contract is signed, send clients updates as a start date gets close, and give new emails and inquiries a first reply while he is on a machine.",
+    "story": "Bobby, who owns Frisch & Sons Construction, says his crews have removed more than 5,000 swimming pools and also do grading, concrete, walls, drainage, turf and pavers across Orange County, LA County and the Inland Empire. He wrote the walk-through on X for other trade owners. For the estimating bot he gave it about 90 days of his real estimates covering five kinds of jobs, the permit rules for every city he works in, the four or five things that actually move his price, his real unit costs and the edge cases (tight access, haul distance, soil). He used ChatGPT to help write the instructions, then set the bot up in Grok. He notes that pool demo needs no plans or drawings, so drawing-heavy trades will need a different setup. What he keeps: the backyard walk with the homeowner, the final yes on price, which jobs he takes and signing off on quality. The schedule-change piece is the newest and he says he still checks it closely. No cost is stated. Source: the owner's own post on X.",
+    "results": [
+      "\"In my first week I got back 6 to 8 hours of office time.\"",
+      "An estimate used to take \"the 30 plus minutes I used to spend at the computer for every estimate, after a 10 to 12 hour day.\"",
+      "On one lead that became a booked job almost on its own: \"My entire involvement was clarifying the price on 1 line item out of 16.\"",
+      "\"I review every estimate before it's sent, every single time.\""
+    ],
+    "tools": [
+      "Grok (custom bot)",
+      "ChatGPT (to write the bot's instructions)",
+      "QuickBooks",
+      "CRM"
+    ],
+    "cost": {
+      "value": "Grok lists at $0/month (Free, limited), $100/month (Super) and $200/month (Ultra); its Plus and Premium tiers are included with an X subscription and the page shows no separate price. ChatGPT lists at $0/month (Free), $8/month (Go), $20/month (Plus) and from $100/month (Pro) — public list prices.",
+      "basis": "list-price",
+      "note": "Grok (x.ai/grok) and ChatGPT (chatgpt.com/pricing) public list prices checked January 1, 2027. Not what he pays; the post does not say which plans he uses.",
+      "url": "https://x.ai/grok"
+    },
+    "setupTime": {
+      "value": "About 2 hours for the estimating bot, per the owner, because his past estimates and pricing rules were already ready.",
+      "basis": "source",
+      "note": "Owner's own X post.",
+      "url": null
+    },
+    "start": [
+      "Pull about three months of your real estimates for your most common kinds of jobs.",
+      "Write down the handful of things that actually move your price, your unit costs, city permit rules and the tricky cases.",
+      "Have the bot draft the scope and estimate from your on-site notes, and review every estimate before it goes out.",
+      "Add one paperwork job at a time (invoices, contracts, permit tracking, client updates) and keep the site walk and the final price yourself."
+    ],
+    "sourceName": "Bobby of Frisch & Sons Construction (@pooldemo) on X, \"I Tear Out Swimming Pools for a Living. These 6 AI Bots Do My Paperwork Before I Leave the Backyard\" (X Article, posted December 20, 2026 UTC; owner's own post, independent of the AI vendors); checked January 1, 2027",
+    "sourceUrl": "https://x.com/pooldemo/status/2134510171481321753"
+  },
+  {
+    "slug": "birria-restaurant-chatgpt-interim-menus-signage-papis-birria",
+    "added": "2027-01-01",
+    "title": "A Sydney birria owner-chef used ChatGPT for his menus and signage while a professional designer did the real ones",
+    "business": "Papi's Birria (casual restaurant, Sydney, Australia)",
+    "type": "food",
+    "job": "Owner-chef Lawrence Diaz used ChatGPT as an interim measure to make menus and signage while a professional designer worked on them.",
+    "story": "Good Food reports that it found more than 100 Australian hospitality venues using AI for menus, websites and social posts over two months, from fine diners to casual spots like Papi's Birria in Sydney. Diaz says that if he had stuck with AI he would have saved up to $3000 (the article does not give the currency; it is an Australian publication), but he went with a designer in the end. The same article reports backlash when some cafes posted AI images of celebrities who never visited. No cost or setup time for the AI is stated. Source: Good Food, Sydney Morning Herald (independent news).",
+    "results": [
+      "Would have saved up to $3000 by sticking with AI instead of a designer, he says.",
+      "\"[For] someone starting off, that’s big money,\" Diaz says.",
+      "\"[But] it doesn’t compare to the quality of a good graphic designer.\""
+    ],
+    "tools": [
+      "ChatGPT"
+    ],
+    "cost": {
+      "value": "ChatGPT lists at $0/month (Free), $8/month (Go), $20/month (Plus) and from $100/month (Pro) — public list prices.",
+      "basis": "list-price",
+      "note": "OpenAI ChatGPT public list prices checked January 1, 2027. Not what he pays; the source does not say which plan he used.",
+      "url": "https://chatgpt.com/pricing/"
+    },
+    "setupTime": null,
+    "start": [
+      "Use AI for a first menu or sign while you are opening, and treat it as temporary.",
+      "Check every price, dish name and allergen on anything AI lays out before you print it.",
+      "Budget for a designer when you can; the owner here says AI didn't match a good one."
+    ],
+    "sourceName": "Good Food (Sydney Morning Herald), \"Would you like a side of AI slop? Why more Aussie restaurants are turning to ChatGPT\" (by Isabel Cant, June 20, 2026; independent news); checked January 1, 2027",
+    "sourceUrl": "https://www.smh.com.au/goodfood/eating-out/would-you-like-a-side-of-ai-slop-why-more-aussie-restaurants-are-turning-to-chatgpt-20260618-p6084c.html"
+  },
+  {
+    "slug": "restaurant-relaunch-ai-logo-cocktail-packaging-saved-branding-vin-cenzos",
+    "added": "2027-01-01",
+    "title": "Two Sydney restaurateurs used AI for a new restaurant's logo and cocktail packaging and say it saved up to $10,000 and weeks of branding work",
+    "business": "Vin-Cenzo's (restaurant, Darlinghurst, Sydney, Australia)",
+    "type": "food",
+    "job": "With only two months to turn Bar Vincent into Vin-Cenzo's, the owners used AI to generate the logo (a cartoon man carrying a comically large bottle of wine) and the cocktail packaging (a cartoon \"Cousin Vinny\").",
+    "story": "Nathan Sasi co-owns Vin-Cenzo's in Darlinghurst and Bar Copains in Surry Hills with business partner Morgan McGlone, Good Food reports. Like many hospitality operators, Sasi sees AI as an efficient, cost-cutting marketing tool. The article does not name the AI tool. It also quotes a marketing lecturer warning that customers can see AI marketing as inauthentic or low effort. No cost or setup time for the AI is stated. Source: Good Food, Sydney Morning Herald (independent news).",
+    "results": [
+      "Sasi says it saved him up to $10,000 and several weeks of branding consultations.",
+      "\"We were instantly intrigued by its potential,\" says Sasi."
+    ],
+    "tools": [
+      "AI image generator (not named in the source)"
+    ],
+    "cost": null,
+    "setupTime": null,
+    "start": [
+      "Write a short brief first: the name, the feel, and one or two characters or images you want.",
+      "Generate several options and pick one to refine rather than accepting the first.",
+      "Check the final artwork for odd details before it goes on packaging, and ask a few regulars what they think."
+    ],
+    "sourceName": "Good Food (Sydney Morning Herald), \"Would you like a side of AI slop? Why more Aussie restaurants are turning to ChatGPT\" (by Isabel Cant, June 20, 2026; independent news); checked January 1, 2027",
+    "sourceUrl": "https://www.smh.com.au/goodfood/eating-out/would-you-like-a-side-of-ai-slop-why-more-aussie-restaurants-are-turning-to-chatgpt-20260618-p6084c.html"
+  },
 ];

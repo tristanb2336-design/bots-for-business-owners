@@ -41,6 +41,7 @@ import { photoGroups, photoBusinesses } from './photos.mjs';
 import { menuGroups, menuBusinesses } from './menus.mjs';
 import { farmGroups, farmBusinesses } from './farms.mjs';
 import { rentalGroups, rentalBusinesses } from './rentals.mjs';
+import { tradeGroups, tradeBusinesses } from './trades.mjs';
 import { quoteRows } from './quotes.mjs';
 
 const newestFirst = list => [...list].sort((a, b) => b.added.localeCompare(a.added));
@@ -241,10 +242,16 @@ export function questions(){
   const faN = k => faG.find(g => g.key === k)?.rows.length || 0;
   qs.push({ key: 'how-are-small-farms-using-ai', q: 'How are small farms using AI?',
     a: `${fa.length} entries here come from farms, orchards, vineyards, dairies and growers: ${faN('crop-records-field-data-and-forecasts')} use AI for crop records, field data or harvest forecasts; ${faN('farm-books-bills-and-margins')} use it for farm books, bills, stock counts or margins; and ${faN('selling-what-the-farm-produces')} use it to find buyers, price or promote what they produce. ${plural(faIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
-    hub: ['/farms-and-growers/', 'Farms and growers, quoted'], extra: ['/type/makers/', 'Makers and producers'], examples: (faIndep.length ? faIndep : fa).slice(0, 3) });  const re = rentalBusinesses(), reIndep = re.filter(u => isIndependent(u)), reG = rentalGroups();
+    hub: ['/farms-and-growers/', 'Farms and growers, quoted'], extra: ['/type/makers/', 'Makers and producers'], examples: (faIndep.length ? faIndep : fa).slice(0, 3) });
+  const re = rentalBusinesses(), reIndep = re.filter(u => isIndependent(u)), reG = rentalGroups();
   const reN = k => reG.find(g => g.key === k)?.rows.length || 0;
   qs.push({ key: 'how-do-small-landlords-use-ai', q: 'How do small landlords use AI?',
     a: `${re.length} entries here come from landlords, letting agents, property managers and holiday-rental owners: ${reN('rental-enquiries-viewings-and-leasing')} use AI to answer rental enquiries and book viewings; ${reN('tenant-messages-repairs-and-maintenance')} use it for tenant messages, repairs or maintenance; ${reN('rent-bills-paperwork-and-owner-reports')} use it for rent, bills, paperwork, owner reports or deals; and ${reN('holiday-and-short-term-rentals')} use it for guest messages and bookings in holiday or short-term rentals. ${plural(reIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
     hub: ['/landlords-and-rentals/', 'Landlords and rentals, quoted'], extra: ['/type/rentals/', 'Landlords and rentals'], examples: (reIndep.length ? reIndep : re).slice(0, 3) });
+  const tr = tradeBusinesses(), trIndep = tr.filter(u => isIndependent(u)), trG = tradeGroups();
+  const trN = k => trG.find(g => g.key === k)?.rows.length || 0;
+  qs.push({ key: 'how-do-contractors-and-tradespeople-use-ai', q: 'How do contractors and tradespeople use AI?',
+    a: `${tr.length} entries here come from contractors and trades (plumbers, HVAC and electrical shops, roofers, landscapers, builders and more): ${trN('phone-calls-leads-and-bookings')} use AI to answer calls and book jobs; ${trN('quotes-estimates-and-proposals')} use it for quotes, estimates or proposals; ${trN('invoices-books-and-job-costing')} use it for invoices, books or job costing; ${trN('scheduling-dashboards-and-the-crew')} use it for scheduling, dashboards or the crew; and ${trN('customer-emails-and-marketing')} use it for customer emails and marketing. ${plural(trIndep.length, 'of them comes', 'of them come')} from a source independent of the AI vendor. Each is quoted from its entry and linked to its source.`,
+    hub: ['/contractors-and-trades/', 'Contractors and trades, quoted'], extra: ['/type/trades/', 'Trades and home services'], examples: (trIndep.length ? trIndep : tr).slice(0, 3) });
 return qs;
 }
